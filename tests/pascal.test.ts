@@ -4,9 +4,17 @@ import snippetsJson from '../src/data/snippets.json'
 import type { Snippet } from '../src/engine/types.ts'
 
 const snippets = snippetsJson as unknown as Snippet[]
+const read = (id: string, ext: string) =>
+  readFileSync(new URL(`./pascal/${id.replaceAll('-', '_')}.${ext}`, import.meta.url), 'utf8')
+
+it.each(snippets)('$id compiles the same numbered lines the app shows', (snippet) => {
+  const source = read(snippet.id, 'pas')
+  // redOutput is a Delphi form control, so output lines are printed another way.
+  for (const { n, text } of snippet.code)
+    if (n !== null && !text.includes('redOutput')) expect(source).toContain(text.trim())
+})
 
 it.each(snippets)('$id matches the compiled Pascal, step for step', (snippet) => {
-  const file = new URL(`./pascal/${snippet.id.replaceAll('-', '_')}.out`, import.meta.url)
   const steps = snippet.steps.map(({ answer }) => (answer.next === 'end' ? 'end' : `${answer.next} ${answer.value}`))
-  expect(steps.join(';')).toBe(readFileSync(file, 'utf8').trim())
+  expect(steps.join(';')).toBe(read(snippet.id, 'out').trim())
 })

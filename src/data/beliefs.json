@@ -34,5 +34,29 @@
       "correct": 0,
       "believer": 1
     }
+  },
+  {
+    "id": "div-mod-swapped",
+    "name": "DIV and MOD are the other way round",
+    "explanation": "DIV gives how many whole times it fits. MOD gives what is left over.",
+    "probe": {
+      "code": ["iA := 17 DIV 5;", "iB := 17 MOD 5;", "iC := iA * 10 + iB;"],
+      "question": "What is iC?",
+      "options": ["32", "23", "34"],
+      "correct": 0,
+      "believer": 1
+    }
+  },
+  {
+    "id": "copy-end-position",
+    "name": "The third number in copy is where to stop",
+    "explanation": "copy(s, start, count) takes count characters beginning at start. Positions begin at 1.",
+    "probe": {
+      "code": ["sWord := 'ORANGE';", "sPart := copy(sWord, 2, 3);", "redOutput.Lines.Add(sPart);"],
+      "question": "What is shown?",
+      "options": ["RA", "RAN", "ANG"],
+      "correct": 1,
+      "believer": 0
+    }
   }
 ]

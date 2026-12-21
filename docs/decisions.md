@@ -31,3 +31,10 @@ Counted as the day 1 council. Next: end of day 4.
 - Research backs the areas, not our exact rules (see evidence.md). DBE diagnostic reports do not cover IT.
 - Persona simulations must not be shown the belief rules, must include unmodelled errors and typos, and
   must report the false-diagnosis rate.
+
+## 22 Dec 2026, snippets 2-6
+
+- Added beliefs: DIV and MOD swapped; the third number in copy is where to stop.
+- A wrong True or False alone never names a belief. It is a coin flip.
+- Six snippets, five beliefs, each named on at least one snippet at the first step where it shows.
+- All five beliefs appear on at least two snippets, so the retest queue has somewhere to send a student.

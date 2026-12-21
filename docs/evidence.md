@@ -33,11 +33,6 @@ Reported there, originals not read by us:
 The appendix catalogue, which may name these precisely, was not available. The Chiodini et al. (2021)
 misconception inventory had no match that we found.
 
-## Still needed
-
-- A problem-significance source specific to South African IT learners. So far the case rests on the
-  DBE papers in research.md.
-
 ## One opinion, not data
 
 [ITWeb, 13 Jan 2026](https://www.itweb.co.za/article/sas-matric-it-learners-passing-but-not-mastering-subjects/lwrKx73YLr5qmg1o):
@@ -49,3 +44,39 @@ article's candidate figures; they look garbled.
 
 Download Sorva's full thesis (Aalto's site blocks automated fetches). Appendix A may support or replace
 the for-loop belief.
+
+## Lister et al. (2004): novices are weak at reading and tracing code
+
+Lister, R. et al. (2004). A multi-national study of reading and tracing skills in novice programmers.
+*SIGCSE Bulletin* 36(4), 119-150. [doi:10.1145/1041624.1041673](https://doi.org/10.1145/1041624.1041673),
+[free copy read](https://www.cs.auckland.ac.nz/~j-hamer/ITiCSE04-wg.pdf).
+
+From the abstract: students from seven countries predicted the outcome of short code and completed
+near-complete code. "Many students were weak at these tasks, especially the latter task" (completion).
+
+Do not overstate it. These were university novices, not South African matric or Delphi students, and
+the weaker task was completion, not tracing.
+
+## Qian and Lehman (2017): full text not read
+
+Qian, Y. and Lehman, J. (2017). Students' misconceptions and other difficulties in introductory
+programming: a literature review. *ACM Transactions on Computing Education* 18(1), 1-24.
+[doi:10.1145/3077618](https://doi.org/10.1145/3077618)
+
+Only the bibliographic record was checked; ACM refused the automated download. **Do not cite it for
+loop bounds, variables or off-by-one errors until someone has read those passages.**
+
+## DBE examination reports: no IT enrolment or pass rates found
+
+Read the DBE National Senior Certificate Examination Reports for 2023, 2024 and 2025
+([2025](https://www.education.gov.za/LinkClick.aspx?fileticket=QYzQZg_JK_U%3D&tabid=1442&portalid=0&mid=8130)).
+Their subject tables cover selected subjects, and Information Technology is not among them.
+
+Possible source, not read: the
+[2024 School Subject Report](https://www.education.gov.za/LinkClick.aspx?fileticket=HIXM2qYfTPQ%3d&tabid=92&portalid=0&mid=4359)
+(over 10 MB, too large for the fetch tool).
+
+## Strongest evidence so far
+
+Our own reading of 8 DBE papers (research.md): explicit trace tables in 3, smaller tracing items in most
+of the others.

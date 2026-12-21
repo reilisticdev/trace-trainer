@@ -91,6 +91,11 @@
         "kind": "number"
       }
     ],
+    "beliefs": [
+      "for-stops-early",
+      "reset-each-pass",
+      "while-runs-first"
+    ],
     "lineColumn": {
       "1": "iTotal",
       "2": "iNum",
@@ -100,11 +105,6 @@
       "6": "iCount",
       "7": "out"
     },
-    "beliefs": [
-      "for-stops-early",
-      "reset-each-pass",
-      "while-runs-first"
-    ],
     "steps": [
       {
         "answer": {
@@ -112,7 +112,12 @@
           "value": "10"
         },
         "predictions": {},
-        "slips": {}
+        "slips": {
+          "unchanged": {
+            "next": 1,
+            "value": "0"
+          }
+        }
       },
       {
         "answer": {
@@ -152,6 +157,10 @@
           }
         },
         "slips": {
+          "true-false": {
+            "next": 4,
+            "value": "True"
+          },
           "skipped-condition": {
             "next": 7,
             "value": "10"
@@ -194,6 +203,10 @@
         },
         "predictions": {},
         "slips": {
+          "true-false": {
+            "next": 4,
+            "value": "False"
+          },
           "skipped-condition": {
             "next": 5,
             "value": "12"
@@ -237,6 +250,10 @@
         },
         "predictions": {},
         "slips": {
+          "true-false": {
+            "next": 4,
+            "value": "True"
+          },
           "skipped-condition": {
             "next": 7,
             "value": "12"
@@ -288,6 +305,10 @@
         },
         "predictions": {},
         "slips": {
+          "true-false": {
+            "next": 4,
+            "value": "False"
+          },
           "skipped-condition": {
             "next": 5,
             "value": "15"
@@ -336,6 +357,10 @@
         },
         "predictions": {},
         "slips": {
+          "true-false": {
+            "next": 4,
+            "value": "False"
+          },
           "skipped-condition": {
             "next": 5,
             "value": "18"
@@ -384,6 +409,10 @@
         },
         "predictions": {},
         "slips": {
+          "true-false": {
+            "next": 4,
+            "value": "True"
+          },
           "skipped-condition": {
             "next": 7,
             "value": "18"
@@ -408,6 +437,1395 @@
             "value": "4"
           }
         ],
+        "predictions": {},
+        "slips": {}
+      }
+    ]
+  },
+  {
+    "id": "digit-sum",
+    "title": "Adding digits",
+    "code": [
+      {
+        "n": null,
+        "text": "var"
+      },
+      {
+        "n": null,
+        "text": "  iNum, iSum : Integer;"
+      },
+      {
+        "n": null,
+        "text": "begin"
+      },
+      {
+        "n": 1,
+        "text": "  iNum := 472;"
+      },
+      {
+        "n": 2,
+        "text": "  iSum := 0;"
+      },
+      {
+        "n": 3,
+        "text": "  while iNum > 0 do"
+      },
+      {
+        "n": null,
+        "text": "    begin"
+      },
+      {
+        "n": 4,
+        "text": "      iSum := iSum + iNum MOD 10;"
+      },
+      {
+        "n": 5,
+        "text": "      iNum := iNum DIV 10;"
+      },
+      {
+        "n": null,
+        "text": "    end;"
+      },
+      {
+        "n": 6,
+        "text": "  redOutput.Lines.Add(IntToStr(iSum));"
+      },
+      {
+        "n": null,
+        "text": "end;"
+      }
+    ],
+    "columns": [
+      {
+        "id": "iNum",
+        "label": "iNum",
+        "kind": "number"
+      },
+      {
+        "id": "iSum",
+        "label": "iSum",
+        "kind": "number"
+      },
+      {
+        "id": "cond",
+        "label": "iNum > 0 ?",
+        "kind": "boolean"
+      },
+      {
+        "id": "out",
+        "label": "Output",
+        "kind": "number"
+      }
+    ],
+    "beliefs": [
+      "div-mod-swapped"
+    ],
+    "lineColumn": {
+      "1": "iNum",
+      "2": "iSum",
+      "3": "cond",
+      "4": "iSum",
+      "5": "iNum",
+      "6": "out"
+    },
+    "steps": [
+      {
+        "answer": {
+          "next": 1,
+          "value": "472"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 1,
+            "value": "0"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 2,
+          "value": "0"
+        },
+        "predictions": {},
+        "slips": {}
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "True"
+        },
+        "predictions": {},
+        "slips": {
+          "true-false": {
+            "next": 3,
+            "value": "False"
+          },
+          "skipped-condition": {
+            "next": 4,
+            "value": "2"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "2"
+        },
+        "predictions": {
+          "div-mod-swapped": {
+            "next": 4,
+            "value": "47"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 4,
+            "value": "0"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 5,
+          "value": "47"
+        },
+        "predictions": {
+          "div-mod-swapped": {
+            "next": 5,
+            "value": "2"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 5,
+            "value": "472"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "True"
+        },
+        "predictions": {},
+        "slips": {
+          "true-false": {
+            "next": 3,
+            "value": "False"
+          },
+          "skipped-condition": {
+            "next": 4,
+            "value": "9"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "9"
+        },
+        "predictions": {
+          "div-mod-swapped": {
+            "next": 4,
+            "value": "6"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 4,
+            "value": "2"
+          },
+          "added-only": {
+            "next": 4,
+            "value": "7"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 5,
+          "value": "4"
+        },
+        "predictions": {
+          "div-mod-swapped": {
+            "next": 5,
+            "value": "7"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 5,
+            "value": "47"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "True"
+        },
+        "predictions": {},
+        "slips": {
+          "true-false": {
+            "next": 3,
+            "value": "False"
+          },
+          "skipped-condition": {
+            "next": 4,
+            "value": "13"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "13"
+        },
+        "predictions": {
+          "div-mod-swapped": {
+            "next": 4,
+            "value": "9"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 4,
+            "value": "9"
+          },
+          "added-only": {
+            "next": 4,
+            "value": "4"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 5,
+          "value": "0"
+        },
+        "predictions": {
+          "div-mod-swapped": {
+            "next": 5,
+            "value": "4"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 5,
+            "value": "4"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "False"
+        },
+        "predictions": {},
+        "slips": {
+          "true-false": {
+            "next": 3,
+            "value": "True"
+          },
+          "skipped-condition": {
+            "next": 6,
+            "value": "13"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 6,
+          "value": "13"
+        },
+        "predictions": {},
+        "slips": {}
+      },
+      {
+        "answer": {
+          "next": "end"
+        },
+        "predictions": {},
+        "slips": {}
+      }
+    ]
+  },
+  {
+    "id": "spare-sweets",
+    "title": "Spare sweets",
+    "code": [
+      {
+        "n": null,
+        "text": "var"
+      },
+      {
+        "n": null,
+        "text": "  iBag, iSweets, iSpare : Integer;"
+      },
+      {
+        "n": null,
+        "text": "begin"
+      },
+      {
+        "n": 1,
+        "text": "  iSpare := 0;"
+      },
+      {
+        "n": 2,
+        "text": "  for iBag := 1 to 3 do"
+      },
+      {
+        "n": null,
+        "text": "    begin"
+      },
+      {
+        "n": 3,
+        "text": "      iSweets := iBag * 7;"
+      },
+      {
+        "n": 4,
+        "text": "      iSpare := iSpare + iSweets MOD 5;"
+      },
+      {
+        "n": 5,
+        "text": "      redOutput.Lines.Add(IntToStr(iSpare));"
+      },
+      {
+        "n": null,
+        "text": "    end;"
+      },
+      {
+        "n": null,
+        "text": "end;"
+      }
+    ],
+    "columns": [
+      {
+        "id": "iSpare",
+        "label": "iSpare",
+        "kind": "number"
+      },
+      {
+        "id": "iBag",
+        "label": "iBag",
+        "kind": "number"
+      },
+      {
+        "id": "iSweets",
+        "label": "iSweets",
+        "kind": "number"
+      },
+      {
+        "id": "out",
+        "label": "Output",
+        "kind": "number"
+      }
+    ],
+    "beliefs": [
+      "for-stops-early",
+      "div-mod-swapped"
+    ],
+    "lineColumn": {
+      "1": "iSpare",
+      "2": "iBag",
+      "3": "iSweets",
+      "4": "iSpare",
+      "5": "out"
+    },
+    "steps": [
+      {
+        "answer": {
+          "next": 1,
+          "value": "0"
+        },
+        "predictions": {},
+        "slips": {}
+      },
+      {
+        "answer": {
+          "next": 2,
+          "value": "1"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 2,
+            "value": "0"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "7"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 3,
+            "value": "0"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "2"
+        },
+        "predictions": {
+          "div-mod-swapped": {
+            "next": 4,
+            "value": "1"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 4,
+            "value": "0"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 5,
+          "value": "2"
+        },
+        "predictions": {},
+        "slips": {}
+      },
+      {
+        "answer": {
+          "next": 2,
+          "value": "2"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 2,
+            "value": "1"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "14"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 3,
+            "value": "7"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "6"
+        },
+        "predictions": {
+          "div-mod-swapped": {
+            "next": 4,
+            "value": "4"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 4,
+            "value": "2"
+          },
+          "added-only": {
+            "next": 4,
+            "value": "4"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 5,
+          "value": "6"
+        },
+        "predictions": {},
+        "slips": {}
+      },
+      {
+        "answer": {
+          "next": 2,
+          "value": "3"
+        },
+        "predictions": {
+          "for-stops-early": {
+            "next": "end"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 2,
+            "value": "2"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "21"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 3,
+            "value": "14"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "7"
+        },
+        "predictions": {
+          "div-mod-swapped": {
+            "next": 4,
+            "value": "10"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 4,
+            "value": "6"
+          },
+          "added-only": {
+            "next": 4,
+            "value": "1"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 5,
+          "value": "7"
+        },
+        "predictions": {},
+        "slips": {}
+      },
+      {
+        "answer": {
+          "next": "end"
+        },
+        "alsoAccept": [
+          {
+            "next": 2,
+            "value": "4"
+          }
+        ],
+        "predictions": {},
+        "slips": {}
+      }
+    ]
+  },
+  {
+    "id": "word-parts",
+    "title": "Parts of a word",
+    "code": [
+      {
+        "n": null,
+        "text": "var"
+      },
+      {
+        "n": null,
+        "text": "  sWord, sA, sB : String;"
+      },
+      {
+        "n": null,
+        "text": "  iLen : Integer;"
+      },
+      {
+        "n": null,
+        "text": "begin"
+      },
+      {
+        "n": 1,
+        "text": "  sWord := 'PRETORIA';"
+      },
+      {
+        "n": 2,
+        "text": "  sA := copy(sWord, 2, 3);"
+      },
+      {
+        "n": 3,
+        "text": "  sB := copy(sWord, 4, 4);"
+      },
+      {
+        "n": 4,
+        "text": "  sA := sA + sB[1];"
+      },
+      {
+        "n": 5,
+        "text": "  iLen := Length(sA);"
+      },
+      {
+        "n": 6,
+        "text": "  redOutput.Lines.Add(sA);"
+      },
+      {
+        "n": null,
+        "text": "end;"
+      }
+    ],
+    "columns": [
+      {
+        "id": "sWord",
+        "label": "sWord",
+        "kind": "text"
+      },
+      {
+        "id": "sA",
+        "label": "sA",
+        "kind": "text"
+      },
+      {
+        "id": "sB",
+        "label": "sB",
+        "kind": "text"
+      },
+      {
+        "id": "iLen",
+        "label": "iLen",
+        "kind": "number"
+      },
+      {
+        "id": "out",
+        "label": "Output",
+        "kind": "text"
+      }
+    ],
+    "beliefs": [
+      "copy-end-position"
+    ],
+    "lineColumn": {
+      "1": "sWord",
+      "2": "sA",
+      "3": "sB",
+      "4": "sA",
+      "5": "iLen",
+      "6": "out"
+    },
+    "steps": [
+      {
+        "answer": {
+          "next": 1,
+          "value": "PRETORIA"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 1,
+            "value": ""
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 2,
+          "value": "RET"
+        },
+        "predictions": {
+          "copy-end-position": {
+            "next": 2,
+            "value": "RE"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 2,
+            "value": ""
+          },
+          "counted-from-0": {
+            "next": 2,
+            "value": "ETO"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "TORI"
+        },
+        "predictions": {
+          "copy-end-position": {
+            "next": 3,
+            "value": "T"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 3,
+            "value": ""
+          },
+          "counted-from-0": {
+            "next": 3,
+            "value": "ORIA"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "RETT"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 4,
+            "value": "RET"
+          },
+          "counted-from-0": {
+            "next": 4,
+            "value": "RETO"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 5,
+          "value": "4"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 5,
+            "value": "0"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 6,
+          "value": "RETT"
+        },
+        "predictions": {},
+        "slips": {}
+      },
+      {
+        "answer": {
+          "next": "end"
+        },
+        "predictions": {},
+        "slips": {}
+      }
+    ]
+  },
+  {
+    "id": "letter-pairs",
+    "title": "Letter pairs",
+    "code": [
+      {
+        "n": null,
+        "text": "var"
+      },
+      {
+        "n": null,
+        "text": "  sWord, sLine : String;"
+      },
+      {
+        "n": null,
+        "text": "  iPos : Integer;"
+      },
+      {
+        "n": null,
+        "text": "begin"
+      },
+      {
+        "n": 1,
+        "text": "  sWord := 'CODE';"
+      },
+      {
+        "n": 2,
+        "text": "  sLine := '-';"
+      },
+      {
+        "n": 3,
+        "text": "  for iPos := 1 to 3 do"
+      },
+      {
+        "n": null,
+        "text": "    begin"
+      },
+      {
+        "n": 4,
+        "text": "      sLine := sLine + copy(sWord, iPos, 2);"
+      },
+      {
+        "n": 5,
+        "text": "      redOutput.Lines.Add(sLine);"
+      },
+      {
+        "n": null,
+        "text": "    end;"
+      },
+      {
+        "n": null,
+        "text": "end;"
+      }
+    ],
+    "columns": [
+      {
+        "id": "sWord",
+        "label": "sWord",
+        "kind": "text"
+      },
+      {
+        "id": "sLine",
+        "label": "sLine",
+        "kind": "text"
+      },
+      {
+        "id": "iPos",
+        "label": "iPos",
+        "kind": "number"
+      },
+      {
+        "id": "out",
+        "label": "Output",
+        "kind": "text"
+      }
+    ],
+    "beliefs": [
+      "for-stops-early",
+      "reset-each-pass",
+      "copy-end-position"
+    ],
+    "lineColumn": {
+      "1": "sWord",
+      "2": "sLine",
+      "3": "iPos",
+      "4": "sLine",
+      "5": "out"
+    },
+    "steps": [
+      {
+        "answer": {
+          "next": 1,
+          "value": "CODE"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 1,
+            "value": ""
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 2,
+          "value": "-"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 2,
+            "value": ""
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "1"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 3,
+            "value": "0"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "-CO"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 4,
+            "value": "-"
+          },
+          "added-only": {
+            "next": 4,
+            "value": "CO"
+          },
+          "counted-from-0": {
+            "next": 4,
+            "value": "-OD"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 5,
+          "value": "-CO"
+        },
+        "predictions": {},
+        "slips": {}
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "2"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 3,
+            "value": "1"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "-COOD"
+        },
+        "predictions": {
+          "reset-each-pass": {
+            "next": 4,
+            "value": "-OD"
+          },
+          "copy-end-position": {
+            "next": 4,
+            "value": "-COO"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 4,
+            "value": "-CO"
+          },
+          "added-only": {
+            "next": 4,
+            "value": "OD"
+          },
+          "counted-from-0": {
+            "next": 4,
+            "value": "-CODE"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 5,
+          "value": "-COOD"
+        },
+        "predictions": {},
+        "slips": {}
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "3"
+        },
+        "predictions": {
+          "for-stops-early": {
+            "next": "end"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 3,
+            "value": "2"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "-COODDE"
+        },
+        "predictions": {
+          "reset-each-pass": {
+            "next": 4,
+            "value": "-DE"
+          },
+          "copy-end-position": {
+            "next": 4,
+            "value": "-COOD"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 4,
+            "value": "-COOD"
+          },
+          "added-only": {
+            "next": 4,
+            "value": "DE"
+          },
+          "counted-from-0": {
+            "next": 4,
+            "value": "-COODE"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 5,
+          "value": "-COODDE"
+        },
+        "predictions": {},
+        "slips": {}
+      },
+      {
+        "answer": {
+          "next": "end"
+        },
+        "alsoAccept": [
+          {
+            "next": 3,
+            "value": "4"
+          }
+        ],
+        "predictions": {},
+        "slips": {}
+      }
+    ]
+  },
+  {
+    "id": "halving",
+    "title": "Halving",
+    "code": [
+      {
+        "n": null,
+        "text": "var"
+      },
+      {
+        "n": null,
+        "text": "  iValue, iSteps : Integer;"
+      },
+      {
+        "n": null,
+        "text": "begin"
+      },
+      {
+        "n": 1,
+        "text": "  iValue := 20;"
+      },
+      {
+        "n": 2,
+        "text": "  iSteps := 0;"
+      },
+      {
+        "n": 3,
+        "text": "  while iValue > 3 do"
+      },
+      {
+        "n": null,
+        "text": "    begin"
+      },
+      {
+        "n": 4,
+        "text": "      iValue := iValue DIV 2;"
+      },
+      {
+        "n": 5,
+        "text": "      Inc(iSteps);"
+      },
+      {
+        "n": null,
+        "text": "    end;"
+      },
+      {
+        "n": 6,
+        "text": "  redOutput.Lines.Add(IntToStr(iSteps));"
+      },
+      {
+        "n": 7,
+        "text": "  while iValue > 9 do"
+      },
+      {
+        "n": 8,
+        "text": "    iValue := iValue DIV 3;"
+      },
+      {
+        "n": 9,
+        "text": "  redOutput.Lines.Add(IntToStr(iValue));"
+      },
+      {
+        "n": null,
+        "text": "end;"
+      }
+    ],
+    "columns": [
+      {
+        "id": "iValue",
+        "label": "iValue",
+        "kind": "number"
+      },
+      {
+        "id": "iSteps",
+        "label": "iSteps",
+        "kind": "number"
+      },
+      {
+        "id": "over3",
+        "label": "iValue > 3 ?",
+        "kind": "boolean"
+      },
+      {
+        "id": "over9",
+        "label": "iValue > 9 ?",
+        "kind": "boolean"
+      },
+      {
+        "id": "out",
+        "label": "Output",
+        "kind": "number"
+      }
+    ],
+    "beliefs": [
+      "while-runs-first",
+      "div-mod-swapped"
+    ],
+    "lineColumn": {
+      "1": "iValue",
+      "2": "iSteps",
+      "3": "over3",
+      "4": "iValue",
+      "5": "iSteps",
+      "6": "out",
+      "7": "over9",
+      "8": "iValue",
+      "9": "out"
+    },
+    "steps": [
+      {
+        "answer": {
+          "next": 1,
+          "value": "20"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 1,
+            "value": "0"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 2,
+          "value": "0"
+        },
+        "predictions": {},
+        "slips": {}
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "True"
+        },
+        "predictions": {},
+        "slips": {
+          "true-false": {
+            "next": 3,
+            "value": "False"
+          },
+          "skipped-condition": {
+            "next": 4,
+            "value": "10"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "10"
+        },
+        "predictions": {
+          "div-mod-swapped": {
+            "next": 4,
+            "value": "0"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 4,
+            "value": "20"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 5,
+          "value": "1"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 5,
+            "value": "0"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "True"
+        },
+        "predictions": {},
+        "slips": {
+          "true-false": {
+            "next": 3,
+            "value": "False"
+          },
+          "skipped-condition": {
+            "next": 4,
+            "value": "5"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "5"
+        },
+        "predictions": {
+          "div-mod-swapped": {
+            "next": 4,
+            "value": "0"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 4,
+            "value": "10"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 5,
+          "value": "2"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 5,
+            "value": "1"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "True"
+        },
+        "predictions": {},
+        "slips": {
+          "true-false": {
+            "next": 3,
+            "value": "False"
+          },
+          "skipped-condition": {
+            "next": 4,
+            "value": "2"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "2"
+        },
+        "predictions": {
+          "div-mod-swapped": {
+            "next": 4,
+            "value": "1"
+          }
+        },
+        "slips": {
+          "unchanged": {
+            "next": 4,
+            "value": "5"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 5,
+          "value": "3"
+        },
+        "predictions": {},
+        "slips": {
+          "unchanged": {
+            "next": 5,
+            "value": "2"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "False"
+        },
+        "predictions": {},
+        "slips": {
+          "true-false": {
+            "next": 3,
+            "value": "True"
+          },
+          "skipped-condition": {
+            "next": 6,
+            "value": "3"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 6,
+          "value": "3"
+        },
+        "predictions": {},
+        "slips": {}
+      },
+      {
+        "answer": {
+          "next": 7,
+          "value": "False"
+        },
+        "predictions": {
+          "while-runs-first": {
+            "next": 8,
+            "value": "0"
+          }
+        },
+        "slips": {
+          "true-false": {
+            "next": 7,
+            "value": "True"
+          },
+          "skipped-condition": {
+            "next": 9,
+            "value": "2"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 9,
+          "value": "2"
+        },
+        "predictions": {},
+        "slips": {}
+      },
+      {
+        "answer": {
+          "next": "end"
+        },
         "predictions": {},
         "slips": {}
       }

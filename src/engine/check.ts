@@ -1,6 +1,8 @@
 import type { Entry, Step } from './types.ts'
 
-const norm = (v: string | undefined) => (v ?? '').trim().toLowerCase()
+// Phones add quotes and capitals. Neither is what is being tested.
+const norm = (v: string | undefined) =>
+  (v ?? '').trim().replace(/^['"‘’“”]+|['"‘’“”]+$/g, '').toLowerCase()
 
 export function sameEntry(a: Entry, b: Entry): boolean {
   if (a.next !== b.next) return false

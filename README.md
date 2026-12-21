@@ -2,7 +2,7 @@
 
 Practise Delphi trace tables for South African matric IT, and find out *why* a trace went wrong.
 
-Work in progress. So far: one snippet and three beliefs.
+Work in progress. So far: six snippets and five beliefs.
 
 ```powershell
 pnpm install
@@ -10,6 +10,6 @@ pnpm dev
 ```
 
 `pnpm test` checks the engine, that each belief can be told apart, and that every step matches
-compiled Pascal.
+compiled Pascal. `tests/e2e/phone-flow.js` plays every snippet on a phone-sized screen.
 
 Built with AI assistance (Claude Code). Not affiliated with the DBE.

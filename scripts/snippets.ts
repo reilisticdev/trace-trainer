@@ -1,35 +1,43 @@
-import type { Entry } from '../src/engine/types.ts'
-import type { Program } from './program.ts'
+import type { Program, Vars } from './program.ts'
+import type { Snippet } from '../src/engine/types.ts'
 
-interface RunningTotal {
-  line: number
-  iNum: number
-  iCount: number
-  iTotal: number
-  /** What has been added so far in this pass of the for loop. */
-  passSum: number
-}
+const num = (v: Vars, name: string) => v[name] as number
+const str = (v: Vars, name: string) => v[name] as string
 
-export const runningTotal: Program<RunningTotal> = {
+/** Lays out code with exam line numbers: `'3|  x := 1;'` is numbered, `'|begin'` is not. */
+const code = (...rows: string[]): Snippet['code'] =>
+  rows.map((row) => {
+    const bar = row.indexOf('|')
+    return { n: bar > 0 ? Number(row.slice(0, bar)) : null, text: row.slice(bar + 1) }
+  })
+
+/** Delphi's copy(s, start, count), or the wrong idea that the third number is where to stop. */
+const copy = (s: string, start: number, count: number, belief?: string) =>
+  s.slice(start - 1, belief === 'copy-end-position' ? count : start - 1 + count)
+
+const div = (a: number, b: number, belief?: string) => (belief === 'div-mod-swapped' ? a % b : Math.floor(a / b))
+const mod = (a: number, b: number, belief?: string) => (belief === 'div-mod-swapped' ? Math.floor(a / b) : a % b)
+
+const runningTotal: Program = {
   id: 'running-total',
   title: 'Running total',
-  code: [
-    { n: null, text: 'var' },
-    { n: null, text: '  iNum, iCount, iTotal : Integer;' },
-    { n: null, text: 'begin' },
-    { n: 1, text: '  iTotal := 10;' },
-    { n: 2, text: '  for iNum := 1 to 3 do' },
-    { n: null, text: '    begin' },
-    { n: 3, text: '      iCount := 2;' },
-    { n: 4, text: '      while iCount <= iNum do' },
-    { n: null, text: '        begin' },
-    { n: 5, text: '          iTotal := iTotal + iNum;' },
-    { n: 6, text: '          Inc(iCount);' },
-    { n: null, text: '        end;' },
-    { n: 7, text: '      redOutput.Lines.Add(IntToStr(iTotal));' },
-    { n: null, text: '    end;' },
-    { n: null, text: 'end;' },
-  ],
+  code: code(
+    '|var',
+    '|  iNum, iCount, iTotal : Integer;',
+    '|begin',
+    '1|  iTotal := 10;',
+    '2|  for iNum := 1 to 3 do',
+    '|    begin',
+    '3|      iCount := 2;',
+    '4|      while iCount <= iNum do',
+    '|        begin',
+    '5|          iTotal := iTotal + iNum;',
+    '6|          Inc(iCount);',
+    '|        end;',
+    '7|      redOutput.Lines.Add(IntToStr(iTotal));',
+    '|    end;',
+    '|end;',
+  ),
   columns: [
     { id: 'iTotal', label: 'iTotal', kind: 'number' },
     { id: 'iNum', label: 'iNum', kind: 'number' },
@@ -37,49 +45,258 @@ export const runningTotal: Program<RunningTotal> = {
     { id: 'cond', label: 'iCount <= iNum ?', kind: 'boolean' },
     { id: 'out', label: 'Output', kind: 'number' },
   ],
-  lineColumn: { 1: 'iTotal', 2: 'iNum', 3: 'iCount', 4: 'cond', 5: 'iTotal', 6: 'iCount', 7: 'out' },
   beliefs: ['for-stops-early', 'reset-each-pass', 'while-runs-first'],
-  init: { line: 0, iNum: 0, iCount: 0, iTotal: 0, passSum: 0 },
-  exec(s, belief) {
-    const last = belief === 'for-stops-early' ? 2 : 3
-    const next: number | 'end' =
+  // passSum is what has been added so far in this pass of the for loop.
+  vars: { iNum: 0, iCount: 0, iTotal: 0, passSum: 0 },
+  lines: {
+    1: { col: 'iTotal', sets: 'iTotal', value: () => 10, next: () => 2 },
+    2: { col: 'iNum', sets: 'iNum', value: (v) => num(v, 'iNum') + 1, next: () => 3 },
+    3: {
+      col: 'iCount',
+      sets: 'iCount',
+      value: () => 2,
+      also: () => ({ passSum: 0 }),
       // Only a False condition on entry can show this belief. When it is True, going to line 5 looks like a skipped row.
-      s.line === 3 ? (belief === 'while-runs-first' && s.iCount > s.iNum ? 5 : 4)
-      : s.line === 4 ? (s.iCount <= s.iNum ? 5 : 7)
-      : s.line === 6 ? 4
-      : s.line === 7 ? (s.iNum < last ? 2 : 'end')
-      : s.line + 1
-    if (next === 'end') return { entry: { next }, state: s }
-
-    const state = { ...s, line: next }
-    let value: string
-    if (next === 1) value = String((state.iTotal = 10))
-    else if (next === 2) value = String((state.iNum = s.iNum + 1))
-    else if (next === 3) {
-      state.passSum = 0
-      value = String((state.iCount = 2))
-    } else if (next === 4) value = s.iCount <= s.iNum ? 'True' : 'False'
-    else if (next === 5) {
-      state.passSum = s.passSum + s.iNum
-      state.iTotal = s.iTotal + s.iNum
-      value = String(belief === 'reset-each-pass' ? 10 + state.passSum : state.iTotal)
-    } else if (next === 6) value = String((state.iCount = s.iCount + 1))
-    else value = String(s.iTotal)
-    return { entry: { next, value }, state }
+      next: (v, belief) => (belief === 'while-runs-first' && num(v, 'iCount') > num(v, 'iNum') ? 5 : 4),
+    },
+    4: { col: 'cond', value: (v) => num(v, 'iCount') <= num(v, 'iNum'), next: (v) => (num(v, 'iCount') <= num(v, 'iNum') ? 5 : 7) },
+    5: {
+      col: 'iTotal',
+      sets: 'iTotal',
+      value: (v, belief) => (belief === 'reset-each-pass' ? 10 + num(v, 'passSum') : num(v, 'iTotal')) + num(v, 'iNum'),
+      also: (v) => ({ passSum: num(v, 'passSum') + num(v, 'iNum') }),
+      next: () => 6,
+      slips: { 'added-only': (v) => num(v, 'iNum') },
+    },
+    6: { col: 'iCount', sets: 'iCount', value: (v) => num(v, 'iCount') + 1, next: () => 4 },
+    7: { col: 'out', value: (v) => num(v, 'iTotal'), next: (v, belief) => (num(v, 'iNum') < (belief === 'for-stops-early' ? 2 : 3) ? 2 : 'end') },
   },
-  slips(s, answer, after) {
-    const out: Record<string, Entry> = {}
-    const { next } = answer
-    if (next === 'end') return out
-    if (next === 4) out['skipped-condition'] = runningTotal.exec(after).entry
-    // The variable keeps its old value, or only the number being added is written.
-    const before: Record<number, number> = { 2: s.iNum, 3: s.iCount, 5: s.iTotal, 6: s.iCount }
-    if (next in before) out['unchanged'] = { next, value: String(before[next]) }
-    if (next === 5) out['added-only'] = { next, value: String(s.iNum) }
-    return out
-  },
-  // The 2026 memo also writes the for loop's final value. Delphi leaves it undefined, so it is optional.
-  alsoAccept: (s) => (s.line === 7 && s.iNum === 3 ? [{ next: 2, value: '4' }] : undefined),
+  finalFor: { next: 2, value: '4' },
 }
 
-export const programs = [runningTotal]
+const digitSum: Program = {
+  id: 'digit-sum',
+  title: 'Adding digits',
+  code: code(
+    '|var',
+    '|  iNum, iSum : Integer;',
+    '|begin',
+    '1|  iNum := 472;',
+    '2|  iSum := 0;',
+    '3|  while iNum > 0 do',
+    '|    begin',
+    '4|      iSum := iSum + iNum MOD 10;',
+    '5|      iNum := iNum DIV 10;',
+    '|    end;',
+    '6|  redOutput.Lines.Add(IntToStr(iSum));',
+    '|end;',
+  ),
+  columns: [
+    { id: 'iNum', label: 'iNum', kind: 'number' },
+    { id: 'iSum', label: 'iSum', kind: 'number' },
+    { id: 'cond', label: 'iNum > 0 ?', kind: 'boolean' },
+    { id: 'out', label: 'Output', kind: 'number' },
+  ],
+  beliefs: ['div-mod-swapped'],
+  vars: { iNum: 0, iSum: 0 },
+  lines: {
+    1: { col: 'iNum', sets: 'iNum', value: () => 472, next: () => 2 },
+    2: { col: 'iSum', sets: 'iSum', value: () => 0, next: () => 3 },
+    3: { col: 'cond', value: (v) => num(v, 'iNum') > 0, next: (v) => (num(v, 'iNum') > 0 ? 4 : 6) },
+    4: {
+      col: 'iSum',
+      sets: 'iSum',
+      value: (v, belief) => num(v, 'iSum') + mod(num(v, 'iNum'), 10, belief),
+      next: () => 5,
+      slips: { 'added-only': (v) => num(v, 'iNum') % 10 },
+    },
+    5: { col: 'iNum', sets: 'iNum', value: (v, belief) => div(num(v, 'iNum'), 10, belief), next: () => 3 },
+    6: { col: 'out', value: (v) => num(v, 'iSum'), next: () => 'end' },
+  },
+}
+
+const spareSweets: Program = {
+  id: 'spare-sweets',
+  title: 'Spare sweets',
+  code: code(
+    '|var',
+    '|  iBag, iSweets, iSpare : Integer;',
+    '|begin',
+    '1|  iSpare := 0;',
+    '2|  for iBag := 1 to 3 do',
+    '|    begin',
+    '3|      iSweets := iBag * 7;',
+    '4|      iSpare := iSpare + iSweets MOD 5;',
+    '5|      redOutput.Lines.Add(IntToStr(iSpare));',
+    '|    end;',
+    '|end;',
+  ),
+  columns: [
+    { id: 'iSpare', label: 'iSpare', kind: 'number' },
+    { id: 'iBag', label: 'iBag', kind: 'number' },
+    { id: 'iSweets', label: 'iSweets', kind: 'number' },
+    { id: 'out', label: 'Output', kind: 'number' },
+  ],
+  beliefs: ['for-stops-early', 'div-mod-swapped'],
+  vars: { iSpare: 0, iBag: 0, iSweets: 0 },
+  lines: {
+    1: { col: 'iSpare', sets: 'iSpare', value: () => 0, next: () => 2 },
+    2: { col: 'iBag', sets: 'iBag', value: (v) => num(v, 'iBag') + 1, next: () => 3 },
+    3: { col: 'iSweets', sets: 'iSweets', value: (v) => num(v, 'iBag') * 7, next: () => 4 },
+    4: {
+      col: 'iSpare',
+      sets: 'iSpare',
+      value: (v, belief) => num(v, 'iSpare') + mod(num(v, 'iSweets'), 5, belief),
+      next: () => 5,
+      slips: { 'added-only': (v) => num(v, 'iSweets') % 5 },
+    },
+    5: { col: 'out', value: (v) => num(v, 'iSpare'), next: (v, belief) => (num(v, 'iBag') < (belief === 'for-stops-early' ? 2 : 3) ? 2 : 'end') },
+  },
+  finalFor: { next: 2, value: '4' },
+}
+
+const wordParts: Program = {
+  id: 'word-parts',
+  title: 'Parts of a word',
+  code: code(
+    '|var',
+    '|  sWord, sA, sB : String;',
+    '|  iLen : Integer;',
+    '|begin',
+    "1|  sWord := 'PRETORIA';",
+    '2|  sA := copy(sWord, 2, 3);',
+    '3|  sB := copy(sWord, 4, 4);',
+    '4|  sA := sA + sB[1];',
+    '5|  iLen := Length(sA);',
+    '6|  redOutput.Lines.Add(sA);',
+    '|end;',
+  ),
+  columns: [
+    { id: 'sWord', label: 'sWord', kind: 'text' },
+    { id: 'sA', label: 'sA', kind: 'text' },
+    { id: 'sB', label: 'sB', kind: 'text' },
+    { id: 'iLen', label: 'iLen', kind: 'number' },
+    { id: 'out', label: 'Output', kind: 'text' },
+  ],
+  beliefs: ['copy-end-position'],
+  vars: { sWord: '', sA: '', sB: '', iLen: 0 },
+  lines: {
+    1: { col: 'sWord', sets: 'sWord', value: () => 'PRETORIA', next: () => 2 },
+    2: {
+      col: 'sA',
+      sets: 'sA',
+      value: (v, belief) => copy(str(v, 'sWord'), 2, 3, belief),
+      next: () => 3,
+      slips: { 'counted-from-0': (v) => copy(str(v, 'sWord'), 3, 3) },
+    },
+    3: {
+      col: 'sB',
+      sets: 'sB',
+      value: (v, belief) => copy(str(v, 'sWord'), 4, 4, belief),
+      next: () => 4,
+      slips: { 'counted-from-0': (v) => copy(str(v, 'sWord'), 5, 4) },
+    },
+    4: {
+      col: 'sA',
+      sets: 'sA',
+      value: (v) => str(v, 'sA') + str(v, 'sB')[0],
+      next: () => 5,
+      slips: { 'counted-from-0': (v) => str(v, 'sA') + str(v, 'sB')[1] },
+    },
+    5: { col: 'iLen', sets: 'iLen', value: (v) => str(v, 'sA').length, next: () => 6 },
+    6: { col: 'out', value: (v) => str(v, 'sA'), next: () => 'end' },
+  },
+}
+
+const letterPairs: Program = {
+  id: 'letter-pairs',
+  title: 'Letter pairs',
+  code: code(
+    '|var',
+    '|  sWord, sLine : String;',
+    '|  iPos : Integer;',
+    '|begin',
+    "1|  sWord := 'CODE';",
+    "2|  sLine := '-';",
+    '3|  for iPos := 1 to 3 do',
+    '|    begin',
+    '4|      sLine := sLine + copy(sWord, iPos, 2);',
+    '5|      redOutput.Lines.Add(sLine);',
+    '|    end;',
+    '|end;',
+  ),
+  columns: [
+    { id: 'sWord', label: 'sWord', kind: 'text' },
+    { id: 'sLine', label: 'sLine', kind: 'text' },
+    { id: 'iPos', label: 'iPos', kind: 'number' },
+    { id: 'out', label: 'Output', kind: 'text' },
+  ],
+  beliefs: ['for-stops-early', 'reset-each-pass', 'copy-end-position'],
+  vars: { sWord: '', sLine: '', iPos: 0 },
+  lines: {
+    1: { col: 'sWord', sets: 'sWord', value: () => 'CODE', next: () => 2 },
+    2: { col: 'sLine', sets: 'sLine', value: () => '-', next: () => 3 },
+    3: { col: 'iPos', sets: 'iPos', value: (v) => num(v, 'iPos') + 1, next: () => 4 },
+    4: {
+      col: 'sLine',
+      sets: 'sLine',
+      value: (v, belief) =>
+        (belief === 'reset-each-pass' ? '-' : str(v, 'sLine')) + copy(str(v, 'sWord'), num(v, 'iPos'), 2, belief),
+      next: () => 5,
+      slips: {
+        'added-only': (v) => copy(str(v, 'sWord'), num(v, 'iPos'), 2),
+        'counted-from-0': (v) => str(v, 'sLine') + copy(str(v, 'sWord'), num(v, 'iPos') + 1, 2),
+      },
+    },
+    5: { col: 'out', value: (v) => str(v, 'sLine'), next: (v, belief) => (num(v, 'iPos') < (belief === 'for-stops-early' ? 2 : 3) ? 3 : 'end') },
+  },
+  finalFor: { next: 3, value: '4' },
+}
+
+const halving: Program = {
+  id: 'halving',
+  title: 'Halving',
+  code: code(
+    '|var',
+    '|  iValue, iSteps : Integer;',
+    '|begin',
+    '1|  iValue := 20;',
+    '2|  iSteps := 0;',
+    '3|  while iValue > 3 do',
+    '|    begin',
+    '4|      iValue := iValue DIV 2;',
+    '5|      Inc(iSteps);',
+    '|    end;',
+    '6|  redOutput.Lines.Add(IntToStr(iSteps));',
+    '7|  while iValue > 9 do',
+    '8|    iValue := iValue DIV 3;',
+    '9|  redOutput.Lines.Add(IntToStr(iValue));',
+    '|end;',
+  ),
+  columns: [
+    { id: 'iValue', label: 'iValue', kind: 'number' },
+    { id: 'iSteps', label: 'iSteps', kind: 'number' },
+    { id: 'over3', label: 'iValue > 3 ?', kind: 'boolean' },
+    { id: 'over9', label: 'iValue > 9 ?', kind: 'boolean' },
+    { id: 'out', label: 'Output', kind: 'number' },
+  ],
+  beliefs: ['while-runs-first', 'div-mod-swapped'],
+  vars: { iValue: 0, iSteps: 0 },
+  lines: {
+    1: { col: 'iValue', sets: 'iValue', value: () => 20, next: () => 2 },
+    2: { col: 'iSteps', sets: 'iSteps', value: () => 0, next: () => 3 },
+    3: { col: 'over3', value: (v) => num(v, 'iValue') > 3, next: (v) => (num(v, 'iValue') > 3 ? 4 : 6) },
+    4: { col: 'iValue', sets: 'iValue', value: (v, belief) => div(num(v, 'iValue'), 2, belief), next: () => 5 },
+    5: { col: 'iSteps', sets: 'iSteps', value: (v) => num(v, 'iSteps') + 1, next: () => 3 },
+    6: {
+      col: 'out',
+      value: (v) => num(v, 'iSteps'),
+      next: (v, belief) => (belief === 'while-runs-first' && num(v, 'iValue') <= 9 ? 8 : 7),
+    },
+    7: { col: 'over9', value: (v) => num(v, 'iValue') > 9, next: (v) => (num(v, 'iValue') > 9 ? 8 : 9) },
+    8: { col: 'iValue', sets: 'iValue', value: (v) => Math.floor(num(v, 'iValue') / 3), next: () => 7 },
+    9: { col: 'out', value: (v) => num(v, 'iValue'), next: () => 'end' },
+  },
+}
+
+export const programs = [runningTotal, digitSum, spareSweets, wordParts, letterPairs, halving]

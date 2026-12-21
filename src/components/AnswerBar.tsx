@@ -50,8 +50,11 @@ export function AnswerBar({ line, column, onSubmit, onEnd }: Props) {
         <input
           id="value"
           name="value"
-          inputMode="numeric"
+          inputMode={column.kind === 'number' ? 'numeric' : 'text'}
           autoComplete="off"
+          autoCapitalize="off"
+          autoCorrect="off"
+          spellCheck={false}
           autoFocus
           value={value}
           onChange={(e) => setValue(e.target.value)}

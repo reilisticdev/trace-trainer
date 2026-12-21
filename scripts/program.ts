@@ -1,34 +1,83 @@
-import type { Entry } from '../src/engine/types.ts'
 import { sameEntry } from '../src/engine/check.ts'
-import type { Snippet, Step } from '../src/engine/types.ts'
+import type { Entry, Snippet, Step } from '../src/engine/types.ts'
 
-/**
- * A snippet written by hand as "run the next line". There is no Delphi interpreter:
- * each program is a few lines of TypeScript, checked against compiled Pascal.
- */
-export interface Program<S> extends Omit<Snippet, 'steps'> {
-  init: S
-  /** Runs one line from `state`, under a wrong belief if given. */
-  exec: (state: S, belief?: string) => { entry: Entry; state: S }
-  alsoAccept?: (state: S) => Entry[] | undefined
-  /** Ordinary slips possible from `state`, when the correct answer is `answer`. */
-  slips: (state: S, answer: Entry, after: S) => Record<string, Entry>
+export type Vars = Record<string, number | string>
+export type Value = number | string | boolean
+
+/** One numbered line, written by hand. There is no Delphi interpreter. */
+export interface LineDef {
+  col: string
+  /** The variable this line changes. Condition and output lines change none. */
+  sets?: string
+  value: (v: Vars, belief?: string) => Value
+  /** Hidden bookkeeping some beliefs need. */
+  also?: (v: Vars) => Vars
+  /** The line that runs after this one, given the variables once it has run. */
+  next: (v: Vars, belief?: string) => number | 'end'
+  /** Extra ordinary slips specific to this line. */
+  slips?: Record<string, (v: Vars) => Value>
 }
 
-export function build<S>(program: Program<S>): Snippet {
-  const { init, exec, alsoAccept, slips, ...meta } = program
+export interface Program extends Omit<Snippet, 'steps' | 'lineColumn'> {
+  vars: Vars
+  lines: Record<number, LineDef>
+  /** The exam memo's optional last `for` row. Delphi leaves the value undefined. */
+  finalFor?: Entry
+}
+
+interface State {
+  at: number
+  v: Vars
+}
+
+const show = (value: Value) => (typeof value === 'boolean' ? (value ? 'True' : 'False') : String(value))
+
+function exec(lines: Program['lines'], { at, v }: State, belief?: string): { entry: Entry; state: State } {
+  const n = at === 0 ? 1 : lines[at].next(v, belief)
+  if (n === 'end') return { entry: { next: n }, state: { at, v } }
+  const line = lines[n]
+  const after = { ...v, ...line.also?.(v) }
+  if (line.sets) after[line.sets] = line.value(v) as number | string
+  return { entry: { next: n, value: show(line.value(v, belief)) }, state: { at: n, v: after } }
+}
+
+function slipsFor(lines: Program['lines'], v: Vars, answer: Entry, after: State): Record<string, Entry> {
+  if (answer.next === 'end') return {}
+  const next = answer.next
+  const line = lines[next]
+  const out: Record<string, Entry> = {}
+  const add = (id: string, value: Value) => {
+    out[id] = { next, value: show(value) }
+  }
+  if (line.sets && line.sets in v) add('unchanged', v[line.sets])
+  // A wrong True or False is a coin flip, so it can never be evidence for a belief on its own.
+  const result = line.value(v)
+  if (typeof result === 'boolean') {
+    add('true-false', !result)
+    out['skipped-condition'] = exec(lines, after).entry
+  }
+  for (const [id, slip] of Object.entries(line.slips ?? {})) add(id, slip(v))
+  return Object.fromEntries(Object.entries(out).filter(([, entry]) => !sameEntry(entry, answer)))
+}
+
+export function build({ vars, lines, finalFor, ...meta }: Program): Snippet {
   const steps: Step[] = []
-  let state = init
+  let state: State = { at: 0, v: vars }
   for (let guard = 0; guard < 200; guard++) {
-    const { entry: answer, state: after } = exec(state)
+    const { entry: answer, state: after } = exec(lines, state)
     const predictions: Record<string, Entry> = {}
     for (const belief of meta.beliefs) {
-      const wrong = exec(state, belief).entry
+      const wrong = exec(lines, state, belief).entry
       if (!sameEntry(wrong, answer)) predictions[belief] = wrong
     }
-    const rivals = Object.entries(slips(state, answer, after)).filter(([, e]) => !sameEntry(e, answer))
-    steps.push({ answer, alsoAccept: alsoAccept?.(state), predictions, slips: Object.fromEntries(rivals) })
-    if (answer.next === 'end') return { ...meta, steps }
+    steps.push({
+      answer,
+      ...(answer.next === 'end' && finalFor ? { alsoAccept: [finalFor] } : {}),
+      predictions,
+      slips: slipsFor(lines, state.v, answer, after),
+    })
+    const lineColumn = Object.fromEntries(Object.entries(lines).map(([n, line]) => [n, line.col]))
+    if (answer.next === 'end') return { ...meta, lineColumn, steps }
     state = after
   }
   throw new Error(`${meta.id}: did not finish`)

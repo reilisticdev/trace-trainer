@@ -89,6 +89,25 @@ describe('false diagnoses found in review', () => {
   })
 })
 
+it.each(snippets)('$id only offers the optional for row when the program ends', (snippet) => {
+  for (const step of snippet.steps) if (step.alsoAccept) expect(step.answer.next).toBe('end')
+})
+
+it.each(beliefs)('$id is tested by at least one snippet', ({ id }) => {
+  expect(snippets.some((s) => s.beliefs.includes(id))).toBe(true)
+})
+
+it('a single wrong True or False never names a belief', () => {
+  for (const snippet of snippets)
+    snippet.steps.forEach((step, index) => {
+      const { next, value } = step.answer
+      if (value !== 'True' && value !== 'False') return
+      const flipped: Entry = { next, value: value === 'True' ? 'False' : 'True' }
+      const s = submit(snippet, submit(snippet, { ...start, index }, flipped), flipped)
+      expect(s.stopped?.belief).toBeNull()
+    })
+})
+
 it('every probe tells a believer apart from a correct answer', () => {
   for (const { probe } of beliefs) {
     expect(probe.correct).not.toBe(probe.believer)
