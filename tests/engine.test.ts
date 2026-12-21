@@ -97,6 +97,22 @@ it.each(beliefs)('$id is tested by at least one snippet', ({ id }) => {
   expect(snippets.some((s) => s.beliefs.includes(id))).toBe(true)
 })
 
+it('a value one out never names a belief', () => {
+  for (const snippet of snippets)
+    snippet.steps.forEach((step, index) => {
+      const { next, value } = step.answer
+      if (next === 'end' || !value || value === 'True' || value === 'False') return
+      const oneOut = Number.isNaN(Number(value))
+        ? [value.slice(0, -1), value.slice(1), value + 'x']
+        : [String(Number(value) - 1), String(Number(value) + 1)]
+      for (const wrong of oneOut.filter(Boolean)) {
+        const entry = { next, value: wrong }
+        const s = submit(snippet, submit(snippet, { ...start, index }, entry), entry)
+        expect(s.stopped?.belief ?? null).toBeNull()
+      }
+    })
+})
+
 it('a single wrong True or False never names a belief', () => {
   for (const snippet of snippets)
     snippet.steps.forEach((step, index) => {

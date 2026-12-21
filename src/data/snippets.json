@@ -781,7 +781,7 @@
       },
       {
         "n": 3,
-        "text": "      iSweets := iBag * 7;"
+        "text": "      iSweets := iBag * 9;"
       },
       {
         "n": 4,
@@ -858,7 +858,7 @@
       {
         "answer": {
           "next": 3,
-          "value": "7"
+          "value": "9"
         },
         "predictions": {},
         "slips": {
@@ -871,7 +871,7 @@
       {
         "answer": {
           "next": 4,
-          "value": "2"
+          "value": "4"
         },
         "predictions": {
           "div-mod-swapped": {
@@ -889,7 +889,7 @@
       {
         "answer": {
           "next": 5,
-          "value": "2"
+          "value": "4"
         },
         "predictions": {},
         "slips": {}
@@ -910,42 +910,37 @@
       {
         "answer": {
           "next": 3,
-          "value": "14"
+          "value": "18"
         },
         "predictions": {},
         "slips": {
           "unchanged": {
             "next": 3,
-            "value": "7"
+            "value": "9"
           }
         }
       },
       {
         "answer": {
           "next": 4,
-          "value": "6"
+          "value": "7"
         },
-        "predictions": {
-          "div-mod-swapped": {
-            "next": 4,
-            "value": "4"
-          }
-        },
+        "predictions": {},
         "slips": {
           "unchanged": {
             "next": 4,
-            "value": "2"
+            "value": "4"
           },
           "added-only": {
             "next": 4,
-            "value": "4"
+            "value": "3"
           }
         }
       },
       {
         "answer": {
           "next": 5,
-          "value": "6"
+          "value": "7"
         },
         "predictions": {},
         "slips": {}
@@ -970,42 +965,42 @@
       {
         "answer": {
           "next": 3,
-          "value": "21"
+          "value": "27"
         },
         "predictions": {},
         "slips": {
           "unchanged": {
             "next": 3,
-            "value": "14"
+            "value": "18"
           }
         }
       },
       {
         "answer": {
           "next": 4,
-          "value": "7"
+          "value": "9"
         },
         "predictions": {
           "div-mod-swapped": {
             "next": 4,
-            "value": "10"
+            "value": "12"
           }
         },
         "slips": {
           "unchanged": {
             "next": 4,
-            "value": "6"
+            "value": "7"
           },
           "added-only": {
             "next": 4,
-            "value": "1"
+            "value": "2"
           }
         }
       },
       {
         "answer": {
           "next": 5,
-          "value": "7"
+          "value": "9"
         },
         "predictions": {},
         "slips": {}
@@ -1051,7 +1046,7 @@
       },
       {
         "n": 2,
-        "text": "  sA := copy(sWord, 2, 3);"
+        "text": "  sA := copy(sWord, 3, 4);"
       },
       {
         "n": 3,
@@ -1129,12 +1124,12 @@
       {
         "answer": {
           "next": 2,
-          "value": "RET"
+          "value": "ETOR"
         },
         "predictions": {
           "copy-end-position": {
             "next": 2,
-            "value": "RE"
+            "value": "ET"
           }
         },
         "slips": {
@@ -1144,7 +1139,7 @@
           },
           "counted-from-0": {
             "next": 2,
-            "value": "ETO"
+            "value": "TORI"
           }
         }
       },
@@ -1173,24 +1168,24 @@
       {
         "answer": {
           "next": 4,
-          "value": "RETT"
+          "value": "ETORT"
         },
         "predictions": {},
         "slips": {
           "unchanged": {
             "next": 4,
-            "value": "RET"
+            "value": "ETOR"
           },
           "counted-from-0": {
             "next": 4,
-            "value": "RETO"
+            "value": "ETORO"
           }
         }
       },
       {
         "answer": {
           "next": 5,
-          "value": "4"
+          "value": "5"
         },
         "predictions": {},
         "slips": {
@@ -1203,7 +1198,7 @@
       {
         "answer": {
           "next": 6,
-          "value": "RETT"
+          "value": "ETORT"
         },
         "predictions": {},
         "slips": {}
@@ -1239,14 +1234,18 @@
       },
       {
         "n": 1,
-        "text": "  sWord := 'CODE';"
+        "text": "  sWord := 'CODING';"
       },
       {
         "n": 2,
-        "text": "  sLine := '-';"
+        "text": "  redOutput.Lines.Add(copy(sWord, 3, 4));"
       },
       {
         "n": 3,
+        "text": "  sLine := '-';"
+      },
+      {
+        "n": 4,
         "text": "  for iPos := 1 to 3 do"
       },
       {
@@ -1254,11 +1253,11 @@
         "text": "    begin"
       },
       {
-        "n": 4,
+        "n": 5,
         "text": "      sLine := sLine + copy(sWord, iPos, 2);"
       },
       {
-        "n": 5,
+        "n": 6,
         "text": "      redOutput.Lines.Add(sLine);"
       },
       {
@@ -1299,16 +1298,17 @@
     ],
     "lineColumn": {
       "1": "sWord",
-      "2": "sLine",
-      "3": "iPos",
-      "4": "sLine",
-      "5": "out"
+      "2": "out",
+      "3": "sLine",
+      "4": "iPos",
+      "5": "sLine",
+      "6": "out"
     },
     "steps": [
       {
         "answer": {
           "next": 1,
-          "value": "CODE"
+          "value": "CODING"
         },
         "predictions": {},
         "slips": {
@@ -1321,53 +1321,71 @@
       {
         "answer": {
           "next": 2,
+          "value": "DING"
+        },
+        "predictions": {
+          "copy-end-position": {
+            "next": 2,
+            "value": "DI"
+          }
+        },
+        "slips": {
+          "counted-from-0": {
+            "next": 2,
+            "value": "ING"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 3,
           "value": "-"
         },
         "predictions": {},
         "slips": {
           "unchanged": {
-            "next": 2,
+            "next": 3,
             "value": ""
           }
         }
       },
       {
         "answer": {
-          "next": 3,
+          "next": 4,
           "value": "1"
         },
         "predictions": {},
         "slips": {
           "unchanged": {
-            "next": 3,
+            "next": 4,
             "value": "0"
           }
         }
       },
       {
         "answer": {
-          "next": 4,
+          "next": 5,
           "value": "-CO"
         },
         "predictions": {},
         "slips": {
           "unchanged": {
-            "next": 4,
+            "next": 5,
             "value": "-"
           },
           "added-only": {
-            "next": 4,
+            "next": 5,
             "value": "CO"
           },
           "counted-from-0": {
-            "next": 4,
+            "next": 5,
             "value": "-OD"
           }
         }
       },
       {
         "answer": {
-          "next": 5,
+          "next": 6,
           "value": "-CO"
         },
         "predictions": {},
@@ -1375,50 +1393,50 @@
       },
       {
         "answer": {
-          "next": 3,
+          "next": 4,
           "value": "2"
         },
         "predictions": {},
         "slips": {
           "unchanged": {
-            "next": 3,
+            "next": 4,
             "value": "1"
           }
         }
       },
       {
         "answer": {
-          "next": 4,
+          "next": 5,
           "value": "-COOD"
         },
         "predictions": {
           "reset-each-pass": {
-            "next": 4,
+            "next": 5,
             "value": "-OD"
           },
           "copy-end-position": {
-            "next": 4,
+            "next": 5,
             "value": "-COO"
           }
         },
         "slips": {
           "unchanged": {
-            "next": 4,
+            "next": 5,
             "value": "-CO"
           },
           "added-only": {
-            "next": 4,
+            "next": 5,
             "value": "OD"
           },
           "counted-from-0": {
-            "next": 4,
-            "value": "-CODE"
+            "next": 5,
+            "value": "-CODI"
           }
         }
       },
       {
         "answer": {
-          "next": 5,
+          "next": 6,
           "value": "-COOD"
         },
         "predictions": {},
@@ -1426,7 +1444,7 @@
       },
       {
         "answer": {
-          "next": 3,
+          "next": 4,
           "value": "3"
         },
         "predictions": {
@@ -1436,45 +1454,45 @@
         },
         "slips": {
           "unchanged": {
-            "next": 3,
+            "next": 4,
             "value": "2"
           }
         }
       },
       {
         "answer": {
-          "next": 4,
-          "value": "-COODDE"
+          "next": 5,
+          "value": "-COODDI"
         },
         "predictions": {
           "reset-each-pass": {
-            "next": 4,
-            "value": "-DE"
+            "next": 5,
+            "value": "-DI"
           },
           "copy-end-position": {
-            "next": 4,
+            "next": 5,
             "value": "-COOD"
           }
         },
         "slips": {
           "unchanged": {
-            "next": 4,
+            "next": 5,
             "value": "-COOD"
           },
           "added-only": {
-            "next": 4,
-            "value": "DE"
+            "next": 5,
+            "value": "DI"
           },
           "counted-from-0": {
-            "next": 4,
-            "value": "-COODE"
+            "next": 5,
+            "value": "-COODIN"
           }
         }
       },
       {
         "answer": {
-          "next": 5,
-          "value": "-COODDE"
+          "next": 6,
+          "value": "-COODDI"
         },
         "predictions": {},
         "slips": {}
@@ -1485,7 +1503,7 @@
         },
         "alsoAccept": [
           {
-            "next": 3,
+            "next": 4,
             "value": "4"
           }
         ],

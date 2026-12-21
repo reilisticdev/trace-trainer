@@ -125,7 +125,7 @@ const spareSweets: Program = {
     '1|  iSpare := 0;',
     '2|  for iBag := 1 to 3 do',
     '|    begin',
-    '3|      iSweets := iBag * 7;',
+    '3|      iSweets := iBag * 9;',
     '4|      iSpare := iSpare + iSweets MOD 5;',
     '5|      redOutput.Lines.Add(IntToStr(iSpare));',
     '|    end;',
@@ -142,7 +142,7 @@ const spareSweets: Program = {
   lines: {
     1: { col: 'iSpare', sets: 'iSpare', value: () => 0, next: () => 2 },
     2: { col: 'iBag', sets: 'iBag', value: (v) => num(v, 'iBag') + 1, next: () => 3 },
-    3: { col: 'iSweets', sets: 'iSweets', value: (v) => num(v, 'iBag') * 7, next: () => 4 },
+    3: { col: 'iSweets', sets: 'iSweets', value: (v) => num(v, 'iBag') * 9, next: () => 4 },
     4: {
       col: 'iSpare',
       sets: 'iSpare',
@@ -164,7 +164,7 @@ const wordParts: Program = {
     '|  iLen : Integer;',
     '|begin',
     "1|  sWord := 'PRETORIA';",
-    '2|  sA := copy(sWord, 2, 3);',
+    '2|  sA := copy(sWord, 3, 4);',
     '3|  sB := copy(sWord, 4, 4);',
     '4|  sA := sA + sB[1];',
     '5|  iLen := Length(sA);',
@@ -185,9 +185,9 @@ const wordParts: Program = {
     2: {
       col: 'sA',
       sets: 'sA',
-      value: (v, belief) => copy(str(v, 'sWord'), 2, 3, belief),
+      value: (v, belief) => copy(str(v, 'sWord'), 3, 4, belief),
       next: () => 3,
-      slips: { 'counted-from-0': (v) => copy(str(v, 'sWord'), 3, 3) },
+      slips: { 'counted-from-0': (v) => copy(str(v, 'sWord'), 4, 4) },
     },
     3: {
       col: 'sB',
@@ -216,12 +216,13 @@ const letterPairs: Program = {
     '|  sWord, sLine : String;',
     '|  iPos : Integer;',
     '|begin',
-    "1|  sWord := 'CODE';",
-    "2|  sLine := '-';",
-    '3|  for iPos := 1 to 3 do',
+    "1|  sWord := 'CODING';",
+    '2|  redOutput.Lines.Add(copy(sWord, 3, 4));',
+    "3|  sLine := '-';",
+    '4|  for iPos := 1 to 3 do',
     '|    begin',
-    '4|      sLine := sLine + copy(sWord, iPos, 2);',
-    '5|      redOutput.Lines.Add(sLine);',
+    '5|      sLine := sLine + copy(sWord, iPos, 2);',
+    '6|      redOutput.Lines.Add(sLine);',
     '|    end;',
     '|end;',
   ),
@@ -234,23 +235,29 @@ const letterPairs: Program = {
   beliefs: ['for-stops-early', 'reset-each-pass', 'copy-end-position'],
   vars: { sWord: '', sLine: '', iPos: 0 },
   lines: {
-    1: { col: 'sWord', sets: 'sWord', value: () => 'CODE', next: () => 2 },
-    2: { col: 'sLine', sets: 'sLine', value: () => '-', next: () => 3 },
-    3: { col: 'iPos', sets: 'iPos', value: (v) => num(v, 'iPos') + 1, next: () => 4 },
-    4: {
+    1: { col: 'sWord', sets: 'sWord', value: () => 'CODING', next: () => 2 },
+    2: {
+      col: 'out',
+      value: (v, belief) => copy(str(v, 'sWord'), 3, 4, belief),
+      next: () => 3,
+      slips: { 'counted-from-0': (v) => copy(str(v, 'sWord'), 4, 4) },
+    },
+    3: { col: 'sLine', sets: 'sLine', value: () => '-', next: () => 4 },
+    4: { col: 'iPos', sets: 'iPos', value: (v) => num(v, 'iPos') + 1, next: () => 5 },
+    5: {
       col: 'sLine',
       sets: 'sLine',
       value: (v, belief) =>
         (belief === 'reset-each-pass' ? '-' : str(v, 'sLine')) + copy(str(v, 'sWord'), num(v, 'iPos'), 2, belief),
-      next: () => 5,
+      next: () => 6,
       slips: {
         'added-only': (v) => copy(str(v, 'sWord'), num(v, 'iPos'), 2),
         'counted-from-0': (v) => str(v, 'sLine') + copy(str(v, 'sWord'), num(v, 'iPos') + 1, 2),
       },
     },
-    5: { col: 'out', value: (v) => str(v, 'sLine'), next: (v, belief) => (num(v, 'iPos') < (belief === 'for-stops-early' ? 2 : 3) ? 3 : 'end') },
+    6: { col: 'out', value: (v) => str(v, 'sLine'), next: (v, belief) => (num(v, 'iPos') < (belief === 'for-stops-early' ? 2 : 3) ? 4 : 'end') },
   },
-  finalFor: { next: 3, value: '4' },
+  finalFor: { next: 4, value: '4' },
 }
 
 const halving: Program = {

@@ -21,6 +21,7 @@ Judging: problem 30, originality 25, prototype 25, evaluation and planning 20.
 ## Rules
 - Correctness, tests and evaluation are never cut.
 - Name a belief only when the student repeats the answer and exactly one rule predicts it. Else "not sure why".
+  A lone True/False or a value one out is never evidence.
 - Every snippet needs a compiler check, and every belief must be uniquely separable on it.
 - One row per executed numbered line, only the changed value filled, as in DBE memos.
 - Do not claim "marks like DBE". Original snippets only; never copy exam code.

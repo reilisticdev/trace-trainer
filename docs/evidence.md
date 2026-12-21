@@ -29,6 +29,8 @@ Reported there, originals not read by us:
 | A while loop runs before it checks | Area only (while loops) |
 | The total starts again on every pass | Area only (variables, initialisation) |
 | The for loop stops before its last value | None found. Keep only as a stated hypothesis |
+| DIV and MOD are swapped | The DBE papers show MOD is examined. No evidence found that learners swap the two |
+| The third number in copy is where to stop | DBE Nov 2024 Paper 2 Q5.1.1 offers `copy(sDate,4,5)` as the wrong option for extracting the month, which is this reading. It shows examiners anticipate it, not how common it is |
 
 The appendix catalogue, which may name these precisely, was not available. The Chiodini et al. (2021)
 misconception inventory had no match that we found.
@@ -56,6 +58,12 @@ near-complete code. "Many students were weak at these tasks, especially the latt
 
 Do not overstate it. These were university novices, not South African matric or Delphi students, and
 the weaker task was completion, not tracing.
+
+Figures from the full text, for the 556 students given all twelve multiple-choice questions. The
+questions mix both tasks, so these are not tracing-only scores:
+
+- 23% (127 students) scored 4 or lower out of 12; 27% scored 10 to 12 (Table 3.1, p. 121).
+- Question 2, a predict-the-result question, was answered correctly by 65% of those who attempted it (p. 122).
 
 ## Qian and Lehman (2017): full text not read
 
