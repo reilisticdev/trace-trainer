@@ -53,11 +53,6 @@ researcher Jacqui Muller says learners "are not yet mastering their ability to i
 solve problems to the level that is required". Cite only as one researcher's view. Do not use the
 article's candidate figures; they look garbled.
 
-## For the user
-
-Download Sorva's full thesis (Aalto's site blocks automated fetches). Appendix A may support or replace
-the for-loop belief.
-
 ## Lister et al. (2004): novices are weak at reading and tracing code
 
 Lister, R. et al. (2004). A multi-national study of reading and tracing skills in novice programmers.

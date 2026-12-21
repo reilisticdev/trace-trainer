@@ -13,7 +13,7 @@
 - Entry is "tap the next line, then type what changed". This stops skipped rows breaking alignment.
 - The student checks a wrong answer once before any diagnosis, to catch typos.
 - The 2026 memo writes `iLoop = 4` after a `for` loop. Delphi leaves it undefined, so it is optional.
-- Code lives in C:\dev\Personal\trace-trainer, on `main`.
+- Code lives on `main`.
 
 ## Council on the idea (simulated reviewers, not user testing)
 
