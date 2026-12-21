@@ -2,21 +2,37 @@ import { useRef, useState } from 'react'
 import { Tracer, type Progress } from './components/Tracer.tsx'
 import snippetsJson from './data/snippets.json'
 import beliefsJson from './data/beliefs.json'
+import { restore } from './engine/session.ts'
 import { addRetest, passStep, retestSnippet } from './engine/queue.ts'
 import type { Snippet } from './engine/types.ts'
+import { read, write } from './storage.ts'
 import { useRetests } from './useRetests.ts'
 
 const snippets = snippetsJson as unknown as Snippet[]
+const progressKey = 'trace-trainer.progress'
+
+/** Saved traces by snippet id, and the snippet that was open. */
+function loadProgress(): { open: number; traces: Record<string, Progress> } {
+  const saved = (read(progressKey) ?? {}) as { open?: unknown; traces?: Record<string, Partial<Progress> | null> }
+  const traces: Record<string, Progress> = {}
+  for (const snippet of snippets) {
+    const trace = saved.traces?.[snippet.id]
+    const session = restore(snippet, trace?.session)
+    if (session) traces[snippet.id] = { session, stops: Number.isInteger(trace?.stops) ? Number(trace?.stops) : 0 }
+  }
+  return { open: Math.max(0, snippets.findIndex((s) => s.id === saved.open)), traces }
+}
 
 export function App() {
-  const [index, setIndex] = useState(0)
+  const [saved] = useState(loadProgress)
+  const [index, setIndex] = useState(saved.open)
   const snippet = snippets[index]
   const [retests, setRetests] = useRetests()
   const retest = retestSnippet(snippets, retests, index)
   const waiting = beliefsJson.filter((b) => retests.some((r) => r.belief === b.id))
 
-  // Progress is kept for the visit, so changing snippet by mistake loses nothing.
-  const progress = useRef<Record<string, Progress>>({})
+  // Kept across snippets and reloads, so a wrong tap or a refresh loses nothing.
+  const progress = useRef(saved.traces)
 
   function open(i: number) {
     setIndex(i)
@@ -33,7 +49,7 @@ export function App() {
     <main className="mx-auto max-w-5xl px-4 pt-4">
       <header className="pb-3">
         <h1 className="text-2xl font-bold">Trace trainer</h1>
-        <p className="max-w-prose">Tap the code line that runs next, then answer what it changes. Stuck on a step? The app tries to work out why.</p>
+        <p className="text-pretty">Tap the code line that runs next, then answer what it changes. Stuck on a step? The app tries to work out why.</p>
       </header>
       <label htmlFor="snippet" className="sr-only">Snippet</label>
       <select
@@ -58,7 +74,11 @@ export function App() {
         nextLabel={retest === null ? 'Next snippet' : `Retest: ${snippets[retest].title.toLowerCase()}`}
         onNext={() => moveOn(retest ?? (index + 1) % snippets.length)}
         saved={progress.current[snippet.id]}
-        onSave={(p) => (progress.current[snippet.id] = p)}
+        onSave={(p) => {
+          progress.current[snippet.id] = p
+          write(progressKey, { open: snippet.id, traces: progress.current })
+        }}
+        hasExample={index === 0}
         onPassed={(step) => setRetests((q) => passStep(q, step, snippet.id))}
         onConfirm={(belief) => setRetests((q) => addRetest(q, belief, snippet.id))}
       />

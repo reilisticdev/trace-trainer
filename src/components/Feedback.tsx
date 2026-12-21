@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { IdeaRun } from './IdeaRun.tsx'
 import type { Belief, Entry, Snippet } from '../engine/types.ts'
 
 interface Props {
@@ -6,6 +7,8 @@ interface Props {
   answer: Entry
   belief: Belief | undefined
   skippedCondition: boolean
+  /** This is the ready-made mistake, not the student's own. */
+  example: boolean
   onContinue: () => void
   /** The student also picked the believer's answer on the short question. */
   onConfirm: (belief: string) => void
@@ -17,7 +20,7 @@ function describe(snippet: Snippet, entry: Entry) {
   return `line ${entry.next} runs, and ${column?.id === 'out' ? 'the output is' : `${column?.label.replace(' ?', '')} is`} ${entry.value}.`
 }
 
-export function Feedback({ snippet, answer, belief, skippedCondition, onContinue, onConfirm }: Props) {
+export function Feedback({ snippet, answer, belief, skippedCondition, example, onContinue, onConfirm }: Props) {
   const [picked, setPicked] = useState<number | null>(null)
   const result = useRef<HTMLDivElement>(null)
   // The panel grows once answered. Bring the verdict into it, and the circled cell back above it.
@@ -29,7 +32,7 @@ export function Feedback({ snippet, answer, belief, skippedCondition, onContinue
   }, [picked])
   const next = (
     <button type="button" className="mt-3 min-h-11 w-full rounded bg-pen px-5 font-bold text-white hover:bg-ink" onClick={onContinue}>
-      Fill in the right row and continue
+      {example ? 'Start my own trace' : 'Fill in the right row and continue'}
     </button>
   )
 
@@ -48,7 +51,10 @@ export function Feedback({ snippet, answer, belief, skippedCondition, onContinue
   const { probe } = belief
   return (
     <div>
-      <p id="verdict" className="font-bold text-marker">Not quite. Try this short one.</p>
+      <p id="verdict" className="font-bold text-marker">
+        {example ? 'Example: a learner skipped the check on line 4 and ran line 5, twice.' : 'Not quite. Try this short one.'}
+      </p>
+      {example && <p>The app asks a short question to find out why. Choose {probe.options[probe.believer]}, as that learner would.</p>}
       <pre className="my-2 bg-shade p-2 font-mono text-[13px]" translate="no">{probe.code.join('\n')}</pre>
       <p className="pb-2 font-bold">{probe.question}</p>
       <div className="grid grid-cols-3 gap-2">
@@ -69,7 +75,7 @@ export function Feedback({ snippet, answer, belief, skippedCondition, onContinue
         ))}
       </div>
       {picked !== null && (
-        <div className="pt-3" role="status" tabIndex={-1} ref={result}>
+        <div className="space-y-2 pt-3" role="status" tabIndex={-1} ref={result}>
           <p className="font-bold">
             {picked === probe.believer
               ? `Likely mix-up: ${belief.name.toLowerCase()}.`
@@ -78,8 +84,11 @@ export function Feedback({ snippet, answer, belief, skippedCondition, onContinue
                 : 'Not that either.'}
           </p>
           <p>{belief.explanation} The answer is {probe.options[probe.correct]}.</p>
-          {picked === probe.believer && <p>You’ll see this idea again on another snippet.</p>}
-          <p className="mt-2">The right row: {describe(snippet, answer)}</p>
+          {picked === probe.believer && (
+            <IdeaRun snippet={snippet} belief={belief.id} title={example ? 'That idea, run on this whole program' : 'Your idea, run on this whole program'} />
+          )}
+          {picked === probe.believer && <p>{example ? 'In a real trace, this idea would come back on another snippet.' : 'You’ll see this idea again on another snippet.'}</p>}
+          <p>The right row: {describe(snippet, answer)}</p>
           {next}
         </div>
       )}

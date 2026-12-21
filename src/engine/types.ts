@@ -22,6 +22,12 @@ export interface Step {
   slips: Record<string, Entry>
 }
 
+export interface Printed {
+  shown: string[]
+  /** False if it would go round for ever. */
+  ends: boolean
+}
+
 export interface Snippet {
   id: string
   title: string
@@ -30,6 +36,9 @@ export interface Snippet {
   /** Which column each numbered line writes to. */
   lineColumn: Record<string, string>
   beliefs: string[]
+  /** What the program really prints, and what it would print if each belief were true. */
+  prints: string[]
+  wouldPrint: Record<string, Printed>
   steps: Step[]
 }
 

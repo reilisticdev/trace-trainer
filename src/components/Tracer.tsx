@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnswerBar } from './AnswerBar.tsx'
 import { CodeBlock } from './CodeBlock.tsx'
 import { Feedback } from './Feedback.tsx'
 import { TraceTable } from './TraceTable.tsx'
 import beliefsJson from '../data/beliefs.json'
-import { carryOn, start, submit, type Session } from '../engine/session.ts'
+import { carryOn, exampleMistake, start, submit, type Session } from '../engine/session.ts'
 import type { Belief, Entry, Line, Snippet, Step } from '../engine/types.ts'
 
 const beliefs = beliefsJson as Belief[]
@@ -15,7 +15,9 @@ interface Props {
   nextLabel: string
   onPassed: (step: Step) => void
   onConfirm: (belief: string) => void
-  /** Progress on this snippet from earlier in the visit. */
+  /** Offer a ready-made mistake, for someone who does not know Delphi. */
+  hasExample: boolean
+  /** Progress on this snippet from earlier. */
   saved: Progress | undefined
   onSave: (progress: Progress) => void
 }
@@ -25,14 +27,17 @@ export interface Progress {
   stops: number
 }
 
-export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm, saved, onSave }: Props) {
-  const [session, setSession] = useState(saved?.session ?? start)
+export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm, hasExample, saved, onSave }: Props) {
+  const [trace, setSession] = useState(saved?.session ?? start)
+  // The example is shown in place of the trace, which stays as it was underneath.
+  const [example, setExample] = useState(false)
+  const session = useMemo(() => (example ? exampleMistake(snippet) : trace), [example, snippet, trace])
   const [line, setLine] = useState<Line | null>(null)
   const [attempt, setAttempt] = useState(0)
   const [stops, setStops] = useState(saved?.stops ?? 0)
   useEffect(() => {
-    onSave({ session, stops })
-  }, [session, stops])
+    onSave({ session: trace, stops })
+  }, [trace, stops])
 
   const step = snippet.steps[session.index]
   const rows = snippet.steps.slice(0, session.index).map((s) => s.answer)
@@ -51,6 +56,12 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm, saved,
 
   // A second tap in the same place within 400 ms is a double tap, not a new answer.
   const tap = useRef({ time: -1000, x: 0, y: 0 })
+
+  function showExample(on: boolean) {
+    setExample(on)
+    setLine(null)
+    setAttempt(attempt + 1)
+  }
 
   function send(entry: Entry) {
     const next = submit(snippet, session, entry)
@@ -75,7 +86,12 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm, saved,
       }}
       className="pb-[80vh] md:grid md:grid-cols-2 md:grid-rows-[auto_1fr] md:items-start md:gap-x-8 md:pb-12">
       <section className="md:row-span-2">
-                <CodeBlock
+        {hasExample && !example && (
+          <button type="button" className="mb-2 min-h-11 rounded border-2 border-pen px-4 font-bold text-pen hover:bg-shade" onClick={() => showExample(true)}>
+            Try an example mistake
+          </button>
+        )}
+        <CodeBlock
           code={snippet.code}
           current={current}
           chosen={line}
@@ -84,7 +100,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm, saved,
       </section>
 
       <section className="pt-4 md:col-start-2 md:row-start-2">
-        <TraceTable snippet={snippet} rows={shown} wrong={session.stopped?.entry} />
+        <TraceTable snippet={snippet} title={example ? 'Example trace table' : 'Your trace table'} rows={shown} wrong={session.stopped?.entry} />
       </section>
 
       <div
@@ -103,7 +119,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm, saved,
               <p id="verdict" className="pb-2 font-bold">Trace complete. {stops === 0 ? 'No mistakes stopped you.' : `You were stopped ${stops} ${stops === 1 ? 'time' : 'times'}.`}</p>
               {session.optional && <p className="pb-2">Your last for row is fine. Delphi leaves that value undefined, so it is optional.</p>}
               <div className="grid grid-cols-2 gap-3">
-                <button type="button" className="min-h-11 rounded border-2 border-pen font-bold text-pen hover:bg-shade" onClick={() => { setSession(start); setStops(0) }}>
+                <button type="button" className="min-h-11 rounded border-2 border-pen font-bold text-pen hover:bg-shade" onClick={() => { setSession(start); setStops(0); setAttempt(attempt + 1) }}>
                   Trace it again
                 </button>
                 <button type="button" className="min-h-11 rounded bg-pen font-bold text-white hover:bg-ink" onClick={onNext}>
@@ -113,13 +129,18 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm, saved,
             </div>
           ) : session.stopped ? (
             <Feedback
-              key={session.index}
+              key={example ? 'example' : session.index}
               snippet={snippet}
               answer={step.answer}
               skippedCondition={session.stopped.skippedCondition}
               belief={beliefs.find((b) => b.id === session.stopped?.belief)}
-              onContinue={() => setSession(carryOn(session))}
-              onConfirm={onConfirm}
+              example={example}
+              onContinue={() => {
+                if (example) return showExample(false)
+                setSession(carryOn(session))
+                setAttempt(attempt + 1)
+              }}
+              onConfirm={(belief) => !example && onConfirm(belief)}
             />
           ) : (
             <AnswerBar

@@ -53,6 +53,28 @@ async page => {
       overflow = Math.max(overflow, await page.evaluate(() => document.documentElement.scrollWidth - innerWidth));
     }
 
+    // The example mistake, start to finish, must leave no trace of itself. Still offline.
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await page.getByRole('button', { name: 'Try an example mistake' }).click();
+    await page.waitForTimeout(450);
+    await page.getByRole('button', { name: '15', exact: true }).click();
+    const example = await page.getByText('Likely mix-up').textContent();
+    await page.waitForTimeout(450);
+    await page.getByRole('button', { name: 'Start my own trace' }).click();
+    const exampleLeftNothing = (await page.getByText('To check again').count()) === 0 && (await page.getByText('Your first row will appear here').count()) === 1;
+
+    // A reload keeps the open snippet and its rows.
+    await page.locator('#snippet').selectOption('1');
+    for (const step of snippets[1].steps.slice(0, 5)) await answer(snippets[1], step.answer);
+    await page.reload();
+    const kept = `${await page.locator('#snippet').inputValue()}:${await page.locator('tbody tr').count()}`;
+
+    // Damaged storage must not break the page.
+    await page.evaluate(() => { localStorage.setItem('trace-trainer.progress', '{"open":7,"traces":{"running-total":{"session":{"index":999}}}}'); localStorage.setItem('trace-trainer.retests', '[null]'); });
+    await page.reload();
+    const survivesDamage = await page.getByText('Your first row will appear here').isVisible();
+
     // Mistake, follow-up question, then the retest on another snippet. Still offline.
     await page.evaluate(() => localStorage.clear());
     await page.reload();
@@ -76,7 +98,7 @@ async page => {
     for (const step of second.steps.slice(0, catches + 1)) await answer(second, step.answer);
     const cleared = (await page.getByText('To check again').count()) === 0;
 
-    report[name] = { worker, manifest, offline, font, completed, overflow, lostFocus, named, offered, cleared };
+    report[name] = { worker, manifest, offline, font, completed, overflow, lostFocus, example, exampleLeftNothing, kept, survivesDamage, named, offered, cleared };
   }
   await context.setOffline(false);
   return { ...report, errors, failed };

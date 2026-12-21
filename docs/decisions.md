@@ -48,5 +48,8 @@ Counted as the day 1 council. Next: end of day 4.
 - 22 Dec: nine simulated reviewers (five on the live site, four on files), scoring before the fixes. Scores: judge 66 (files) and 67 (live) out of 100, teacher 7/10,
   student 6/10, engineer 7/10. Fixed: invalid while follow-up, missed diagnosis after a False check,
   double taps, small-phone layout, focus and screen-reader gaps, lost progress on snippet change, headers.
-- Not done: saving progress across reloads; an "example mistake" button; a reason for each "not sure".
+- Not done: a reason for each "not sure".
 - 22 Dec: published to github.com/reilisticdev/trace-trainer and https://trace-trainer.vercel.app.
+- Added "Try an example mistake", for people who do not know Delphi, and progress that survives a reload.
+- Added "your idea, run": the whole program under the named belief, beside its real output. One strong
+  feature was chosen over several small ones. Prior art is credited in evidence.md.

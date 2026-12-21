@@ -1,10 +1,11 @@
 # Trace trainer: find out why your Delphi trace went wrong
 
-A trace practice app for South African matric IT learners. When a trace goes wrong it stops at that
-entry, asks one short follow-up question, and names the wrong idea behind the mistake, or says it is not
-sure.
+A trace practice app for South African matric IT learners. When a trace goes wrong it stops at that entry,
+asks one short question, and names the wrong idea behind the mistake, or says it is not sure. Then it runs
+the whole program *as if that idea were true*, beside what Delphi really prints.
 
-- **Try it:** https://trace-trainer.vercel.app (works offline after the first load)
+- **Try it:** https://trace-trainer.vercel.app. Press **Try an example mistake** to see the whole idea in
+  two taps, with no Delphi needed.
 - **Code:** https://github.com/reilisticdev/trace-trainer
 
 ![The trace table filling in on a phone](screenshots/1-trace-table.png)
@@ -42,7 +43,10 @@ cover IT, so I make no claim about how many learners this affects.
 2. A wrong entry gets one chance to try the step again, without saying which part is wrong.
 3. If the same answer comes back and it fits exactly one belief, a three-line question tests that belief.
 4. The app names the mix-up only if the learner also answers that question the believer's way.
-5. A confirmed belief is queued and tested again on a different snippet.
+5. It then runs their idea on the whole program. A learner who thinks a `while` loop runs once before it
+   checks sees that the program would print 11, 13, 19, when it really prints 10, 12, 18. Mixing up `DIV` and
+   `MOD` in another snippet gives a program that would never finish.
+6. A confirmed belief is queued and tested again on a different snippet.
 
 ![A wrong entry circled, with the follow-up question](screenshots/3-follow-up.png)
 ![The named belief and why](screenshots/4-named.png)
@@ -61,8 +65,17 @@ study would have to confirm ([evidence](evidence.md)):
 ## What is new, and what is not
 
 Diagnosing the faulty rule behind a wrong answer is an old idea: Brown and Burton's BUGGY did it for
-arithmetic in [1978][buggy]. The contribution here is applying it to Delphi tracing as South African learners are
-examined on it, on a phone, with no server.
+arithmetic in [1978][buggy]. In programming, Sekiya and Yamaguchi published a [tracing quiz set][sekiya] to
+identify misconceptions in 2013, and [Lu and Krishnamurthi][smol] (2024) built "misinterpreters", which run
+code under a misconception, to classify university students' answers.
+
+This project puts that kind of engine in the learner's hands. Instead of only classifying the answer, it
+shows the learner their own idea running to the end. Setting a wrong idea against what really happens is
+called cognitive conflict. Combined with visualisation, it helped novices build better mental models of
+assignment in an [initial study][conflict]. That study was not about tracing, Delphi or this app.
+
+The rest of what is new is the setting: Delphi tracing as South African learners are examined on it, on a
+phone, with no server.
 
 I tried three free trace table tools ([notes](research.md)). One, [TraceTablePractice][ttp], marks every
 cell and shows expected against actual; in my test it said "Well done!" with a wrong final output. The
@@ -100,6 +113,7 @@ or copying the wrong value. Each is now blocked and has a test.
 | Can each belief be told apart where it first shows? | Yes, all five (unit tests) |
 | Do ordinary slips look like beliefs? | Of 439 simulated slips at steps where a belief is possible, 5 (1.1%) brought up its follow-up question. Three of them are an early "Program ends" |
 | What about AI "students"? | 24 traces: 6 beliefs suspected, all the one the persona was given; 0 others; 10 "not sure"; 8 had no mistake |
+| Is "your idea, run" right? | Yes, for all 12 snippet and belief pairs, against versions written separately by hand |
 | Does the live site work offline? | Yes, on phone and desktop sizes, with the network cut |
 
 Read these carefully. The slips are ones I thought of. Tapping "Program ends" too early brings up the
@@ -138,3 +152,6 @@ are AI simulations, never people. The app itself uses no AI.
 [lister]: https://doi.org/10.1145/1041624.1041673
 [buggy]: https://doi.org/10.1207/s15516709cog0202_4
 [ttp]: https://tracetablepractice.netlify.app/
+[sekiya]: https://doi.org/10.1145/2526968.2526978
+[smol]: https://doi.org/10.1145/3649823
+[conflict]: https://doi.org/10.1145/1352135.1352253

@@ -1,18 +1,28 @@
 {
   "name": "trace-trainer",
+  "version": "1.0.0",
   "private": true,
-  "version": "0.1.0",
   "type": "module",
+  "description": "Delphi trace practice for South African matric IT that works out why a trace went wrong.",
+  "homepage": "https://trace-trainer.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/reilisticdev/trace-trainer.git"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:browser": "node scripts/browser.ts",
+    "test:live": "node scripts/live.ts",
     "traces": "node scripts/generate.ts",
     "evaluate": "node scripts/evaluate.ts",
     "replay": "node scripts/replay.ts",
-    "devpost": "node scripts/devpost.ts",
-    "test:live": "node scripts/live.ts"
+    "devpost": "node scripts/devpost.ts"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.3.1",

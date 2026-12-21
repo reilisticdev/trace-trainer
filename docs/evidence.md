@@ -19,6 +19,22 @@ skills. *Cognitive Science* 2(2), 155-192. [doi:10.1207/s15516709cog0202_4](http
 Checked against bibliographic records, not the full text. It diagnoses arithmetic bugs. We claim an
 application of the idea to Delphi tracing, not the invention.
 
+## Prior work on misconceptions in programming
+
+- Lu, K.-C. and Krishnamurthi, S. (2024). Identifying and correcting programming language behavior
+  misconceptions. OOPSLA. [doi:10.1145/3649823](https://doi.org/10.1145/3649823). Section 7.1 read: they built
+  "misinterpreters", interpreters for a misconception, to classify answers. The closest relative of our
+  engine. Their tutor also uses refutation texts. University students, not Delphi.
+- Sekiya, T. and Yamaguchi, K. (2013). Tracing quiz set to identify novices' programming misconceptions.
+  Koli Calling, 87-95. [doi:10.1145/2526968.2526978](https://doi.org/10.1145/2526968.2526978). Bibliographic
+  record only, so cite it only for what its title says.
+- Ma, L. et al. (2008). Using cognitive conflict and visualisation to improve mental models held by novice
+  programmers. SIGCSE, 342-346. [doi:10.1145/1352135.1352253](https://doi.org/10.1145/1352135.1352253).
+  [Abstract read](https://strathprints.strath.ac.uk/id/eprint/32524): visualisation, alone or with cognitive
+  conflict, helped with value assignment; the combination did better on the harder topic of reference
+  assignment. Described as an initial study. It motivates "your idea, run". It is not evidence that our
+  feature works.
+
 ## DBE NSC diagnostic reports: no IT coverage
 
 The [DBE reports page](https://www.education.gov.za/Resources/Reports.aspx) lists three books each for

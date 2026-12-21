@@ -7,7 +7,7 @@ Deadline 29 Dec 2026 07:45 SAST. Freeze 28 Dec 18:00 SAST. Later: Syntax Hacks, 
 Judging: problem 30, originality 25, prototype 25, evaluation and planning 20.
 
 ## Commands
-- `pnpm dev`, `pnpm build`, `pnpm test`
+- `pnpm dev`, `pnpm build`, `pnpm test`, `pnpm test:browser`, `pnpm test:live`
 - `pnpm traces` regenerates `src/data/snippets.json` from `scripts/snippets.ts`. Never hand-edit it.
 
 ## Layout

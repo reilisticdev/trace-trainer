@@ -2,17 +2,18 @@ import type { Entry, Snippet } from '../engine/types.ts'
 
 interface Props {
   snippet: Snippet
+  title: string
   rows: Entry[]
   wrong?: Entry
 }
 
 const reveal = (row: HTMLTableRowElement | null) => row?.scrollIntoView({ block: 'nearest' })
 
-export function TraceTable({ snippet, rows, wrong }: Props) {
+export function TraceTable({ snippet, title, rows, wrong }: Props) {
   const all = [...rows.map((entry) => ({ entry, bad: false })), ...(wrong ? [{ entry: wrong, bad: true }] : [])]
   return (
     <table className="w-full table-fixed border-collapse text-center text-sm tabular-nums">
-      <caption className="pb-1 text-left text-base font-bold">Your trace table</caption>
+      <caption className="pb-1 text-left text-base font-bold">{title}</caption>
       <thead>
         <tr>
           {['Line', ...snippet.columns.map((c) => c.label)].map((label) => (

@@ -56,7 +56,13 @@ async page => {
   await page.getByText('Trace complete').waitFor();
   await axe('complete');
 
+  await page.evaluate(() => localStorage.clear());
   await page.reload();
+  await page.getByRole('button', { name: 'Try an example mistake' }).click(); await axe('example');
+  await page.waitForTimeout(450);
+  await page.getByRole('button', { name: '15', exact: true }).click(); await axe('example answered');
+  await page.waitForTimeout(450);
+  await page.getByRole('button', { name: 'Start my own trace' }).click();
   const click = n => page.locator(`button[data-line="${n}"]`).click();
   const num = async v => { await page.locator('#value').fill(v); await page.getByRole('button', { name: 'Check' }).click(); };
   await click(1); await axe('typing');

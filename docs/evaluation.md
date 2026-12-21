@@ -6,6 +6,7 @@
 |---|---|---|
 | Do the traces match real code? | Compiled in Free Pascal, Delphi mode (`tests/pascal/`) | All 6 snippets match step for step |
 | Can each belief be told apart? | Unit tests: unique among beliefs and slips where it first shows | All 5 beliefs, on 2 or 3 snippets each |
+| Is "your idea, run" right? | `tests/beliefs.test.ts`: each belief written again as ordinary code | All 12 snippet and belief pairs match, and all differ from the real output |
 | Are slips mistaken for beliefs? | [Slip stress test](evaluation-slips.md), simulated | At steps where a belief is possible, 5 of 439 slips (1.1%) led to its follow-up question |
 | Do written traces lead to sensible names? | [Persona replay](evaluation-personas.md), 4 AI personas, 24 traces | 6 named as described, 0 others, 10 "not sure", 8 with no mistake |
 | Does the screen agree with the engine? | `tests/e2e/persona-flow.js` plays the persona traces in the browser | Same verdict at all 16 stops |

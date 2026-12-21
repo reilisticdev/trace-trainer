@@ -15,13 +15,13 @@ async outer => {
   await page.evaluate(() => document.querySelector('table').scrollIntoView({ block: 'center' }));
   await shot('1-trace-table');
 
-  await page.reload(); await start(); await line(5); await num('11'); await line(5); await num('11');
+  await page.evaluate(() => localStorage.clear()); await page.reload(); await start(); await line(5); await num('11'); await line(5); await num('11');
   await page.getByText('Try this short one').waitFor();
   await shot('3-follow-up');
   await bool('15');
   await shot('4-named');
 
-  await page.reload(); await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => localStorage.removeItem('trace-trainer.progress')); await page.reload(); await page.evaluate(() => window.scrollTo(0, 0));
   await shot('5-retest-queue');
 
   await start(); await line(4); await bool('False'); await line(7); await num('99'); await line(7); await num('99');

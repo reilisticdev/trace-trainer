@@ -4,6 +4,8 @@
 async page => {
   await page.setViewportSize({ width: 375, height: 740 });
   await page.goto('http://localhost:5173/');
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
   await page.locator('button[data-line="1"]').click();
   await page.locator('#value').fill('10');
   await page.getByRole('button', { name: 'Check', exact: true }).dblclick();

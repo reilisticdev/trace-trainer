@@ -1,5 +1,5 @@
 import { sameEntry } from '../src/engine/check.ts'
-import type { Entry, Snippet, Step } from '../src/engine/types.ts'
+import type { Entry, Printed, Snippet, Step } from '../src/engine/types.ts'
 
 export type Vars = Record<string, number | string>
 export type Value = number | string | boolean
@@ -18,7 +18,7 @@ export interface LineDef {
   slips?: Record<string, (v: Vars) => Value>
 }
 
-export interface Program extends Omit<Snippet, 'steps' | 'lineColumn'> {
+export interface Program extends Omit<Snippet, 'steps' | 'lineColumn' | 'prints' | 'wouldPrint'> {
   vars: Vars
   lines: Record<number, LineDef>
   /** The exam memo's optional last `for` row. Delphi leaves the value undefined. */
@@ -39,6 +39,26 @@ function exec(lines: Program['lines'], { at, v }: State, belief?: string): { ent
   const after = { ...v, ...line.also?.(v) }
   if (line.sets) after[line.sets] = line.value(v) as number | string
   return { entry: { next: n, value: show(line.value(v, belief)) }, state: { at: n, v: after } }
+}
+
+/** What the program prints from start to finish, really or as if a belief were how Delphi works. */
+function outputs(lines: Program['lines'], vars: Vars, belief?: string): Printed {
+  let { at, v }: State = { at: 0, v: vars }
+  const shown: string[] = []
+  const seen = new Set<string>()
+  for (;;) {
+    const n = at === 0 ? 1 : lines[at].next(v, belief)
+    if (n === 'end') return { shown, ends: true }
+    const line = lines[n]
+    const value = line.value(v, belief)
+    if (line.col === 'out') shown.push(show(value))
+    v = { ...v, ...line.also?.(v), ...(line.sets && { [line.sets]: value as number | string }) }
+    at = n
+    // The same line with the same values again means it would go round for ever.
+    const state = JSON.stringify([at, v])
+    if (seen.has(state)) return { shown, ends: false }
+    seen.add(state)
+  }
 }
 
 function slipsFor(lines: Program['lines'], v: Vars, table: Record<string, Set<string>>, answer: Entry, after: State): Record<string, Entry> {
@@ -81,7 +101,14 @@ export function build({ vars, lines, finalFor, ...meta }: Program): Snippet {
       slips: slipsFor(lines, state.v, table, answer, after),
     })
     const lineColumn = Object.fromEntries(Object.entries(lines).map(([n, line]) => [n, line.col]))
-    if (answer.next === 'end') return { ...meta, lineColumn, steps }
+    if (answer.next === 'end')
+      return {
+        ...meta,
+        lineColumn,
+        prints: outputs(lines, vars).shown,
+        wouldPrint: Object.fromEntries(meta.beliefs.map((b) => [b, outputs(lines, vars, b)])),
+        steps,
+      }
     state = after
     const column = lines[answer.next].col
     if (answer.value !== 'True' && answer.value !== 'False') (table[column] ??= new Set()).add(answer.value!)

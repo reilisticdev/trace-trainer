@@ -294,7 +294,8 @@ const halving: Program = {
     { id: 'out', label: 'Output', kind: 'number' },
   ],
   beliefs: ['while-runs-first', 'div-mod-swapped'],
-  vars: { iValue: 0, iSteps: 0 },
+  // tried is 1 once the second loop's body has run.
+  vars: { iValue: 0, iSteps: 0, tried: 0 },
   lines: {
     1: { col: 'iValue', sets: 'iValue', value: () => 20, next: () => 2 },
     2: { col: 'iSteps', sets: 'iSteps', value: () => 0, next: () => 3 },
@@ -309,9 +310,9 @@ const halving: Program = {
     7: {
       col: 'over9',
       value: (v) => num(v, 'iValue') > 9,
-      next: (v, belief) => (num(v, 'iValue') > 9 || belief === 'while-runs-first' ? 8 : 9),
+      next: (v, belief) => (num(v, 'iValue') > 9 || (belief === 'while-runs-first' && num(v, 'tried') === 0) ? 8 : 9),
     },
-    8: { col: 'iValue', sets: 'iValue', value: (v) => Math.floor(num(v, 'iValue') / 3), next: () => 7 },
+    8: { col: 'iValue', sets: 'iValue', value: (v, belief) => div(num(v, 'iValue'), 3, belief), also: () => ({ tried: 1 }), next: () => 7 },
     9: { col: 'out', value: (v) => num(v, 'iValue'), next: () => 'end' },
   },
 }

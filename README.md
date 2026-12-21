@@ -1,63 +1,75 @@
 # Trace trainer
 
-Practise Delphi trace tables for South African matric IT, and find out *why* a trace went wrong. It stops
-at the first wrong entry, asks a short follow-up question, and names the wrong idea only when the evidence
-fits one, otherwise it says it is not sure.
+[![Checks](https://github.com/reilisticdev/trace-trainer/actions/workflows/checks.yml/badge.svg)](https://github.com/reilisticdev/trace-trainer/actions/workflows/checks.yml)
 
-**Live app:** https://trace-trainer.vercel.app (works offline after the first load)
+Trace practice for South African matric IT learners that works out *why* a Delphi trace went wrong. When a
+mistake fits one wrong idea, it checks that idea with a short question, then runs the whole program as if
+the idea were true, beside what Delphi really prints.
 
-![A wrong entry circled in red, with a short follow-up question](docs/screenshots/3-follow-up.png)
+**[Open the app](https://trace-trainer.vercel.app)** and press **Try an example mistake**. It takes two
+taps and needs no Delphi.
 
-No human has tested it yet. See the [evaluation](docs/evaluation.md) and the [write-up](docs/writeup.md).
+| Trace | Follow-up question | Your idea, run |
+|---|---|---|
+| ![Trace table filling in](docs/screenshots/1-trace-table.png) | ![Wrong entry circled, with a short question](docs/screenshots/3-follow-up.png) | ![The named mix-up, with what it would print beside what Delphi prints](docs/screenshots/4-named.png) |
+
+No learner has tested it yet. See the [evaluation](docs/evaluation.md) for what has and has not been checked.
 
 ## How it works
 
-Every snippet is a small hand-written TypeScript program (`scripts/snippets.ts`), not a Delphi
-interpreter. For each step, the generator records the right answer, what a student holding each wrong
-belief would write, and which ordinary slips are possible. The result is plain JSON that the app compares
-against. There is no server, account or AI model at runtime.
+Each snippet is a small hand-written TypeScript program in `scripts/snippets.ts`, not a Delphi interpreter.
+Ahead of time, a generator works out for every step the right answer, the answer each wrong idea would
+give, and the ordinary slips that could look like one. It also runs each program from start to finish under
+each wrong idea. The app only compares against the resulting JSON, so it works offline with no server,
+account or AI model, and the same answer always gets the same diagnosis.
+
+It says "I'm not sure why" when the evidence is weak: a lone True or False, a value one out, a value copied
+from the table, or anything two explanations fit.
 
 | Folder | Holds |
 |---|---|
-| `scripts/` | Snippet programs, generator, simulated evaluation |
-| `src/data/` | Generated snippets; beliefs and follow-up questions |
-| `src/engine/` | Pure checking, session and retest logic |
-| `src/components/` | React components |
-| `tests/` | Unit tests, compiler outputs, browser tests, AI persona traces |
-| `docs/` | Research, evidence, decisions, evaluation, write-up |
+| `scripts/` | Snippet programs, generator, simulated evaluation, browser test runner |
+| `src/engine/` | Checking, session and retest logic, with no React |
+| `src/components/` | Interface |
+| `src/data/` | Generated snippets; wrong ideas and their follow-up questions |
+| `tests/` | Unit tests, Free Pascal evidence, browser checks, AI persona traces |
+| `docs/` | [Write-up](docs/writeup.md), [evaluation](docs/evaluation.md), [evidence](docs/evidence.md), [research](docs/research.md), [decisions](docs/decisions.md) |
 
-React, TypeScript, Vite, Tailwind, `vite-plugin-pwa`, Vitest.
+Built with React, TypeScript, Vite, Tailwind CSS and Vitest.
 
 ## Run it
 
-Needs Node 22.18 or newer and pnpm.
+Needs Node 22.18 or newer and [pnpm](https://pnpm.io).
 
-```
+```sh
 pnpm install
 pnpm dev
 ```
 
-## Test it
+## Check it
 
+```sh
+pnpm test           # engine, diagnosis rules, saved progress, compiled Pascal output
+pnpm test:browser   # phone, laptop, keyboard, accessibility and offline checks
+pnpm test:live      # the same flow against the deployed site
+pnpm evaluate       # simulated slips, writes docs/evaluation-slips.md
+pnpm replay         # AI persona traces, writes docs/evaluation-personas.md
 ```
-pnpm test        # engine, separability, false-diagnosis and compiler-output tests
-pnpm evaluate    # simulated typing slips, writes docs/evaluation-slips.md
-pnpm replay      # AI persona traces, writes docs/evaluation-personas.md
-pnpm test:live   # phone and desktop check of the deployed app (needs playwright-cli and bash)
-```
 
-The browser tests in `tests/e2e/` each say at the top how to run them.
+The two browser commands need `playwright-cli`, and `test:live` also needs `bash`. After changing a snippet, run `pnpm traces`.
 
-### Check the Delphi with Free Pascal
+**Free Pascal.** Each `tests/pascal/*.pas` prints the line number and value after every step, and
+`pnpm test` compares the saved output with the app's steps. To repeat it:
 
-Each `tests/pascal/*.pas` prints the line number and value after every step. With Free Pascal 3.2.2:
-
-```
+```sh
 fpc tests/pascal/running_total.pas
-./tests/pascal/running_total
+./tests/pascal/running_total   # must match running_total.out
 ```
 
-The output must equal `running_total.out`, and `pnpm test` checks that file against the app's steps.
-These are Free Pascal runs in Delphi mode, not Embarcadero Delphi. See `tests/pascal/README.md`.
+These runs use Free Pascal 3.2.2 in Delphi mode, not Embarcadero Delphi
+([details](tests/pascal/README.md)).
 
-Built by a university IT student with AI assistance (Claude Code). Not affiliated with the DBE.
+## About
+
+Made for [ConstructEd 2026](https://constructed-2026.devpost.com/) by a university IT student, with AI
+assistance (Claude Code). Not affiliated with the Department of Basic Education.

@@ -19,6 +19,7 @@ async page => {
     await page.getByRole('button', { name: 'Check' }).click();
   };
   const open = async i => {
+    await page.evaluate(() => localStorage.clear());
     await page.reload();
     await page.locator('#snippet').selectOption(String(i));
   };

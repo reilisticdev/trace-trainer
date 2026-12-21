@@ -10,6 +10,14 @@ async page => {
     await page.evaluate(() => localStorage.clear());
     await page.reload();
     await page.screenshot({ path: `.playwright-cli/${name}-start.png` });
+    await page.getByRole('button', { name: 'Try an example mistake' }).click();
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: `.playwright-cli/${name}-example.png` });
+    await page.getByRole('button', { name: '15', exact: true }).click();
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: `.playwright-cli/${name}-example-named.png` });
+    await page.getByRole('button', { name: 'Start my own trace' }).click();
+    await page.waitForTimeout(450);
     const line = n => page.locator(`button[data-line="${n}"]`).click();
     const num = async v => { await page.locator('#value').fill(v); await page.getByRole('button', { name: 'Check', exact: true }).click(); };
     await line(1); await num('10'); await line(2); await num('1'); await line(3); await num('2');

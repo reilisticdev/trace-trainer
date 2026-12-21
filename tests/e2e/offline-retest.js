@@ -23,7 +23,11 @@ async page => {
   await page.reload();
   const queuedAfterReload = await page.getByText('To check again').textContent();
 
-  await line(1); await num('10'); await line(2); await num('1'); await line(3); await num('2');
+  // The reload keeps the trace, stopped where it was.
+  const rowsAfterReload = await page.locator('tbody tr').count();
+  await page.getByRole('button', { name: '15', exact: true }).click();
+  await page.waitForTimeout(450);
+  await page.getByRole('button', { name: /continue/ }).click();
   const stillQueued = await page.getByText('To check again').count();
   await page.locator('#snippet').selectOption('5');
   await line(1); await num('20'); await line(2); await num('0');
@@ -37,5 +41,5 @@ async page => {
   await line(7); await page.getByRole('button', { name: 'False', exact: true }).click();
   const afterCatch = await page.getByText('To check again').count();
   await page.context().setOffline(false);
-  return { loadedOffline, fontOffline, queuedAfterReload, stillQueued, beforeCatch, afterCatch, errors };
+  return { loadedOffline, fontOffline, queuedAfterReload, rowsAfterReload, stillQueued, beforeCatch, afterCatch, errors };
 }

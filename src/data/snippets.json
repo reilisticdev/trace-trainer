@@ -105,6 +105,36 @@
       "6": "iCount",
       "7": "out"
     },
+    "prints": [
+      "10",
+      "12",
+      "18"
+    ],
+    "wouldPrint": {
+      "for-stops-early": {
+        "shown": [
+          "10",
+          "12"
+        ],
+        "ends": true
+      },
+      "reset-each-pass": {
+        "shown": [
+          "10",
+          "12",
+          "16"
+        ],
+        "ends": true
+      },
+      "while-runs-first": {
+        "shown": [
+          "11",
+          "13",
+          "19"
+        ],
+        "ends": true
+      }
+    },
     "steps": [
       {
         "answer": {
@@ -901,6 +931,15 @@
       "5": "iNum",
       "6": "out"
     },
+    "prints": [
+      "13"
+    ],
+    "wouldPrint": {
+      "div-mod-swapped": {
+        "shown": [],
+        "ends": false
+      }
+    },
     "steps": [
       {
         "answer": {
@@ -1343,6 +1382,28 @@
       "3": "iSweets",
       "4": "iSpare",
       "5": "out"
+    },
+    "prints": [
+      "4",
+      "7",
+      "9"
+    ],
+    "wouldPrint": {
+      "for-stops-early": {
+        "shown": [
+          "4",
+          "7"
+        ],
+        "ends": true
+      },
+      "div-mod-swapped": {
+        "shown": [
+          "2",
+          "7",
+          "15"
+        ],
+        "ends": true
+      }
     },
     "steps": [
       {
@@ -1926,6 +1987,17 @@
       "5": "iLen",
       "6": "out"
     },
+    "prints": [
+      "ETORT"
+    ],
+    "wouldPrint": {
+      "copy-end-position": {
+        "shown": [
+          "ETT"
+        ],
+        "ends": true
+      }
+    },
     "steps": [
       {
         "answer": {
@@ -2179,6 +2251,40 @@
       "4": "iPos",
       "5": "sLine",
       "6": "out"
+    },
+    "prints": [
+      "DING",
+      "-CO",
+      "-COOD",
+      "-COODDI"
+    ],
+    "wouldPrint": {
+      "for-stops-early": {
+        "shown": [
+          "DING",
+          "-CO",
+          "-COOD"
+        ],
+        "ends": true
+      },
+      "reset-each-pass": {
+        "shown": [
+          "DING",
+          "-CO",
+          "-OD",
+          "-DI"
+        ],
+        "ends": true
+      },
+      "copy-end-position": {
+        "shown": [
+          "DI",
+          "-CO",
+          "-COO",
+          "-COO"
+        ],
+        "ends": true
+      }
     },
     "steps": [
       {
@@ -2749,6 +2855,26 @@
       "7": "over9",
       "8": "iValue",
       "9": "out"
+    },
+    "prints": [
+      "2",
+      "2"
+    ],
+    "wouldPrint": {
+      "while-runs-first": {
+        "shown": [
+          "2",
+          "0"
+        ],
+        "ends": true
+      },
+      "div-mod-swapped": {
+        "shown": [
+          "1",
+          "2"
+        ],
+        "ends": true
+      }
     },
     "steps": [
       {
