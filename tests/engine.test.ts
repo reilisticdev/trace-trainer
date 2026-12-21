@@ -124,6 +124,15 @@ it('a single wrong True or False never names a belief', () => {
     })
 })
 
+it('a value copied from an earlier row is not called a belief', () => {
+  // "Dividing down", second time on line 4: 0 was in the iSteps column before it became 1.
+  const snippet = snippets.find((s) => s.id === 'halving')!
+  const index = snippet.steps.findIndex((s, i) => s.answer.next === 4 && i > 3)
+  const copied: Entry = { next: 4, value: '0' }
+  const s = submit(snippet, submit(snippet, { ...start, index }, copied), copied)
+  expect(s.stopped).toMatchObject({ belief: null })
+})
+
 it('every probe tells a believer apart from a correct answer', () => {
   for (const { probe } of beliefs) {
     expect(probe.correct).not.toBe(probe.believer)
