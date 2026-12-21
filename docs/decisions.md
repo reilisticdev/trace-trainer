@@ -28,6 +28,6 @@ Counted as the day 1 council. Next: end of day 4.
 
 ## Open
 
-- The three beliefs so far (for stops early, total resets, while runs first) are not yet backed by research.
+- Research backs the areas, not our exact rules (see evidence.md). DBE diagnostic reports do not cover IT.
 - Persona simulations must not be shown the belief rules, must include unmodelled errors and typos, and
   must report the false-diagnosis rate.
