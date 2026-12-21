@@ -18,7 +18,7 @@ async outer => {
   await page.reload(); await start(); await line(5); await num('11'); await line(5); await num('11');
   await page.getByText('Try this short one').waitFor();
   await shot('3-follow-up');
-  await bool('5');
+  await bool('15');
   await shot('4-named');
 
   await page.reload(); await page.evaluate(() => window.scrollTo(0, 0));

@@ -130,7 +130,7 @@
             "next": 2,
             "value": "0"
           },
-          "copied-iTotal": {
+          "copied-iTotal-10": {
             "next": 2,
             "value": "10"
           }
@@ -147,11 +147,11 @@
             "next": 3,
             "value": "0"
           },
-          "copied-iTotal": {
+          "copied-iTotal-10": {
             "next": 3,
             "value": "10"
           },
-          "copied-iNum": {
+          "copied-iNum-1": {
             "next": 3,
             "value": "1"
           }
@@ -184,13 +184,18 @@
           "next": 7,
           "value": "10"
         },
-        "predictions": {},
+        "predictions": {
+          "while-runs-first": {
+            "next": 5,
+            "value": "11"
+          }
+        },
         "slips": {
-          "copied-iNum": {
+          "copied-iNum-1": {
             "next": 7,
             "value": "1"
           },
-          "copied-iCount": {
+          "copied-iCount-2": {
             "next": 7,
             "value": "2"
           }
@@ -207,15 +212,15 @@
             "next": 2,
             "value": "1"
           },
-          "copied-iTotal": {
+          "copied-iTotal-10": {
             "next": 2,
             "value": "10"
           },
-          "copied-iNum": {
+          "copied-iNum-1": {
             "next": 2,
             "value": "1"
           },
-          "copied-out": {
+          "copied-out-10": {
             "next": 2,
             "value": "10"
           }
@@ -228,11 +233,15 @@
         },
         "predictions": {},
         "slips": {
-          "copied-iTotal": {
+          "copied-iTotal-10": {
             "next": 3,
             "value": "10"
           },
-          "copied-out": {
+          "copied-iNum-1": {
+            "next": 3,
+            "value": "1"
+          },
+          "copied-out-10": {
             "next": 3,
             "value": "10"
           }
@@ -266,19 +275,23 @@
             "next": 5,
             "value": "10"
           },
-          "copied-iTotal": {
+          "copied-iTotal-10": {
             "next": 5,
             "value": "10"
           },
-          "copied-iNum": {
+          "copied-iNum-1": {
+            "next": 5,
+            "value": "1"
+          },
+          "copied-iNum-2": {
             "next": 5,
             "value": "2"
           },
-          "copied-iCount": {
+          "copied-iCount-2": {
             "next": 5,
             "value": "2"
           },
-          "copied-out": {
+          "copied-out-10": {
             "next": 5,
             "value": "10"
           },
@@ -299,19 +312,27 @@
             "next": 6,
             "value": "2"
           },
-          "copied-iTotal": {
+          "copied-iTotal-10": {
+            "next": 6,
+            "value": "10"
+          },
+          "copied-iTotal-12": {
             "next": 6,
             "value": "12"
           },
-          "copied-iNum": {
+          "copied-iNum-1": {
+            "next": 6,
+            "value": "1"
+          },
+          "copied-iNum-2": {
             "next": 6,
             "value": "2"
           },
-          "copied-iCount": {
+          "copied-iCount-2": {
             "next": 6,
             "value": "2"
           },
-          "copied-out": {
+          "copied-out-10": {
             "next": 6,
             "value": "10"
           }
@@ -341,15 +362,27 @@
         },
         "predictions": {},
         "slips": {
-          "copied-iNum": {
+          "copied-iTotal-10": {
+            "next": 7,
+            "value": "10"
+          },
+          "copied-iNum-1": {
+            "next": 7,
+            "value": "1"
+          },
+          "copied-iNum-2": {
             "next": 7,
             "value": "2"
           },
-          "copied-iCount": {
+          "copied-iCount-2": {
+            "next": 7,
+            "value": "2"
+          },
+          "copied-iCount-3": {
             "next": 7,
             "value": "3"
           },
-          "copied-out": {
+          "copied-out-10": {
             "next": 7,
             "value": "10"
           }
@@ -370,15 +403,31 @@
             "next": 2,
             "value": "2"
           },
-          "copied-iTotal": {
+          "copied-iTotal-10": {
+            "next": 2,
+            "value": "10"
+          },
+          "copied-iTotal-12": {
             "next": 2,
             "value": "12"
           },
-          "copied-iNum": {
+          "copied-iNum-1": {
+            "next": 2,
+            "value": "1"
+          },
+          "copied-iNum-2": {
             "next": 2,
             "value": "2"
           },
-          "copied-out": {
+          "copied-iCount-2": {
+            "next": 2,
+            "value": "2"
+          },
+          "copied-out-10": {
+            "next": 2,
+            "value": "10"
+          },
+          "copied-out-12": {
             "next": 2,
             "value": "12"
           }
@@ -395,19 +444,31 @@
             "next": 3,
             "value": "3"
           },
-          "copied-iTotal": {
+          "copied-iTotal-10": {
+            "next": 3,
+            "value": "10"
+          },
+          "copied-iTotal-12": {
             "next": 3,
             "value": "12"
           },
-          "copied-iNum": {
+          "copied-iNum-1": {
+            "next": 3,
+            "value": "1"
+          },
+          "copied-iNum-3": {
             "next": 3,
             "value": "3"
           },
-          "copied-iCount": {
+          "copied-iCount-3": {
             "next": 3,
             "value": "3"
           },
-          "copied-out": {
+          "copied-out-10": {
+            "next": 3,
+            "value": "10"
+          },
+          "copied-out-12": {
             "next": 3,
             "value": "12"
           }
@@ -446,19 +507,39 @@
             "next": 5,
             "value": "12"
           },
-          "copied-iTotal": {
+          "copied-iTotal-10": {
+            "next": 5,
+            "value": "10"
+          },
+          "copied-iTotal-12": {
             "next": 5,
             "value": "12"
           },
-          "copied-iNum": {
+          "copied-iNum-1": {
             "next": 5,
-            "value": "3"
+            "value": "1"
           },
-          "copied-iCount": {
+          "copied-iNum-2": {
             "next": 5,
             "value": "2"
           },
-          "copied-out": {
+          "copied-iNum-3": {
+            "next": 5,
+            "value": "3"
+          },
+          "copied-iCount-2": {
+            "next": 5,
+            "value": "2"
+          },
+          "copied-iCount-3": {
+            "next": 5,
+            "value": "3"
+          },
+          "copied-out-10": {
+            "next": 5,
+            "value": "10"
+          },
+          "copied-out-12": {
             "next": 5,
             "value": "12"
           },
@@ -479,15 +560,35 @@
             "next": 6,
             "value": "2"
           },
-          "copied-iTotal": {
+          "copied-iTotal-10": {
+            "next": 6,
+            "value": "10"
+          },
+          "copied-iTotal-12": {
+            "next": 6,
+            "value": "12"
+          },
+          "copied-iTotal-15": {
             "next": 6,
             "value": "15"
           },
-          "copied-iCount": {
+          "copied-iNum-1": {
+            "next": 6,
+            "value": "1"
+          },
+          "copied-iNum-2": {
             "next": 6,
             "value": "2"
           },
-          "copied-out": {
+          "copied-iCount-2": {
+            "next": 6,
+            "value": "2"
+          },
+          "copied-out-10": {
+            "next": 6,
+            "value": "10"
+          },
+          "copied-out-12": {
             "next": 6,
             "value": "12"
           }
@@ -526,19 +627,43 @@
             "next": 5,
             "value": "15"
           },
-          "copied-iTotal": {
+          "copied-iTotal-10": {
+            "next": 5,
+            "value": "10"
+          },
+          "copied-iTotal-12": {
+            "next": 5,
+            "value": "12"
+          },
+          "copied-iTotal-15": {
             "next": 5,
             "value": "15"
           },
-          "copied-iNum": {
+          "copied-iNum-1": {
+            "next": 5,
+            "value": "1"
+          },
+          "copied-iNum-2": {
+            "next": 5,
+            "value": "2"
+          },
+          "copied-iNum-3": {
             "next": 5,
             "value": "3"
           },
-          "copied-iCount": {
+          "copied-iCount-2": {
+            "next": 5,
+            "value": "2"
+          },
+          "copied-iCount-3": {
             "next": 5,
             "value": "3"
           },
-          "copied-out": {
+          "copied-out-10": {
+            "next": 5,
+            "value": "10"
+          },
+          "copied-out-12": {
             "next": 5,
             "value": "12"
           },
@@ -559,19 +684,47 @@
             "next": 6,
             "value": "3"
           },
-          "copied-iTotal": {
+          "copied-iTotal-10": {
+            "next": 6,
+            "value": "10"
+          },
+          "copied-iTotal-12": {
+            "next": 6,
+            "value": "12"
+          },
+          "copied-iTotal-15": {
+            "next": 6,
+            "value": "15"
+          },
+          "copied-iTotal-18": {
             "next": 6,
             "value": "18"
           },
-          "copied-iNum": {
+          "copied-iNum-1": {
+            "next": 6,
+            "value": "1"
+          },
+          "copied-iNum-2": {
+            "next": 6,
+            "value": "2"
+          },
+          "copied-iNum-3": {
             "next": 6,
             "value": "3"
           },
-          "copied-iCount": {
+          "copied-iCount-2": {
+            "next": 6,
+            "value": "2"
+          },
+          "copied-iCount-3": {
             "next": 6,
             "value": "3"
           },
-          "copied-out": {
+          "copied-out-10": {
+            "next": 6,
+            "value": "10"
+          },
+          "copied-out-12": {
             "next": 6,
             "value": "12"
           }
@@ -601,15 +754,47 @@
         },
         "predictions": {},
         "slips": {
-          "copied-iNum": {
+          "copied-iTotal-10": {
+            "next": 7,
+            "value": "10"
+          },
+          "copied-iTotal-12": {
+            "next": 7,
+            "value": "12"
+          },
+          "copied-iTotal-15": {
+            "next": 7,
+            "value": "15"
+          },
+          "copied-iNum-1": {
+            "next": 7,
+            "value": "1"
+          },
+          "copied-iNum-2": {
+            "next": 7,
+            "value": "2"
+          },
+          "copied-iNum-3": {
             "next": 7,
             "value": "3"
           },
-          "copied-iCount": {
+          "copied-iCount-2": {
+            "next": 7,
+            "value": "2"
+          },
+          "copied-iCount-3": {
+            "next": 7,
+            "value": "3"
+          },
+          "copied-iCount-4": {
             "next": 7,
             "value": "4"
           },
-          "copied-out": {
+          "copied-out-10": {
+            "next": 7,
+            "value": "10"
+          },
+          "copied-out-12": {
             "next": 7,
             "value": "12"
           }
@@ -737,7 +922,7 @@
         },
         "predictions": {},
         "slips": {
-          "copied-iNum": {
+          "copied-iNum-472": {
             "next": 2,
             "value": "472"
           }
@@ -776,11 +961,11 @@
             "next": 4,
             "value": "0"
           },
-          "copied-iNum": {
+          "copied-iNum-472": {
             "next": 4,
             "value": "472"
           },
-          "copied-iSum": {
+          "copied-iSum-0": {
             "next": 4,
             "value": "0"
           }
@@ -802,11 +987,15 @@
             "next": 5,
             "value": "472"
           },
-          "copied-iNum": {
+          "copied-iNum-472": {
             "next": 5,
             "value": "472"
           },
-          "copied-iSum": {
+          "copied-iSum-0": {
+            "next": 5,
+            "value": "0"
+          },
+          "copied-iSum-2": {
             "next": 5,
             "value": "2"
           }
@@ -845,11 +1034,19 @@
             "next": 4,
             "value": "2"
           },
-          "copied-iNum": {
+          "copied-iNum-472": {
+            "next": 4,
+            "value": "472"
+          },
+          "copied-iNum-47": {
             "next": 4,
             "value": "47"
           },
-          "copied-iSum": {
+          "copied-iSum-0": {
+            "next": 4,
+            "value": "0"
+          },
+          "copied-iSum-2": {
             "next": 4,
             "value": "2"
           },
@@ -875,11 +1072,23 @@
             "next": 5,
             "value": "47"
           },
-          "copied-iNum": {
+          "copied-iNum-472": {
+            "next": 5,
+            "value": "472"
+          },
+          "copied-iNum-47": {
             "next": 5,
             "value": "47"
           },
-          "copied-iSum": {
+          "copied-iSum-0": {
+            "next": 5,
+            "value": "0"
+          },
+          "copied-iSum-2": {
+            "next": 5,
+            "value": "2"
+          },
+          "copied-iSum-9": {
             "next": 5,
             "value": "9"
           }
@@ -918,11 +1127,27 @@
             "next": 4,
             "value": "9"
           },
-          "copied-iNum": {
+          "copied-iNum-472": {
+            "next": 4,
+            "value": "472"
+          },
+          "copied-iNum-47": {
+            "next": 4,
+            "value": "47"
+          },
+          "copied-iNum-4": {
             "next": 4,
             "value": "4"
           },
-          "copied-iSum": {
+          "copied-iSum-0": {
+            "next": 4,
+            "value": "0"
+          },
+          "copied-iSum-2": {
+            "next": 4,
+            "value": "2"
+          },
+          "copied-iSum-9": {
             "next": 4,
             "value": "9"
           },
@@ -948,11 +1173,27 @@
             "next": 5,
             "value": "4"
           },
-          "copied-iNum": {
+          "copied-iNum-472": {
+            "next": 5,
+            "value": "472"
+          },
+          "copied-iNum-47": {
+            "next": 5,
+            "value": "47"
+          },
+          "copied-iNum-4": {
             "next": 5,
             "value": "4"
           },
-          "copied-iSum": {
+          "copied-iSum-2": {
+            "next": 5,
+            "value": "2"
+          },
+          "copied-iSum-9": {
+            "next": 5,
+            "value": "9"
+          },
+          "copied-iSum-13": {
             "next": 5,
             "value": "13"
           }
@@ -982,9 +1223,33 @@
         },
         "predictions": {},
         "slips": {
-          "copied-iNum": {
+          "copied-iNum-472": {
+            "next": 6,
+            "value": "472"
+          },
+          "copied-iNum-47": {
+            "next": 6,
+            "value": "47"
+          },
+          "copied-iNum-4": {
+            "next": 6,
+            "value": "4"
+          },
+          "copied-iNum-0": {
             "next": 6,
             "value": "0"
+          },
+          "copied-iSum-0": {
+            "next": 6,
+            "value": "0"
+          },
+          "copied-iSum-2": {
+            "next": 6,
+            "value": "2"
+          },
+          "copied-iSum-9": {
+            "next": 6,
+            "value": "9"
           }
         }
       },
@@ -1099,7 +1364,7 @@
             "next": 2,
             "value": "0"
           },
-          "copied-iSpare": {
+          "copied-iSpare-0": {
             "next": 2,
             "value": "0"
           }
@@ -1116,11 +1381,11 @@
             "next": 3,
             "value": "0"
           },
-          "copied-iSpare": {
+          "copied-iSpare-0": {
             "next": 3,
             "value": "0"
           },
-          "copied-iBag": {
+          "copied-iBag-1": {
             "next": 3,
             "value": "1"
           }
@@ -1142,15 +1407,15 @@
             "next": 4,
             "value": "0"
           },
-          "copied-iSpare": {
+          "copied-iSpare-0": {
             "next": 4,
             "value": "0"
           },
-          "copied-iBag": {
+          "copied-iBag-1": {
             "next": 4,
             "value": "1"
           },
-          "copied-iSweets": {
+          "copied-iSweets-14": {
             "next": 4,
             "value": "14"
           }
@@ -1163,11 +1428,15 @@
         },
         "predictions": {},
         "slips": {
-          "copied-iBag": {
+          "copied-iSpare-0": {
+            "next": 5,
+            "value": "0"
+          },
+          "copied-iBag-1": {
             "next": 5,
             "value": "1"
           },
-          "copied-iSweets": {
+          "copied-iSweets-14": {
             "next": 5,
             "value": "14"
           }
@@ -1184,19 +1453,23 @@
             "next": 2,
             "value": "1"
           },
-          "copied-iSpare": {
+          "copied-iSpare-0": {
+            "next": 2,
+            "value": "0"
+          },
+          "copied-iSpare-4": {
             "next": 2,
             "value": "4"
           },
-          "copied-iBag": {
+          "copied-iBag-1": {
             "next": 2,
             "value": "1"
           },
-          "copied-iSweets": {
+          "copied-iSweets-14": {
             "next": 2,
             "value": "14"
           },
-          "copied-out": {
+          "copied-out-4": {
             "next": 2,
             "value": "4"
           }
@@ -1213,19 +1486,27 @@
             "next": 3,
             "value": "14"
           },
-          "copied-iSpare": {
+          "copied-iSpare-0": {
+            "next": 3,
+            "value": "0"
+          },
+          "copied-iSpare-4": {
             "next": 3,
             "value": "4"
           },
-          "copied-iBag": {
+          "copied-iBag-1": {
+            "next": 3,
+            "value": "1"
+          },
+          "copied-iBag-2": {
             "next": 3,
             "value": "2"
           },
-          "copied-iSweets": {
+          "copied-iSweets-14": {
             "next": 3,
             "value": "14"
           },
-          "copied-out": {
+          "copied-out-4": {
             "next": 3,
             "value": "4"
           }
@@ -1247,19 +1528,31 @@
             "next": 4,
             "value": "4"
           },
-          "copied-iSpare": {
+          "copied-iSpare-0": {
+            "next": 4,
+            "value": "0"
+          },
+          "copied-iSpare-4": {
             "next": 4,
             "value": "4"
           },
-          "copied-iBag": {
+          "copied-iBag-1": {
+            "next": 4,
+            "value": "1"
+          },
+          "copied-iBag-2": {
             "next": 4,
             "value": "2"
           },
-          "copied-iSweets": {
+          "copied-iSweets-14": {
+            "next": 4,
+            "value": "14"
+          },
+          "copied-iSweets-28": {
             "next": 4,
             "value": "28"
           },
-          "copied-out": {
+          "copied-out-4": {
             "next": 4,
             "value": "4"
           },
@@ -1276,15 +1569,31 @@
         },
         "predictions": {},
         "slips": {
-          "copied-iBag": {
+          "copied-iSpare-0": {
+            "next": 5,
+            "value": "0"
+          },
+          "copied-iSpare-4": {
+            "next": 5,
+            "value": "4"
+          },
+          "copied-iBag-1": {
+            "next": 5,
+            "value": "1"
+          },
+          "copied-iBag-2": {
             "next": 5,
             "value": "2"
           },
-          "copied-iSweets": {
+          "copied-iSweets-14": {
+            "next": 5,
+            "value": "14"
+          },
+          "copied-iSweets-28": {
             "next": 5,
             "value": "28"
           },
-          "copied-out": {
+          "copied-out-4": {
             "next": 5,
             "value": "4"
           }
@@ -1305,19 +1614,39 @@
             "next": 2,
             "value": "2"
           },
-          "copied-iSpare": {
+          "copied-iSpare-0": {
+            "next": 2,
+            "value": "0"
+          },
+          "copied-iSpare-4": {
+            "next": 2,
+            "value": "4"
+          },
+          "copied-iSpare-7": {
             "next": 2,
             "value": "7"
           },
-          "copied-iBag": {
+          "copied-iBag-1": {
+            "next": 2,
+            "value": "1"
+          },
+          "copied-iBag-2": {
             "next": 2,
             "value": "2"
           },
-          "copied-iSweets": {
+          "copied-iSweets-14": {
+            "next": 2,
+            "value": "14"
+          },
+          "copied-iSweets-28": {
             "next": 2,
             "value": "28"
           },
-          "copied-out": {
+          "copied-out-4": {
+            "next": 2,
+            "value": "4"
+          },
+          "copied-out-7": {
             "next": 2,
             "value": "7"
           }
@@ -1334,19 +1663,43 @@
             "next": 3,
             "value": "28"
           },
-          "copied-iSpare": {
+          "copied-iSpare-0": {
+            "next": 3,
+            "value": "0"
+          },
+          "copied-iSpare-4": {
+            "next": 3,
+            "value": "4"
+          },
+          "copied-iSpare-7": {
             "next": 3,
             "value": "7"
           },
-          "copied-iBag": {
+          "copied-iBag-1": {
+            "next": 3,
+            "value": "1"
+          },
+          "copied-iBag-2": {
+            "next": 3,
+            "value": "2"
+          },
+          "copied-iBag-3": {
             "next": 3,
             "value": "3"
           },
-          "copied-iSweets": {
+          "copied-iSweets-14": {
+            "next": 3,
+            "value": "14"
+          },
+          "copied-iSweets-28": {
             "next": 3,
             "value": "28"
           },
-          "copied-out": {
+          "copied-out-4": {
+            "next": 3,
+            "value": "4"
+          },
+          "copied-out-7": {
             "next": 3,
             "value": "7"
           }
@@ -1368,19 +1721,47 @@
             "next": 4,
             "value": "7"
           },
-          "copied-iSpare": {
+          "copied-iSpare-0": {
+            "next": 4,
+            "value": "0"
+          },
+          "copied-iSpare-4": {
+            "next": 4,
+            "value": "4"
+          },
+          "copied-iSpare-7": {
             "next": 4,
             "value": "7"
           },
-          "copied-iBag": {
+          "copied-iBag-1": {
+            "next": 4,
+            "value": "1"
+          },
+          "copied-iBag-2": {
+            "next": 4,
+            "value": "2"
+          },
+          "copied-iBag-3": {
             "next": 4,
             "value": "3"
           },
-          "copied-iSweets": {
+          "copied-iSweets-14": {
+            "next": 4,
+            "value": "14"
+          },
+          "copied-iSweets-28": {
+            "next": 4,
+            "value": "28"
+          },
+          "copied-iSweets-42": {
             "next": 4,
             "value": "42"
           },
-          "copied-out": {
+          "copied-out-4": {
+            "next": 4,
+            "value": "4"
+          },
+          "copied-out-7": {
             "next": 4,
             "value": "7"
           },
@@ -1397,15 +1778,47 @@
         },
         "predictions": {},
         "slips": {
-          "copied-iBag": {
+          "copied-iSpare-0": {
+            "next": 5,
+            "value": "0"
+          },
+          "copied-iSpare-4": {
+            "next": 5,
+            "value": "4"
+          },
+          "copied-iSpare-7": {
+            "next": 5,
+            "value": "7"
+          },
+          "copied-iBag-1": {
+            "next": 5,
+            "value": "1"
+          },
+          "copied-iBag-2": {
+            "next": 5,
+            "value": "2"
+          },
+          "copied-iBag-3": {
             "next": 5,
             "value": "3"
           },
-          "copied-iSweets": {
+          "copied-iSweets-14": {
+            "next": 5,
+            "value": "14"
+          },
+          "copied-iSweets-28": {
+            "next": 5,
+            "value": "28"
+          },
+          "copied-iSweets-42": {
             "next": 5,
             "value": "42"
           },
-          "copied-out": {
+          "copied-out-4": {
+            "next": 5,
+            "value": "4"
+          },
+          "copied-out-7": {
             "next": 5,
             "value": "7"
           }
@@ -1543,7 +1956,7 @@
             "next": 2,
             "value": ""
           },
-          "copied-sWord": {
+          "copied-sWord-PRETORIA": {
             "next": 2,
             "value": "PRETORIA"
           },
@@ -1569,11 +1982,11 @@
             "next": 3,
             "value": ""
           },
-          "copied-sWord": {
+          "copied-sWord-PRETORIA": {
             "next": 3,
             "value": "PRETORIA"
           },
-          "copied-sA": {
+          "copied-sA-ETOR": {
             "next": 3,
             "value": "ETOR"
           },
@@ -1594,15 +2007,15 @@
             "next": 4,
             "value": "ETOR"
           },
-          "copied-sWord": {
+          "copied-sWord-PRETORIA": {
             "next": 4,
             "value": "PRETORIA"
           },
-          "copied-sA": {
+          "copied-sA-ETOR": {
             "next": 4,
             "value": "ETOR"
           },
-          "copied-sB": {
+          "copied-sB-TORI": {
             "next": 4,
             "value": "TORI"
           },
@@ -1623,15 +2036,19 @@
             "next": 5,
             "value": "0"
           },
-          "copied-sWord": {
+          "copied-sWord-PRETORIA": {
             "next": 5,
             "value": "PRETORIA"
           },
-          "copied-sA": {
+          "copied-sA-ETOR": {
+            "next": 5,
+            "value": "ETOR"
+          },
+          "copied-sA-ETORT": {
             "next": 5,
             "value": "ETORT"
           },
-          "copied-sB": {
+          "copied-sB-TORI": {
             "next": 5,
             "value": "TORI"
           }
@@ -1644,15 +2061,19 @@
         },
         "predictions": {},
         "slips": {
-          "copied-sWord": {
+          "copied-sWord-PRETORIA": {
             "next": 6,
             "value": "PRETORIA"
           },
-          "copied-sB": {
+          "copied-sA-ETOR": {
+            "next": 6,
+            "value": "ETOR"
+          },
+          "copied-sB-TORI": {
             "next": 6,
             "value": "TORI"
           },
-          "copied-iLen": {
+          "copied-iLen-5": {
             "next": 6,
             "value": "5"
           }
@@ -1785,7 +2206,7 @@
           }
         },
         "slips": {
-          "copied-sWord": {
+          "copied-sWord-CODING": {
             "next": 2,
             "value": "CODING"
           },
@@ -1806,11 +2227,11 @@
             "next": 3,
             "value": ""
           },
-          "copied-sWord": {
+          "copied-sWord-CODING": {
             "next": 3,
             "value": "CODING"
           },
-          "copied-out": {
+          "copied-out-DING": {
             "next": 3,
             "value": "DING"
           }
@@ -1827,15 +2248,15 @@
             "next": 4,
             "value": "0"
           },
-          "copied-sWord": {
+          "copied-sWord-CODING": {
             "next": 4,
             "value": "CODING"
           },
-          "copied-out": {
+          "copied-out-DING": {
             "next": 4,
             "value": "DING"
           },
-          "copied-sLine": {
+          "copied-sLine--": {
             "next": 4,
             "value": "-"
           }
@@ -1852,19 +2273,19 @@
             "next": 5,
             "value": "-"
           },
-          "copied-sWord": {
+          "copied-sWord-CODING": {
             "next": 5,
             "value": "CODING"
           },
-          "copied-out": {
+          "copied-out-DING": {
             "next": 5,
             "value": "DING"
           },
-          "copied-sLine": {
+          "copied-sLine--": {
             "next": 5,
             "value": "-"
           },
-          "copied-iPos": {
+          "copied-iPos-1": {
             "next": 5,
             "value": "1"
           },
@@ -1885,15 +2306,19 @@
         },
         "predictions": {},
         "slips": {
-          "copied-sWord": {
+          "copied-sWord-CODING": {
             "next": 6,
             "value": "CODING"
           },
-          "copied-out": {
+          "copied-out-DING": {
             "next": 6,
             "value": "DING"
           },
-          "copied-iPos": {
+          "copied-sLine--": {
+            "next": 6,
+            "value": "-"
+          },
+          "copied-iPos-1": {
             "next": 6,
             "value": "1"
           }
@@ -1910,19 +2335,27 @@
             "next": 4,
             "value": "1"
           },
-          "copied-sWord": {
+          "copied-sWord-CODING": {
             "next": 4,
             "value": "CODING"
           },
-          "copied-out": {
+          "copied-out-DING": {
+            "next": 4,
+            "value": "DING"
+          },
+          "copied-out--CO": {
             "next": 4,
             "value": "-CO"
           },
-          "copied-sLine": {
+          "copied-sLine--": {
+            "next": 4,
+            "value": "-"
+          },
+          "copied-sLine--CO": {
             "next": 4,
             "value": "-CO"
           },
-          "copied-iPos": {
+          "copied-iPos-1": {
             "next": 4,
             "value": "1"
           }
@@ -1948,19 +2381,31 @@
             "next": 5,
             "value": "-CO"
           },
-          "copied-sWord": {
+          "copied-sWord-CODING": {
             "next": 5,
             "value": "CODING"
           },
-          "copied-out": {
+          "copied-out-DING": {
+            "next": 5,
+            "value": "DING"
+          },
+          "copied-out--CO": {
             "next": 5,
             "value": "-CO"
           },
-          "copied-sLine": {
+          "copied-sLine--": {
+            "next": 5,
+            "value": "-"
+          },
+          "copied-sLine--CO": {
             "next": 5,
             "value": "-CO"
           },
-          "copied-iPos": {
+          "copied-iPos-1": {
+            "next": 5,
+            "value": "1"
+          },
+          "copied-iPos-2": {
             "next": 5,
             "value": "2"
           },
@@ -1981,15 +2426,31 @@
         },
         "predictions": {},
         "slips": {
-          "copied-sWord": {
+          "copied-sWord-CODING": {
             "next": 6,
             "value": "CODING"
           },
-          "copied-out": {
+          "copied-out-DING": {
+            "next": 6,
+            "value": "DING"
+          },
+          "copied-out--CO": {
             "next": 6,
             "value": "-CO"
           },
-          "copied-iPos": {
+          "copied-sLine--": {
+            "next": 6,
+            "value": "-"
+          },
+          "copied-sLine--CO": {
+            "next": 6,
+            "value": "-CO"
+          },
+          "copied-iPos-1": {
+            "next": 6,
+            "value": "1"
+          },
+          "copied-iPos-2": {
             "next": 6,
             "value": "2"
           }
@@ -2010,19 +2471,39 @@
             "next": 4,
             "value": "2"
           },
-          "copied-sWord": {
+          "copied-sWord-CODING": {
             "next": 4,
             "value": "CODING"
           },
-          "copied-out": {
+          "copied-out-DING": {
+            "next": 4,
+            "value": "DING"
+          },
+          "copied-out--CO": {
+            "next": 4,
+            "value": "-CO"
+          },
+          "copied-out--COOD": {
             "next": 4,
             "value": "-COOD"
           },
-          "copied-sLine": {
+          "copied-sLine--": {
+            "next": 4,
+            "value": "-"
+          },
+          "copied-sLine--CO": {
+            "next": 4,
+            "value": "-CO"
+          },
+          "copied-sLine--COOD": {
             "next": 4,
             "value": "-COOD"
           },
-          "copied-iPos": {
+          "copied-iPos-1": {
+            "next": 4,
+            "value": "1"
+          },
+          "copied-iPos-2": {
             "next": 4,
             "value": "2"
           }
@@ -2048,19 +2529,43 @@
             "next": 5,
             "value": "-COOD"
           },
-          "copied-sWord": {
+          "copied-sWord-CODING": {
             "next": 5,
             "value": "CODING"
           },
-          "copied-out": {
+          "copied-out-DING": {
+            "next": 5,
+            "value": "DING"
+          },
+          "copied-out--CO": {
+            "next": 5,
+            "value": "-CO"
+          },
+          "copied-out--COOD": {
             "next": 5,
             "value": "-COOD"
           },
-          "copied-sLine": {
+          "copied-sLine--": {
+            "next": 5,
+            "value": "-"
+          },
+          "copied-sLine--CO": {
+            "next": 5,
+            "value": "-CO"
+          },
+          "copied-sLine--COOD": {
             "next": 5,
             "value": "-COOD"
           },
-          "copied-iPos": {
+          "copied-iPos-1": {
+            "next": 5,
+            "value": "1"
+          },
+          "copied-iPos-2": {
+            "next": 5,
+            "value": "2"
+          },
+          "copied-iPos-3": {
             "next": 5,
             "value": "3"
           },
@@ -2081,15 +2586,43 @@
         },
         "predictions": {},
         "slips": {
-          "copied-sWord": {
+          "copied-sWord-CODING": {
             "next": 6,
             "value": "CODING"
           },
-          "copied-out": {
+          "copied-out-DING": {
+            "next": 6,
+            "value": "DING"
+          },
+          "copied-out--CO": {
+            "next": 6,
+            "value": "-CO"
+          },
+          "copied-out--COOD": {
             "next": 6,
             "value": "-COOD"
           },
-          "copied-iPos": {
+          "copied-sLine--": {
+            "next": 6,
+            "value": "-"
+          },
+          "copied-sLine--CO": {
+            "next": 6,
+            "value": "-CO"
+          },
+          "copied-sLine--COOD": {
+            "next": 6,
+            "value": "-COOD"
+          },
+          "copied-iPos-1": {
+            "next": 6,
+            "value": "1"
+          },
+          "copied-iPos-2": {
+            "next": 6,
+            "value": "2"
+          },
+          "copied-iPos-3": {
             "next": 6,
             "value": "3"
           }
@@ -2238,7 +2771,7 @@
         },
         "predictions": {},
         "slips": {
-          "copied-iValue": {
+          "copied-iValue-20": {
             "next": 2,
             "value": "20"
           }
@@ -2277,11 +2810,11 @@
             "next": 4,
             "value": "20"
           },
-          "copied-iValue": {
+          "copied-iValue-20": {
             "next": 4,
             "value": "20"
           },
-          "copied-iSteps": {
+          "copied-iSteps-0": {
             "next": 4,
             "value": "0"
           }
@@ -2298,11 +2831,15 @@
             "next": 5,
             "value": "0"
           },
-          "copied-iValue": {
+          "copied-iValue-20": {
+            "next": 5,
+            "value": "20"
+          },
+          "copied-iValue-6": {
             "next": 5,
             "value": "6"
           },
-          "copied-iSteps": {
+          "copied-iSteps-0": {
             "next": 5,
             "value": "0"
           }
@@ -2341,11 +2878,19 @@
             "next": 4,
             "value": "6"
           },
-          "copied-iValue": {
+          "copied-iValue-20": {
+            "next": 4,
+            "value": "20"
+          },
+          "copied-iValue-6": {
             "next": 4,
             "value": "6"
           },
-          "copied-iSteps": {
+          "copied-iSteps-0": {
+            "next": 4,
+            "value": "0"
+          },
+          "copied-iSteps-1": {
             "next": 4,
             "value": "1"
           }
@@ -2362,7 +2907,19 @@
             "next": 5,
             "value": "1"
           },
-          "copied-iSteps": {
+          "copied-iValue-20": {
+            "next": 5,
+            "value": "20"
+          },
+          "copied-iValue-6": {
+            "next": 5,
+            "value": "6"
+          },
+          "copied-iSteps-0": {
+            "next": 5,
+            "value": "0"
+          },
+          "copied-iSteps-1": {
             "next": 5,
             "value": "1"
           }
@@ -2391,7 +2948,24 @@
           "value": "2"
         },
         "predictions": {},
-        "slips": {}
+        "slips": {
+          "copied-iValue-20": {
+            "next": 6,
+            "value": "20"
+          },
+          "copied-iValue-6": {
+            "next": 6,
+            "value": "6"
+          },
+          "copied-iSteps-0": {
+            "next": 6,
+            "value": "0"
+          },
+          "copied-iSteps-1": {
+            "next": 6,
+            "value": "1"
+          }
+        }
       },
       {
         "answer": {
@@ -2420,8 +2994,30 @@
           "next": 9,
           "value": "2"
         },
-        "predictions": {},
-        "slips": {}
+        "predictions": {
+          "while-runs-first": {
+            "next": 8,
+            "value": "0"
+          }
+        },
+        "slips": {
+          "copied-iValue-20": {
+            "next": 9,
+            "value": "20"
+          },
+          "copied-iValue-6": {
+            "next": 9,
+            "value": "6"
+          },
+          "copied-iSteps-0": {
+            "next": 9,
+            "value": "0"
+          },
+          "copied-iSteps-1": {
+            "next": 9,
+            "value": "1"
+          }
+        }
       },
       {
         "answer": {

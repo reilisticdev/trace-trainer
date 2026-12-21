@@ -51,7 +51,7 @@ async outer => {
   await line(5); await num('11');
   await caption('A three-line question', 'The same answer twice, and it fits one belief. A short question tests that belief.');
   await wait(4500);
-  await bool('5');
+  await bool('15');
   await caption('Named, with the reason', 'Only now does the app name the mix-up. It will come back on another snippet.');
   await wait(5000);
   await app.getByRole('button', { name: /continue/ }).click();

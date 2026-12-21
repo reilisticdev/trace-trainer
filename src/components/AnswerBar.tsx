@@ -3,6 +3,7 @@ import type { Column, Entry, Line } from '../engine/types.ts'
 
 interface Props {
   line: Line | null
+  first: boolean
   column: Column | undefined
   onSubmit: (entry: Entry) => void
   onEnd: () => void
@@ -11,13 +12,13 @@ interface Props {
 const primary = 'min-h-11 rounded bg-pen px-5 font-bold text-white hover:bg-ink'
 const secondary = 'min-h-11 rounded border-2 border-pen px-5 font-bold text-pen hover:bg-shade'
 
-export function AnswerBar({ line, column, onSubmit, onEnd }: Props) {
+export function AnswerBar({ line, first, column, onSubmit, onEnd }: Props) {
   const [value, setValue] = useState('')
 
   if (line === null || line === 'end' || !column) {
     return (
       <div className="flex items-center justify-between gap-3">
-        <p className="font-bold">Which line runs next? Tap it.</p>
+        <p className="font-bold">{first ? 'Start here: tap the line that runs first.' : 'Which line runs next? Tap it.'}</p>
         <button type="button" className={`${secondary} shrink-0 whitespace-nowrap`} onClick={onEnd}>Program ends</button>
       </div>
     )
@@ -56,6 +57,7 @@ export function AnswerBar({ line, column, onSubmit, onEnd }: Props) {
           autoCorrect="off"
           spellCheck={false}
           autoFocus
+          maxLength={24}
           value={value}
           onChange={(e) => setValue(e.target.value)}
           className="min-h-11 w-full min-w-0 rounded border-2 border-control px-3 text-lg text-pen"

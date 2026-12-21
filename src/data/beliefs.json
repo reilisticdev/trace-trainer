@@ -45,15 +45,15 @@
     "explanation": "while tests the condition first. If it is False at the start, the body never runs. repeat ... until is the loop that runs first.",
     "probe": {
       "code": [
-        "iSum := 0;",
-        "while iSum > 0 do",
+        "iSum := 10;",
+        "while iSum < 10 do",
         "  iSum := iSum + 5;"
       ],
       "question": "What is iSum afterwards?",
       "options": [
-        "0",
-        "5",
-        "10"
+        "10",
+        "15",
+        "20"
       ],
       "correct": 0,
       "believer": 1
@@ -62,7 +62,7 @@
   {
     "id": "div-mod-swapped",
     "name": "DIV and MOD are the other way round",
-    "explanation": "DIV gives how many whole times it fits. MOD gives what is left over.",
+    "explanation": "DIV counts the whole times a number fits and MOD is what is left over. 17 DIV 5 is 3, and 17 MOD 5 is 2.",
     "probe": {
       "code": [
         "iA := 17 DIV 5;",

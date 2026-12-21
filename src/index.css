@@ -26,6 +26,13 @@ html {
   }
 }
 
+@media (forced-colors: active) {
+  [data-current],
+  [aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+}
+
 body {
   background: var(--color-page);
   color: var(--color-ink);

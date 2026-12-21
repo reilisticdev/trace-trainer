@@ -8,18 +8,18 @@ from a belief, so **every belief suspected here is false**.
 if the student then also answers that question the believer's way, which this test does not simulate.
 
 **Where a false name is possible** (steps at which some belief predicts an answer): 5 of
-407 slips suspected a belief, 1.2%. Across every step it is 0.4%, a figure that flatters
+439 slips suspected a belief, 1.1%. Across every step it is 0.4%, a figure that flatters
 the app because most steps can never name anything.
 
 | Kind of slip | Tried | Of those, at a step that can name | Suspected (false) | Rate where possible |
 |---|---|---|---|---|
-| tapped "Program ends" by mistake | 78 | 23 | 3 | 13.0% |
-| skipped a row | 78 | 23 | 0 | 0.0% |
-| typing slip | 631 | 210 | 2 | 1.0% |
-| tapped the wrong line | 373 | 100 | 0 | 0.0% |
-| copied another value from the table | 132 | 49 | 0 | 0.0% |
+| tapped "Program ends" by mistake | 78 | 25 | 3 | 12.0% |
+| skipped a row | 78 | 25 | 0 | 0.0% |
+| typing slip | 631 | 222 | 2 | 0.9% |
+| tapped the wrong line | 373 | 114 | 0 | 0.0% |
+| copied another value from the table | 132 | 51 | 0 | 0.0% |
 | wrong True or False | 14 | 2 | 0 | 0.0% |
-| **All** | **1306** | **407** | **5** | **1.2%** |
+| **All** | **1306** | **439** | **5** | **1.1%** |
 
 ## Every false suspicion
 

@@ -61,10 +61,12 @@ async page => {
     for (const step of first.steps.slice(0, at)) await answer(first, step.answer);
     const wrong = first.steps[at].predictions['while-runs-first'];
     await answer(first, wrong);
+    await page.waitForTimeout(450);
     await answer(first, wrong);
-    await page.getByRole('button', { name: '5', exact: true }).click();
+    await page.getByRole('button', { name: '15', exact: true }).click();
     const named = await page.getByText('Likely mix-up').textContent();
-    await page.getByRole('button', { name: /continue/ }).click();
+    await page.waitForTimeout(450);
+  await page.getByRole('button', { name: /continue/ }).click();
     for (const step of first.steps.slice(at + 1)) await answer(first, step.answer);
     const offered = await page.getByRole('button', { name: /^Retest:/ }).textContent();
     await page.getByRole('button', { name: /^Retest:/ }).click();

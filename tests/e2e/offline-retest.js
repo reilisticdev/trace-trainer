@@ -19,7 +19,7 @@ async page => {
   const num = async v => { await page.locator('#value').fill(v); await page.getByRole('button', { name: 'Check' }).click(); };
   await line(1); await num('10'); await line(2); await num('1'); await line(3); await num('2');
   await line(5); await num('11'); await line(5); await num('11');
-  await page.getByRole('button', { name: '5', exact: true }).click();
+  await page.getByRole('button', { name: '15', exact: true }).click();
   await page.reload();
   const queuedAfterReload = await page.getByText('To check again').textContent();
 

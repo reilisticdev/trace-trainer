@@ -22,13 +22,21 @@ export function TraceTable({ snippet, rows, wrong }: Props) {
       </thead>
       <tbody className="text-pen">
         {all.map(({ entry, bad }, i) => (
-          <tr key={i} data-wrong={bad || undefined} ref={bad ? reveal : undefined} className={bad ? 'scroll-mb-[62vh] text-marker md:scroll-mb-4' : ''}>
-            <td className="border border-rule py-1">{entry.next === 'end' ? 'End' : entry.next}</td>
+          <tr key={i} data-wrong={bad || undefined} ref={bad ? reveal : undefined} className={bad ? 'text-marker' : ''}>
+            <td className="border border-rule py-1">
+              {bad && (
+                <>
+                  <span aria-hidden="true">✗ </span>
+                  <span className="sr-only">Wrong: </span>
+                </>
+              )}
+              {entry.next === 'end' ? 'End' : entry.next}
+            </td>
             {snippet.columns.map((c) => {
               const filled = entry.next !== 'end' && snippet.lineColumn[entry.next] === c.id
               return (
                 <td key={c.id} className="border border-rule py-1 break-words">
-                  {filled && <span className={bad ? 'inline-block min-w-7 rounded-[50%] border-2 border-marker px-1' : ''}>{entry.value}</span>}
+                  {filled && <span className={`[overflow-wrap:anywhere] ${bad ? 'inline-block max-w-full min-w-7 rounded-[50%] border-2 border-marker px-1' : ''}`}>{entry.value}</span>}
                 </td>
               )
             })}

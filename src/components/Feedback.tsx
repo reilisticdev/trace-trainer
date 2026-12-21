@@ -24,7 +24,8 @@ export function Feedback({ snippet, answer, belief, skippedCondition, onContinue
   useEffect(() => {
     if (picked === null) return
     result.current?.focus()
-    document.querySelector('[data-wrong]')?.scrollIntoView({ block: 'nearest' })
+    const block = matchMedia('(width < 48rem)').matches ? 'start' : 'nearest'
+    document.querySelector('[data-wrong]')?.scrollIntoView({ block })
   }, [picked])
   const next = (
     <button type="button" className="mt-3 min-h-11 w-full rounded bg-pen px-5 font-bold text-white hover:bg-ink" onClick={onContinue}>
@@ -35,10 +36,10 @@ export function Feedback({ snippet, answer, belief, skippedCondition, onContinue
   if (!belief) {
     return (
       <div>
-        <p className="font-bold text-marker">
+        <p id="verdict" className="font-bold text-marker">
           {skippedCondition ? 'You left out a condition check.' : 'Not quite. I’m not sure why.'}
         </p>
-        <p>Here {describe(snippet, answer)}</p>
+        <p className="mt-2">The right row: {describe(snippet, answer)}</p>
         {next}
       </div>
     )
@@ -47,7 +48,7 @@ export function Feedback({ snippet, answer, belief, skippedCondition, onContinue
   const { probe } = belief
   return (
     <div>
-      <p className="font-bold text-marker">Not quite. Try this short one.</p>
+      <p id="verdict" className="font-bold text-marker">Not quite. Try this short one.</p>
       <pre className="my-2 bg-shade p-2 font-mono text-[13px]" translate="no">{probe.code.join('\n')}</pre>
       <p className="pb-2 font-bold">{probe.question}</p>
       <div className="grid grid-cols-3 gap-2">
@@ -78,7 +79,7 @@ export function Feedback({ snippet, answer, belief, skippedCondition, onContinue
           </p>
           <p>{belief.explanation} The answer is {probe.options[probe.correct]}.</p>
           {picked === probe.believer && <p>You’ll see this idea again on another snippet.</p>}
-          <p>In your snippet, {describe(snippet, answer)}</p>
+          <p className="mt-2">The right row: {describe(snippet, answer)}</p>
           {next}
         </div>
       )}

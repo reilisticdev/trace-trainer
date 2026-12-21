@@ -6,7 +6,8 @@ const key = 'trace-trainer.retests'
 function load(): Retest[] {
   try {
     const saved: unknown = JSON.parse(localStorage.getItem(key) ?? '[]')
-    return Array.isArray(saved) ? (saved as Retest[]) : []
+    if (!Array.isArray(saved)) return []
+    return saved.filter((r): r is Retest => typeof r?.belief === 'string' && typeof r?.from === 'string')
   } catch {
     return []
   }

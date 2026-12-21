@@ -6,10 +6,11 @@
 |---|---|---|
 | Do the traces match real code? | Compiled in Free Pascal, Delphi mode (`tests/pascal/`) | All 6 snippets match step for step |
 | Can each belief be told apart? | Unit tests: unique among beliefs and slips where it first shows | All 5 beliefs, on 2 or 3 snippets each |
-| Are slips mistaken for beliefs? | [Slip stress test](evaluation-slips.md), simulated | At steps where a belief is possible, 5 of 407 slips (1.2%) led to its follow-up question |
+| Are slips mistaken for beliefs? | [Slip stress test](evaluation-slips.md), simulated | At steps where a belief is possible, 5 of 439 slips (1.1%) led to its follow-up question |
 | Do written traces lead to sensible names? | [Persona replay](evaluation-personas.md), 4 AI personas, 24 traces | 6 named as described, 0 others, 10 "not sure", 8 with no mistake |
 | Does the screen agree with the engine? | `tests/e2e/persona-flow.js` plays the persona traces in the browser | Same verdict at all 16 stops |
 | Accessibility | `tests/e2e/a11y.js`: axe on 7 screen states, one keyboard-only trace | No violations; focus never lost or hidden in 23 steps |
+| AI review of the live site (simulated) | Ten AI reviewers with different roles | Found a wrong follow-up question, double taps counting twice and layout faults, since fixed |
 | Does it work on a phone and offline? | `tests/e2e/`, 375px browser | No sideways scroll or console errors; loads with the network off |
 
 Automated checks find only part of the accessibility problems. Not yet done: a screen reader, a real

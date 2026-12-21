@@ -41,7 +41,7 @@ function exec(lines: Program['lines'], { at, v }: State, belief?: string): { ent
   return { entry: { next: n, value: show(line.value(v, belief)) }, state: { at: n, v: after } }
 }
 
-function slipsFor(lines: Program['lines'], v: Vars, table: Record<string, string>, answer: Entry, after: State): Record<string, Entry> {
+function slipsFor(lines: Program['lines'], v: Vars, table: Record<string, Set<string>>, answer: Entry, after: State): Record<string, Entry> {
   if (answer.next === 'end') return {}
   const next = answer.next
   const line = lines[next]
@@ -57,7 +57,8 @@ function slipsFor(lines: Program['lines'], v: Vars, table: Record<string, string
     out['skipped-condition'] = exec(lines, after).entry
   }
   // Any value already in the table may be copied into this row by mistake.
-  if (typeof result !== 'boolean') for (const [column, value] of Object.entries(table)) add(`copied-${column}`, value)
+  for (const [column, values] of Object.entries(table))
+    if (typeof result !== 'boolean') for (const value of values) add(`copied-${column}-${value}`, value)
   for (const [id, slip] of Object.entries(line.slips ?? {})) add(id, slip(v))
   return Object.fromEntries(Object.entries(out).filter(([, entry]) => !sameEntry(entry, answer)))
 }
@@ -65,7 +66,7 @@ function slipsFor(lines: Program['lines'], v: Vars, table: Record<string, string
 export function build({ vars, lines, finalFor, ...meta }: Program): Snippet {
   const steps: Step[] = []
   let state: State = { at: 0, v: vars }
-  const table: Record<string, string> = {}
+  const table: Record<string, Set<string>> = {}
   for (let guard = 0; guard < 200; guard++) {
     const { entry: answer, state: after } = exec(lines, state)
     const predictions: Record<string, Entry> = {}
@@ -83,7 +84,7 @@ export function build({ vars, lines, finalFor, ...meta }: Program): Snippet {
     if (answer.next === 'end') return { ...meta, lineColumn, steps }
     state = after
     const column = lines[answer.next].col
-    if (answer.value !== 'True' && answer.value !== 'False') table[column] = answer.value!
+    if (answer.value !== 'True' && answer.value !== 'False') (table[column] ??= new Set()).add(answer.value!)
   }
   throw new Error(`${meta.id}: did not finish`)
 }

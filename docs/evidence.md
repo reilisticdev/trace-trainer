@@ -25,6 +25,16 @@ The [DBE reports page](https://www.education.gov.za/Resources/Reports.aspx) list
 2024 and 2025. None of the six contains the words "Information Technology". **Do not cite them as
 evidence about IT learners or tracing.** They cannot be used for that.
 
+## Status of each belief
+
+| Belief | Status |
+|---|---|
+| The third number in copy is where to stop | A DBE paper offers it as a wrong option (see above) |
+| A while loop runs before it checks | Hypothesis. Research names while loops as a problem area only |
+| The total starts again on every pass | Hypothesis. Research names variables as a problem area only |
+| The for loop stops before its last value | Hypothesis. No support found |
+| DIV and MOD are swapped | Hypothesis. No support found that learners swap them |
+
 ## Research on tracing misconceptions
 
 From Sorva, J. (2012), *Visual program simulation in introductory programming education*, section 3.4

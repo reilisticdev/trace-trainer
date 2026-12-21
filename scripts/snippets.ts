@@ -59,7 +59,13 @@ const runningTotal: Program = {
       // Only a False condition on entry can show this belief. When it is True, going to line 5 looks like a skipped row.
       next: (v, belief) => (belief === 'while-runs-first' && num(v, 'iCount') > num(v, 'iNum') ? 5 : 4),
     },
-    4: { col: 'cond', value: (v) => num(v, 'iCount') <= num(v, 'iNum'), next: (v) => (num(v, 'iCount') <= num(v, 'iNum') ? 5 : 7) },
+    4: {
+      col: 'cond',
+      value: (v) => num(v, 'iCount') <= num(v, 'iNum'),
+      // A believer may write False on entry and still run the body once. iCount is 2 only on entry.
+      next: (v, belief) =>
+        num(v, 'iCount') <= num(v, 'iNum') || (belief === 'while-runs-first' && num(v, 'iCount') === 2) ? 5 : 7,
+    },
     5: {
       col: 'iTotal',
       sets: 'iTotal',
@@ -300,7 +306,11 @@ const halving: Program = {
       value: (v) => num(v, 'iSteps'),
       next: (v, belief) => (belief === 'while-runs-first' && num(v, 'iValue') <= 9 ? 8 : 7),
     },
-    7: { col: 'over9', value: (v) => num(v, 'iValue') > 9, next: (v) => (num(v, 'iValue') > 9 ? 8 : 9) },
+    7: {
+      col: 'over9',
+      value: (v) => num(v, 'iValue') > 9,
+      next: (v, belief) => (num(v, 'iValue') > 9 || belief === 'while-runs-first' ? 8 : 9),
+    },
     8: { col: 'iValue', sets: 'iValue', value: (v) => Math.floor(num(v, 'iValue') / 3), next: () => 7 },
     9: { col: 'out', value: (v) => num(v, 'iValue'), next: () => 'end' },
   },

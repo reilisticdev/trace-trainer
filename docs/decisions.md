@@ -45,4 +45,8 @@ Counted as the day 1 council. Next: end of day 4.
 - After each answer, keyboard focus moves to the last line that ran.
 - Kept the five remaining false suspicions: the follow-up question already stands between each one and a
   name, and removing the "Program ends" cases would need new snippet endings and re-verification.
+- 22 Dec: ten simulated reviewers. Scores: judge 66 (files) and 67 (live) out of 100, teacher 7/10,
+  student 6/10, engineer 7/10. Fixed: invalid while follow-up, missed diagnosis after a False check,
+  double taps, small-phone layout, focus and screen-reader gaps, lost progress on snippet change, headers.
+- Not done: saving progress across reloads; an "example mistake" button; a reason for each "not sure".
 - 22 Dec: published to github.com/reilisticdev/trace-trainer and https://trace-trainer.vercel.app.

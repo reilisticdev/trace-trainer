@@ -39,6 +39,7 @@ async page => {
       for (const step of snippet.steps.slice(0, at)) await answer(snippet, step.answer);
       const wrong = snippet.steps[at].predictions[id];
       await answer(snippet, wrong);
+      await page.waitForTimeout(450);
       await answer(snippet, wrong);
       await page.getByRole('button', { name: belief.probe.options[belief.probe.believer], exact: true }).click();
       const named = await page.getByText('Likely mix-up').textContent({ timeout: 3000 });

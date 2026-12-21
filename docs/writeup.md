@@ -20,8 +20,10 @@ not tell them why. The same is true of a trace table: it can show *where* you we
 belief* took you there.
 
 We started with a trace table trainer. Before writing code we read eight official DBE IT Paper 2s
-(2022 to 2026), and explicit trace tables appeared in only **three** of them, for 4 to 6 marks out of 150.
-Smaller code-tracing items turned up in most of the others ([our notes](research.md)). That was too thin a
+(2022 to 2026), and explicit trace tables appeared in only **three** of them, for 4 to 6 marks out of 150:
+two traced a flowchart and only one, May/June 2026, traced Delphi. Smaller code-tracing items turned up in
+most of the others. We searched each paper for trace questions and read the code sections of most
+([our notes](research.md)). That was too thin a
 case for a trace table tool, so we changed the product: the table is now the way in, and the aim is to
 diagnose the misunderstanding.
 
@@ -35,9 +37,9 @@ cover IT, so we make no claim about how many learners this affects.
 
 ## What it does
 
-1. The learner taps the line that runs next, then types what it changes. The table fills in row by row,
+1. The learner taps the line that runs next, then answers what it changes. The table fills in row by row,
    with one value per executed line, like the DBE's own memo.
-2. A wrong entry gets one "Check this row once more", without saying which part is wrong.
+2. A wrong entry gets one chance to try the step again, without saying which part is wrong.
 3. If the same answer comes back and it fits exactly one belief, a three-line question tests that belief.
 4. The app names the mix-up only if the learner also answers that question the believer's way.
 5. A confirmed belief is queued and tested again on a different snippet.
@@ -45,9 +47,16 @@ cover IT, so we make no claim about how many learners this affects.
 ![A wrong entry circled, with the follow-up question](screenshots/3-follow-up.png)
 ![The named belief and why](screenshots/4-named.png)
 
-The five beliefs: the `for` loop stops before its last value; the total starts again on every pass; a
-`while` loop runs once before it checks; `DIV` and `MOD` are the other way round; and the third number in
-`copy` is where to stop. Six snippets cover them.
+Five beliefs, across six snippets. Only the first has direct support; the rest are hypotheses a classroom
+study would have to confirm ([evidence](evidence.md)):
+
+| Belief | Support |
+|---|---|
+| The third number in `copy` is where to stop | A DBE paper offers it as a wrong option |
+| A `while` loop runs once before it checks | Hypothesis; research names while loops as a problem area |
+| The total starts again on every pass | Hypothesis; research names variables as a problem area |
+| The `for` loop stops before its last value | Hypothesis |
+| `DIV` and `MOD` are the other way round | Hypothesis |
 
 ## What is new, and what is not
 
@@ -69,7 +78,8 @@ in the table, or anything two explanations fit.
 ## How it is built
 
 - **Phone first, like an answer book:** your entries in blue, corrections circled in red.
-- **Offline:** an installable web app of about 300 KB, for learners who cannot count on data. No account.
+- **Offline:** an installable web app, about 140 KB to download and 310 KB stored, for learners who cannot
+  count on data. No account.
 - **No interpreter and no AI model at runtime:** each snippet is a small hand-written program that
   generates the right answer, each believer's answer and the likely slips ahead of time. The app only
   compares. The same input always gets the same diagnosis.
@@ -78,7 +88,7 @@ in the table, or anything two explanations fit.
 - **Accessible:** automated checks found no violations on seven screen states, and a full trace works by
   keyboard alone.
 
-A review during the build found the app could call a simple slip a belief: skipping a row, being one out,
+Reviews during the build found the app could call a simple slip a belief: skipping a row, being one out,
 or copying the wrong value. Each is now blocked and has a test.
 
 ## Evaluation
@@ -88,11 +98,13 @@ or copying the wrong value. Each is now blocked and has a test.
 | Question | Result |
 |---|---|
 | Can each belief be told apart where it first shows? | Yes, all five (unit tests) |
-| Do ordinary slips look like beliefs? | Of 407 simulated slips at steps where a belief is possible, 5 (1.2%) brought up its follow-up question |
+| Do ordinary slips look like beliefs? | Of 439 simulated slips at steps where a belief is possible, 5 (1.1%) brought up its follow-up question. Three of them are an early "Program ends" |
 | What about AI "students"? | 24 traces: 6 beliefs suspected, all the one the persona was given; 0 others; 10 "not sure"; 8 had no mistake |
 | Does the live site work offline? | Yes, on phone and desktop sizes, with the network cut |
 
-Read these carefully. The slips are ones we thought of. Two of the four AI personas were described in words
+Read these carefully. The slips are ones we thought of. Tapping "Program ends" too early brings up the
+for-loop question in 3 of the 23 cases where it could, far more often than other slips. The persona traces
+exercised only three of the five beliefs. Two of the four AI personas were described in words
 close to the beliefs, so their matches show the wiring works, not that the diagnosis is accurate. A screen
 reader and a real low-end Android phone have not been tried. We have **no evidence yet that anyone learns
 more** by using it.

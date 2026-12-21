@@ -63,7 +63,8 @@ async page => {
   await num('10'); await click(2); await num('1'); await click(3); await num('2');
   await click(5); await num('11'); await axe('check again');
   await click(5); await num('11'); await axe('follow-up question');
-  await page.getByRole('button', { name: '5', exact: true }).click(); await axe('follow-up answered');
+  await page.getByRole('button', { name: '15', exact: true }).click(); await axe('follow-up answered');
+  await page.waitForTimeout(450);
   await page.getByRole('button', { name: /continue/ }).click();
   await click(7); await num('99'); await click(7); await num('99'); await axe('not sure');
   return { violations, keyboardSteps: snippet.steps.length, lostFocus, hiddenFocus: hidden };
