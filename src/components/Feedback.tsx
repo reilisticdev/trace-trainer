@@ -14,7 +14,7 @@ interface Props {
 function describe(snippet: Snippet, entry: Entry) {
   if (entry.next === 'end') return 'the program ends.'
   const column = snippet.columns.find((c) => c.id === snippet.lineColumn[entry.next as number])
-  return `line ${entry.next} runs, and ${column?.id === 'out' ? 'the output is' : `${column?.label} is`} ${entry.value}.`
+  return `line ${entry.next} runs, and ${column?.id === 'out' ? 'the output is' : `${column?.label.replace(' ?', '')} is`} ${entry.value}.`
 }
 
 export function Feedback({ snippet, answer, belief, skippedCondition, onContinue, onConfirm }: Props) {
@@ -24,7 +24,7 @@ export function Feedback({ snippet, answer, belief, skippedCondition, onContinue
   useEffect(() => {
     if (picked === null) return
     result.current?.focus()
-    document.querySelector('[data-wrong]')?.scrollIntoView({ block: 'start' })
+    document.querySelector('[data-wrong]')?.scrollIntoView({ block: 'nearest' })
   }, [picked])
   const next = (
     <button type="button" className="mt-3 min-h-11 w-full rounded bg-pen px-5 font-bold text-white hover:bg-ink" onClick={onContinue}>

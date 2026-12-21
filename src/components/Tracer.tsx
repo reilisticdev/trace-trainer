@@ -46,8 +46,8 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm }: Prop
   }
 
   return (
-    <div className="pb-72 md:grid md:grid-cols-2 md:gap-8 md:pb-48">
-      <section>
+    <div className="pb-[65vh] md:grid md:grid-cols-2 md:grid-rows-[auto_1fr] md:items-start md:gap-x-8 md:pb-12">
+      <section className="md:row-span-2">
                 <CodeBlock
           code={snippet.code}
           current={current}
@@ -56,7 +56,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm }: Prop
         />
       </section>
 
-      <section className="pt-4 md:pt-0">
+      <section className="pt-4 md:col-start-2 md:row-start-2">
         <TraceTable snippet={snippet} rows={rows} wrong={session.stopped?.entry} />
       </section>
 
@@ -65,7 +65,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm }: Prop
         tabIndex={-1}
         role="region"
         aria-label="Your answer"
-        className="fixed inset-x-0 bottom-0 max-h-[60vh] overflow-y-auto overscroll-contain border-t-2 border-ink bg-page px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        className="fixed inset-x-0 bottom-0 max-h-[60vh] overflow-y-auto overscroll-contain border-t-2 border-ink bg-page px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:static md:col-start-2 md:row-start-1 md:max-h-none md:rounded md:border-2 md:pb-4">
         <div className="mx-auto max-w-xl">
           <p role="status" className="font-bold text-marker">
             {session.recheck && !session.stopped && 'Check this row once more.'}

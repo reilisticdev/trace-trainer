@@ -6,7 +6,7 @@ interface Props {
   wrong?: Entry
 }
 
-const reveal = (row: HTMLTableRowElement | null) => row?.scrollIntoView({ block: 'start' })
+const reveal = (row: HTMLTableRowElement | null) => row?.scrollIntoView({ block: 'nearest' })
 
 export function TraceTable({ snippet, rows, wrong }: Props) {
   const all = [...rows.map((entry) => ({ entry, bad: false })), ...(wrong ? [{ entry: wrong, bad: true }] : [])]
@@ -22,7 +22,7 @@ export function TraceTable({ snippet, rows, wrong }: Props) {
       </thead>
       <tbody className="text-pen">
         {all.map(({ entry, bad }, i) => (
-          <tr key={i} data-wrong={bad || undefined} ref={bad ? reveal : undefined} className={bad ? 'scroll-mt-[25vh] text-marker' : ''}>
+          <tr key={i} data-wrong={bad || undefined} ref={bad ? reveal : undefined} className={bad ? 'scroll-mb-[62vh] text-marker md:scroll-mb-4' : ''}>
             <td className="border border-rule py-1">{entry.next === 'end' ? 'End' : entry.next}</td>
             {snippet.columns.map((c) => {
               const filled = entry.next !== 'end' && snippet.lineColumn[entry.next] === c.id

@@ -9,6 +9,8 @@
   --color-highlight: #ffe66d;
   --color-rule: #9aa7ba;
   --color-shade: #eef2f8;
+  /* Borders of things you can use: at least 3:1 against the page. */
+  --color-control: #64748b;
   --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'Roboto Mono', monospace;
 }
@@ -16,7 +18,12 @@
 /* Keep a focused line above the answer panel. */
 html {
   color-scheme: light;
-  scroll-padding-bottom: 18rem;
+}
+
+@media (width < 48rem) {
+  html {
+    scroll-padding-bottom: 18rem;
+  }
 }
 
 body {

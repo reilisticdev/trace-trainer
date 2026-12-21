@@ -18,7 +18,7 @@ export function AnswerBar({ line, column, onSubmit, onEnd }: Props) {
     return (
       <div className="flex items-center justify-between gap-3">
         <p className="font-bold">Which line runs next? Tap it.</p>
-        <button type="button" className={secondary} onClick={onEnd}>Program ends</button>
+        <button type="button" className={`${secondary} shrink-0 whitespace-nowrap`} onClick={onEnd}>Program ends</button>
       </div>
     )
   }
@@ -58,7 +58,7 @@ export function AnswerBar({ line, column, onSubmit, onEnd }: Props) {
           autoFocus
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          className="min-h-11 w-full min-w-0 rounded border-2 border-rule px-3 text-lg text-pen"
+          className="min-h-11 w-full min-w-0 rounded border-2 border-control px-3 text-lg text-pen"
         />
         <button type="submit" className={primary}>Check</button>
       </div>
