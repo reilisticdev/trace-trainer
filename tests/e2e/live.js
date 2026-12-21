@@ -22,9 +22,9 @@ async page => {
   };
 
   const report = {};
-  for (const [name, size] of [['mobile', { width: 375, height: 740 }], ['desktop', { width: 1280, height: 800 }]]) {
+  for (const [name, size] of [['mobile', { width: 375, height: 740 }], ['desktop', { width: 1280, height: 800 }]].filter(([view]) => view === '__VIEW__')) {
     await page.setViewportSize(size);
-    await context.setOffline(false);
+    await setOffline(false);
     await page.goto(url);
     await page.evaluate(() => localStorage.clear());
     const worker = await page.evaluate(() => navigator.serviceWorker.ready.then(r => r.active.state));
@@ -33,7 +33,7 @@ async page => {
       const icons = await Promise.all(m.icons.map(i => fetch(i.src).then(r => r.status)));
       return { name: m.name, icons };
     });
-    await context.setOffline(true);
+    await setOffline(true);
     await page.reload();
     const offline = await page.locator('#snippet').isVisible();
     const font = await page.evaluate(() => document.fonts.ready.then(() => document.fonts.check('16px "Atkinson Hyperlegible"')));
@@ -59,7 +59,7 @@ async page => {
     await page.getByRole('button', { name: 'Try an example mistake' }).click();
     await page.waitForTimeout(450);
     await page.getByRole('button', { name: '15', exact: true }).click();
-    const example = await page.getByText('Likely mix-up').textContent();
+    const example = await page.getByText('You may be thinking').textContent();
     await page.waitForTimeout(450);
     await page.getByRole('button', { name: 'Start my own trace' }).click();
     const exampleLeftNothing = (await page.getByText('To check again').count()) === 0 && (await page.getByText('Your first row will appear here').count()) === 1;
@@ -86,7 +86,7 @@ async page => {
     await page.waitForTimeout(450);
     await answer(first, wrong);
     await page.getByRole('button', { name: '15', exact: true }).click();
-    const named = await page.getByText('Likely mix-up').textContent();
+    const named = await page.getByText('You may be thinking').textContent();
     await page.waitForTimeout(450);
   await page.getByRole('button', { name: /continue/ }).click();
     for (const step of first.steps.slice(at + 1)) await answer(first, step.answer);
@@ -100,6 +100,11 @@ async page => {
 
     report[name] = { worker, manifest, offline, font, completed, overflow, lostFocus, example, exampleLeftNothing, kept, survivesDamage, named, offered, cleared };
   }
-  await context.setOffline(false);
-  return { ...report, errors, failed };
+  await setOffline(false);
+  // Chrome drops its own spare request for the icons when the page reloads. They are checked above.
+  const unexpected = failed.filter(f => !/^icon-\d+\.png net::ERR_ABORTED/.test(f));
+  const ok = errors.length === 0 && unexpected.length === 0 && Object.values(report).every(r =>
+    r.manifest.icons.every(s => s === 200) && r.offline && r.font && r.completed === snippets.length && r.overflow === 0 && r.lostFocus === 0 &&
+    r.example && r.exampleLeftNothing && r.kept === '1:5' && r.survivesDamage && r.named && r.offered && r.cleared);
+  return { ok, ...report, errors, unexpected };
 }

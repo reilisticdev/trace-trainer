@@ -1,7 +1,5 @@
 // Loads once, cuts the network, then confirms a belief and checks the retest queue.
-// With `pnpm build && pnpm preview --port 4173` running:
-//   playwright-cli open about:blank
-//   playwright-cli run-code "$(sed '/^\/\//d' tests/e2e/offline-retest.js)"
+// Run with `pnpm test:browser offline-retest`.
 async page => {
   await page.setViewportSize({ width: 375, height: 740 });
   const errors = [];
@@ -24,9 +22,8 @@ async page => {
   const queuedAfterReload = await page.getByText('To check again').textContent();
 
   // The reload keeps the trace, stopped where it was.
-  const rowsAfterReload = await page.locator('tbody tr').count();
-  await page.getByRole('button', { name: '15', exact: true }).click();
-  await page.waitForTimeout(450);
+  const rowsAfterReload = await page.locator('table', { hasText: 'Your trace table' }).locator('tbody tr').count();
+  const answerKept = await page.getByText('You may be thinking').count();
   await page.getByRole('button', { name: /continue/ }).click();
   const stillQueued = await page.getByText('To check again').count();
   await page.locator('#snippet').selectOption('5');
@@ -39,7 +36,8 @@ async page => {
   await line(6); await num('2');
   const beforeCatch = await page.getByText('To check again').count();
   await line(7); await page.getByRole('button', { name: 'False', exact: true }).click();
+  const passedMessage = await page.getByText('Retest passed.').count();
   const afterCatch = await page.getByText('To check again').count();
   await page.context().setOffline(false);
-  return { loadedOffline, fontOffline, queuedAfterReload, rowsAfterReload, stillQueued, beforeCatch, afterCatch, errors };
+  return { ok: loadedOffline && fontOffline && rowsAfterReload === 4 && answerKept === 1 && stillQueued === 1 && beforeCatch === 1 && afterCatch === 0 && passedMessage === 1 && errors.length === 0, passedMessage, answerKept, loadedOffline, fontOffline, queuedAfterReload, rowsAfterReload, stillQueued, beforeCatch, afterCatch, errors };
 }

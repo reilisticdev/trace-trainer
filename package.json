@@ -22,7 +22,8 @@
     "traces": "node scripts/generate.ts",
     "evaluate": "node scripts/evaluate.ts",
     "replay": "node scripts/replay.ts",
-    "devpost": "node scripts/devpost.ts"
+    "devpost": "node scripts/devpost.ts",
+    "video": "node scripts/video/make.ts"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.3.1",

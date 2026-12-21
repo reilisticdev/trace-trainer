@@ -18,7 +18,8 @@ function loadProgress(): { open: number; traces: Record<string, Progress> } {
   for (const snippet of snippets) {
     const trace = saved.traces?.[snippet.id]
     const session = restore(snippet, trace?.session)
-    if (session) traces[snippet.id] = { session, stops: Number.isInteger(trace?.stops) ? Number(trace?.stops) : 0 }
+    const whole = (n: unknown) => (Number.isInteger(n) && Number(n) >= 0 ? Number(n) : null)
+    if (session) traces[snippet.id] = { session, stops: whole(trace?.stops) ?? 0, picked: session.stopped && whole(trace?.picked) }
   }
   return { open: Math.max(0, snippets.findIndex((s) => s.id === saved.open)), traces }
 }
@@ -40,7 +41,11 @@ export function App() {
   }
 
   function moveOn(i: number) {
-    delete progress.current[snippets[i].id]
+    // Carry on with an unfinished trace, unless it is finished or already past what needs retesting.
+    const { id, steps } = snippets[i]
+    const ahead = steps.slice(progress.current[id]?.session.index ?? 0)
+    const useful = retest === null || ahead.some((s) => retests.some((r) => r.from !== id && r.belief in s.predictions))
+    if (ahead.length === 0 || !useful) delete progress.current[id]
     open(i)
     document.getElementById('snippet')?.focus()
   }
@@ -79,7 +84,11 @@ export function App() {
           write(progressKey, { open: snippet.id, traces: progress.current })
         }}
         hasExample={index === 0}
-        onPassed={(step) => setRetests((q) => passStep(q, step, snippet.id))}
+        onPassed={(step) => {
+          const left = passStep(retests, step, snippet.id)
+          setRetests(left)
+          return beliefsJson.filter((b) => retests.some((r) => r.belief === b.id) && !left.some((r) => r.belief === b.id)).map((b) => b.name)
+        }}
         onConfirm={(belief) => setRetests((q) => addRetest(q, belief, snippet.id))}
       />
     </main>

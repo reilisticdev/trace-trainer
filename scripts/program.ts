@@ -10,6 +10,8 @@ export interface LineDef {
   /** The variable this line changes. Condition and output lines change none. */
   sets?: string
   value: (v: Vars, belief?: string) => Value
+  /** The working, with the values put in. */
+  why?: (v: Vars) => string
   /** Hidden bookkeeping some beliefs need. */
   also?: (v: Vars) => Vars
   /** The line that runs after this one, given the variables once it has run. */
@@ -23,6 +25,8 @@ export interface Program extends Omit<Snippet, 'steps' | 'lineColumn' | 'prints'
   lines: Record<number, LineDef>
   /** The exam memo's optional last `for` row. Delphi leaves the value undefined. */
   finalFor?: Entry
+  /** Why the program ends where it does. */
+  endWhy?: string
 }
 
 interface State {
@@ -83,7 +87,7 @@ function slipsFor(lines: Program['lines'], v: Vars, table: Record<string, Set<st
   return Object.fromEntries(Object.entries(out).filter(([, entry]) => !sameEntry(entry, answer)))
 }
 
-export function build({ vars, lines, finalFor, ...meta }: Program): Snippet {
+export function build({ vars, lines, finalFor, endWhy, ...meta }: Program): Snippet {
   const steps: Step[] = []
   let state: State = { at: 0, v: vars }
   const table: Record<string, Set<string>> = {}
@@ -94,8 +98,10 @@ export function build({ vars, lines, finalFor, ...meta }: Program): Snippet {
       const wrong = exec(lines, state, belief).entry
       if (!sameEntry(wrong, answer)) predictions[belief] = wrong
     }
+    const why = answer.next === 'end' ? endWhy : lines[answer.next].why?.(state.v)
     steps.push({
       answer,
+      ...(why && { why }),
       ...(answer.next === 'end' && finalFor ? { alsoAccept: [finalFor] } : {}),
       predictions,
       slips: slipsFor(lines, state.v, table, answer, after),

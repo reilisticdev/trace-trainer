@@ -1,6 +1,5 @@
-// Plays every snippet on a phone-sized screen. With `pnpm dev` running:
-//   playwright-cli open about:blank
-//   playwright-cli run-code "$(sed '/^\/\//d' tests/e2e/phone-flow.js)"
+// Plays every snippet correctly, then as someone who holds each belief.
+// Run with `pnpm test:browser phone-flow`.
 async page => {
   await page.setViewportSize({ width: 375, height: 740 });
   const errors = [];
@@ -43,9 +42,9 @@ async page => {
       await page.waitForTimeout(450);
       await answer(snippet, wrong);
       await page.getByRole('button', { name: belief.probe.options[belief.probe.believer], exact: true }).click();
-      const named = await page.getByText('Likely mix-up').textContent({ timeout: 3000 });
+      const named = await page.getByText('You may be thinking').textContent({ timeout: 3000 });
       results.push(`${snippet.id} ${id}: ${named.toLowerCase().includes(belief.name.toLowerCase()) ? 'named' : 'WRONG ' + named}`);
     }
   }
-  return { snippets: snippets.length, results, overflow, errors };
+  return { ok: results.length === 12 && results.every(r => r.endsWith(': named')) && overflow === 0 && errors.length === 0, snippets: snippets.length, results, overflow, errors };
 }

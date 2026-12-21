@@ -57,5 +57,7 @@ export function restore(snippet: Snippet, data: unknown): Session | null {
   const entry = restoreEntry(snippet, saved.stopped?.entry)
   // Judge the saved answers again rather than trusting a saved verdict.
   const once = submit(snippet, { ...start, index }, recheck)
+  // If an update made that answer right, ask the step again.
+  if (!once.recheck) return { ...start, index }
   return entry ? submit(snippet, once, entry) : once
 }

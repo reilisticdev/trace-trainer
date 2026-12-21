@@ -61,6 +61,7 @@ const runningTotal: Program = {
     },
     4: {
       col: 'cond',
+      why: (v) => `${v.iCount} <= ${v.iNum}`,
       value: (v) => num(v, 'iCount') <= num(v, 'iNum'),
       // A believer may write False on entry and still run the body once. iCount is 2 only on entry.
       next: (v, belief) =>
@@ -70,14 +71,16 @@ const runningTotal: Program = {
       col: 'iTotal',
       sets: 'iTotal',
       value: (v, belief) => (belief === 'reset-each-pass' ? 10 + num(v, 'passSum') : num(v, 'iTotal')) + num(v, 'iNum'),
+      why: (v) => `${v.iTotal} + ${v.iNum}`,
       also: (v) => ({ passSum: num(v, 'passSum') + num(v, 'iNum') }),
       next: () => 6,
       slips: { 'added-only': (v) => num(v, 'iNum') },
     },
-    6: { col: 'iCount', sets: 'iCount', value: (v) => num(v, 'iCount') + 1, next: () => 4 },
+    6: { col: 'iCount', sets: 'iCount', value: (v) => num(v, 'iCount') + 1, why: (v) => `${v.iCount} + 1`, next: () => 4 },
     7: { col: 'out', value: (v) => num(v, 'iTotal'), next: (v, belief) => (num(v, 'iNum') < (belief === 'for-stops-early' ? 2 : 3) ? 2 : 'end') },
   },
   finalFor: { next: 2, value: '4' },
+  endWhy: 'the for loop has done its last value, 3',
 }
 
 const digitSum: Program = {
@@ -108,15 +111,16 @@ const digitSum: Program = {
   lines: {
     1: { col: 'iNum', sets: 'iNum', value: () => 472, next: () => 2 },
     2: { col: 'iSum', sets: 'iSum', value: () => 0, next: () => 3 },
-    3: { col: 'cond', value: (v) => num(v, 'iNum') > 0, next: (v) => (num(v, 'iNum') > 0 ? 4 : 6) },
+    3: { col: 'cond', value: (v) => num(v, 'iNum') > 0, why: (v) => `${v.iNum} > 0`, next: (v) => (num(v, 'iNum') > 0 ? 4 : 6) },
     4: {
       col: 'iSum',
       sets: 'iSum',
       value: (v, belief) => num(v, 'iSum') + mod(num(v, 'iNum'), 10, belief),
+      why: (v) => `${v.iSum} + ${num(v, 'iNum') % 10}, as ${v.iNum} MOD 10 is ${num(v, 'iNum') % 10}`,
       next: () => 5,
       slips: { 'added-only': (v) => num(v, 'iNum') % 10 },
     },
-    5: { col: 'iNum', sets: 'iNum', value: (v, belief) => div(num(v, 'iNum'), 10, belief), next: () => 3 },
+    5: { col: 'iNum', sets: 'iNum', value: (v, belief) => div(num(v, 'iNum'), 10, belief), why: (v) => `${v.iNum} DIV 10`, next: () => 3 },
     6: { col: 'out', value: (v) => num(v, 'iSum'), next: () => 'end' },
   },
 }
@@ -148,17 +152,19 @@ const spareSweets: Program = {
   lines: {
     1: { col: 'iSpare', sets: 'iSpare', value: () => 0, next: () => 2 },
     2: { col: 'iBag', sets: 'iBag', value: (v) => num(v, 'iBag') + 1, next: () => 3 },
-    3: { col: 'iSweets', sets: 'iSweets', value: (v) => num(v, 'iBag') * 14, next: () => 4 },
+    3: { col: 'iSweets', sets: 'iSweets', value: (v) => num(v, 'iBag') * 14, why: (v) => `${v.iBag} * 14`, next: () => 4 },
     4: {
       col: 'iSpare',
       sets: 'iSpare',
       value: (v, belief) => num(v, 'iSpare') + mod(num(v, 'iSweets'), 5, belief),
+      why: (v) => `${v.iSpare} + ${num(v, 'iSweets') % 5}, as ${v.iSweets} MOD 5 is ${num(v, 'iSweets') % 5}`,
       next: () => 5,
       slips: { 'added-only': (v) => num(v, 'iSweets') % 5 },
     },
     5: { col: 'out', value: (v) => num(v, 'iSpare'), next: (v, belief) => (num(v, 'iBag') < (belief === 'for-stops-early' ? 2 : 3) ? 2 : 'end') },
   },
   finalFor: { next: 2, value: '4' },
+  endWhy: 'the for loop has done its last value, 3',
 }
 
 const wordParts: Program = {
@@ -192,6 +198,7 @@ const wordParts: Program = {
       col: 'sA',
       sets: 'sA',
       value: (v, belief) => copy(str(v, 'sWord'), 3, 4, belief),
+      why: () => '4 characters, beginning at position 3',
       next: () => 3,
       slips: { 'counted-from-0': (v) => copy(str(v, 'sWord'), 4, 4) },
     },
@@ -199,6 +206,7 @@ const wordParts: Program = {
       col: 'sB',
       sets: 'sB',
       value: (v, belief) => copy(str(v, 'sWord'), 4, 4, belief),
+      why: () => '4 characters, beginning at position 4',
       next: () => 4,
       slips: { 'counted-from-0': (v) => copy(str(v, 'sWord'), 5, 4) },
     },
@@ -206,10 +214,11 @@ const wordParts: Program = {
       col: 'sA',
       sets: 'sA',
       value: (v) => str(v, 'sA') + str(v, 'sB')[0],
+      why: (v) => `${v.sA} joined to ${str(v, 'sB')[0]}, the first character of ${v.sB}`,
       next: () => 5,
       slips: { 'counted-from-0': (v) => str(v, 'sA') + str(v, 'sB')[1] },
     },
-    5: { col: 'iLen', sets: 'iLen', value: (v) => str(v, 'sA').length, next: () => 6 },
+    5: { col: 'iLen', sets: 'iLen', value: (v) => str(v, 'sA').length, why: (v) => `the number of characters in ${v.sA}`, next: () => 6 },
     6: { col: 'out', value: (v) => str(v, 'sA'), next: () => 'end' },
   },
 }
@@ -245,6 +254,7 @@ const letterPairs: Program = {
     2: {
       col: 'out',
       value: (v, belief) => copy(str(v, 'sWord'), 3, 4, belief),
+      why: () => '4 characters, beginning at position 3',
       next: () => 3,
       slips: { 'counted-from-0': (v) => copy(str(v, 'sWord'), 4, 4) },
     },
@@ -255,6 +265,7 @@ const letterPairs: Program = {
       sets: 'sLine',
       value: (v, belief) =>
         (belief === 'reset-each-pass' ? '-' : str(v, 'sLine')) + copy(str(v, 'sWord'), num(v, 'iPos'), 2, belief),
+      why: (v) => `${v.sLine} joined to ${copy(str(v, 'sWord'), num(v, 'iPos'), 2)}, 2 characters beginning at position ${v.iPos}`,
       next: () => 6,
       slips: {
         'added-only': (v) => copy(str(v, 'sWord'), num(v, 'iPos'), 2),
@@ -264,6 +275,7 @@ const letterPairs: Program = {
     6: { col: 'out', value: (v) => str(v, 'sLine'), next: (v, belief) => (num(v, 'iPos') < (belief === 'for-stops-early' ? 2 : 3) ? 4 : 'end') },
   },
   finalFor: { next: 4, value: '4' },
+  endWhy: 'the for loop has done its last value, 3',
 }
 
 const halving: Program = {
@@ -299,9 +311,9 @@ const halving: Program = {
   lines: {
     1: { col: 'iValue', sets: 'iValue', value: () => 20, next: () => 2 },
     2: { col: 'iSteps', sets: 'iSteps', value: () => 0, next: () => 3 },
-    3: { col: 'over3', value: (v) => num(v, 'iValue') > 3, next: (v) => (num(v, 'iValue') > 3 ? 4 : 6) },
-    4: { col: 'iValue', sets: 'iValue', value: (v, belief) => div(num(v, 'iValue'), 3, belief), next: () => 5 },
-    5: { col: 'iSteps', sets: 'iSteps', value: (v) => num(v, 'iSteps') + 1, next: () => 3 },
+    3: { col: 'over3', value: (v) => num(v, 'iValue') > 3, why: (v) => `${v.iValue} > 3`, next: (v) => (num(v, 'iValue') > 3 ? 4 : 6) },
+    4: { col: 'iValue', sets: 'iValue', value: (v, belief) => div(num(v, 'iValue'), 3, belief), why: (v) => `${v.iValue} DIV 3`, next: () => 5 },
+    5: { col: 'iSteps', sets: 'iSteps', value: (v) => num(v, 'iSteps') + 1, why: (v) => `${v.iSteps} + 1`, next: () => 3 },
     6: {
       col: 'out',
       value: (v) => num(v, 'iSteps'),
@@ -310,6 +322,7 @@ const halving: Program = {
     7: {
       col: 'over9',
       value: (v) => num(v, 'iValue') > 9,
+      why: (v) => `${v.iValue} > 9`,
       next: (v, belief) => (num(v, 'iValue') > 9 || (belief === 'while-runs-first' && num(v, 'tried') === 0) ? 8 : 9),
     },
     8: { col: 'iValue', sets: 'iValue', value: (v, belief) => div(num(v, 'iValue'), 3, belief), also: () => ({ tried: 1 }), next: () => 7 },

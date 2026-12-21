@@ -1,7 +1,7 @@
 [
   {
     "id": "for-stops-early",
-    "name": "The for loop stops before its last value",
+    "name": "the for loop stops before its last value",
     "explanation": "A for loop from 1 to 3 runs with i = 1, 2 and 3. The last value is included.",
     "probe": {
       "code": [
@@ -21,7 +21,7 @@
   },
   {
     "id": "reset-each-pass",
-    "name": "The total starts again on every pass",
+    "name": "the value being built up starts again on every pass of the for loop",
     "explanation": "A variable keeps its value until a line changes it. Starting a new pass does not clear it.",
     "probe": {
       "code": [
@@ -41,8 +41,8 @@
   },
   {
     "id": "while-runs-first",
-    "name": "A while loop runs once before it checks",
-    "explanation": "A while loop tests its condition first. If that is False at the start, the body never runs. A repeat … until loop is the one that always runs once.",
+    "name": "a while loop runs once before it checks",
+    "explanation": "A while loop tests its condition first. If that is False at the start, the body never runs. A repeat … until loop is the one that always runs at least once.",
     "probe": {
       "code": [
         "iSum := 10;",
@@ -81,7 +81,7 @@
   },
   {
     "id": "copy-end-position",
-    "name": "The third number in copy is where to stop",
+    "name": "the third number in copy is where to stop",
     "explanation": "In copy(s, start, count), the third number is how many characters to take, beginning at start. Positions begin at 1.",
     "probe": {
       "code": [

@@ -20,13 +20,10 @@ A learner who holds that idea will keep getting such questions wrong, and a cros
 not tell them why. The same is true of a trace table: it can show *where* you went wrong, not *which
 belief* took you there.
 
-I started with a trace table trainer. Before writing code I read eight official DBE IT Paper 2s
-(2022 to 2026), and explicit trace tables appeared in only **three** of them, for 4 to 6 marks out of 150:
-two traced a flowchart and only one, May/June 2026, traced Delphi. Smaller code-tracing items turned up in
-most of the others. I searched each paper for trace questions and read the code sections of most
-([my notes](https://github.com/reilisticdev/trace-trainer/blob/main/docs/research.md)). That was too thin a
-case for a trace table tool, so I changed the product: the table is now the way in, and the aim is to
-diagnose the misunderstanding.
+I started with a plain trace table trainer, but explicit trace tables appeared in only three of the eight
+DBE IT Paper 2s I checked (2022 to 2026), two of them from flowcharts ([my notes](https://github.com/reilisticdev/trace-trainer/blob/main/docs/research.md)). Smaller
+code-tracing questions like the one above were in most of the others. So the table became the way in, and
+finding the misunderstanding became the point.
 
 That novices struggle to read code is documented. In a study of students from seven countries, many were
 weak at predicting what short code does and at completing it; of 556 students given all twelve questions,
@@ -42,7 +39,7 @@ cover IT, so I make no claim about how many learners this affects.
    with one value per executed line, like the DBE's own memo.
 2. A wrong entry gets one chance to try the step again, without saying which part is wrong.
 3. If the same answer comes back and it fits exactly one belief, a three-line question tests that belief.
-4. The app names the mix-up only if the learner also answers that question the believer's way.
+4. The app names the idea only if the learner also answers that question the believer's way.
 5. It then runs their idea on the whole program. A learner who thinks a `while` loop runs once before it
    checks sees that the program would print 11, 13, 19, when it really prints 10, 12, 18. Mixing up `DIV` and
    `MOD` in another snippet gives a program that would never finish.
@@ -51,8 +48,8 @@ cover IT, so I make no claim about how many learners this affects.
 ![A wrong entry circled, with the follow-up question](https://raw.githubusercontent.com/reilisticdev/trace-trainer/main/docs/screenshots/3-follow-up.png)
 ![The named belief and why](https://raw.githubusercontent.com/reilisticdev/trace-trainer/main/docs/screenshots/4-named.png)
 
-Five beliefs, across six snippets. Only the first has direct support; the rest are hypotheses a classroom
-study would have to confirm ([evidence](https://github.com/reilisticdev/trace-trainer/blob/main/docs/evidence.md)):
+Five beliefs, across six snippets. For the first, an exam paper shows that examiners expect the mistake. The
+rest are hypotheses, and a classroom study would have to confirm them all ([evidence](https://github.com/reilisticdev/trace-trainer/blob/main/docs/evidence.md)):
 
 - **The third number in `copy` is where to stop**: A DBE paper offers it as a wrong option
 - **A `while` loop runs once before it checks**: Hypothesis; research names while loops as a problem area
@@ -96,7 +93,7 @@ in the table, or anything two explanations fit.
   compares. The same input always gets the same diagnosis.
 - **Checked against a compiler:** every step of all six snippets matches Free Pascal 3.2.2 in Delphi mode
   ([evidence](https://github.com/reilisticdev/trace-trainer/blob/main/tests/pascal/README.md)). This is not Embarcadero Delphi.
-- **Accessible:** automated checks found no violations on seven screen states, and a full trace works by
+- **Accessible:** automated checks found no violations on nine screen states, and a full trace works by
   keyboard alone.
 
 Reviews during the build found the app could call a simple slip a belief: skipping a row, being one out,
@@ -106,9 +103,9 @@ or copying the wrong value. Each is now blocked and has a test.
 
 **No person has tested this app yet.** Everything here is automated or simulated ([details](https://github.com/reilisticdev/trace-trainer/blob/main/docs/evaluation.md)).
 
-- **Can each belief be told apart where it first shows?**: Yes, all five (unit tests)
+- **Could one belief be mistaken for another?**: Not at the first step where it shows up, for any of the five (unit tests)
 - **Do ordinary slips look like beliefs?**: Of 439 simulated slips at steps where a belief is possible, 5 (1.1%) brought up its follow-up question. Three of them are an early "Program ends"
-- **What about AI "students"?**: 24 traces: 6 beliefs suspected, all the one the persona was given; 0 others; 10 "not sure"; 8 had no mistake
+- **What happens with traces written by AI "students"?**: In 24 traces, 8 had no mistake. The app picked out the belief the AI had been told to hold 6 times, never a different one, and said "not sure" 10 times
 - **Is "your idea, run" right?**: Yes, for all 12 snippet and belief pairs, against versions written separately by hand
 - **Does the live site work offline?**: Yes, on phone and desktop sizes, with the network cut
 
@@ -135,7 +132,7 @@ With a school's permission and guardians' consent for anyone under 18:
 ## What is next
 
 More snippets and beliefs, grounded in what learners actually write; a way for a teacher to see which
-mix-ups a class shares; and the classroom study above.
+ideas a class shares; and the classroom study above.
 
 ## How AI was used
 

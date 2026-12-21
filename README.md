@@ -56,7 +56,7 @@ pnpm evaluate       # simulated slips, writes docs/evaluation-slips.md
 pnpm replay         # AI persona traces, writes docs/evaluation-personas.md
 ```
 
-The two browser commands need `playwright-cli`, and `test:live` also needs `bash`. After changing a snippet, run `pnpm traces`.
+The two browser commands need `playwright-cli`. After changing a snippet, run `pnpm traces`.
 
 **Free Pascal.** Each `tests/pascal/*.pas` prints the line number and value after every step, and
 `pnpm test` compares the saved output with the app's steps. To repeat it:

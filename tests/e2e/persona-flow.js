@@ -1,7 +1,5 @@
-// Plays each persona's written trace on the real screen up to its first wrong entry. Simulated, not
-// user testing. Run `pnpm replay` first, then with `pnpm dev` running:
-//   playwright-cli open about:blank
-//   playwright-cli run-code "$(sed '/^\/\//d' tests/e2e/persona-flow.js)"
+// Plays each AI persona trace on the real screen up to its first wrong entry. Simulated, not user testing.
+// Run with `pnpm test:browser persona-flow`.
 async page => {
   await page.setViewportSize({ width: 375, height: 740 });
   const errors = [];
@@ -49,5 +47,5 @@ async page => {
   }
   const missing = expected.filter(v => !seen.includes(v));
   const extra = seen.filter(v => !expected.includes(v));
-  return { stops: seen.length, expected: expected.length, missing, extra, errors };
+  return { ok: seen.length === expected.length && missing.length + extra.length + errors.length === 0, stops: seen.length, expected: expected.length, missing, extra, errors };
 }

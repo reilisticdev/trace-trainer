@@ -7,7 +7,10 @@ interface Props {
   wrong?: Entry
 }
 
-const reveal = (row: HTMLTableRowElement | null) => row?.scrollIntoView({ block: 'nearest' })
+/** Shows the wrong row. On a phone the panel can cover most of the screen, so the row goes near the top. */
+export function reveal(row: Element | null) {
+  row?.scrollIntoView({ block: matchMedia('(width < 48rem)').matches ? 'start' : 'nearest' })
+}
 
 export function TraceTable({ snippet, title, rows, wrong }: Props) {
   const all = [...rows.map((entry) => ({ entry, bad: false })), ...(wrong ? [{ entry: wrong, bad: true }] : [])]
@@ -23,7 +26,7 @@ export function TraceTable({ snippet, title, rows, wrong }: Props) {
       </thead>
       <tbody className="text-pen">
         {all.map(({ entry, bad }, i) => (
-          <tr key={i} data-wrong={bad || undefined} ref={bad ? reveal : undefined} className={bad ? 'text-marker' : ''}>
+          <tr key={i} data-wrong={bad || undefined} ref={bad ? reveal : undefined} className={bad ? 'scroll-mt-[calc(25vh-3rem)] text-marker' : ''}>
             <td className="border border-rule py-1">
               {bad && (
                 <>

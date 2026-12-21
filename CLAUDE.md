@@ -16,7 +16,7 @@ Judging: problem 30, originality 25, prototype 25, evaluation and planning 20.
 - `src/engine/` pure checking and session logic
 - `src/components/` small React components
 - `tests/` Vitest; `tests/pascal/` compiler evidence
-- `docs/` research, decisions (rubric, evaluation and writeup to come)
+- `docs/` research, evidence, evaluation, decisions, write-up (`devpost.md` is generated from it)
 
 ## Rules
 - Correctness, tests and evaluation are never cut.

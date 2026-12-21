@@ -14,6 +14,8 @@ export interface Column {
 
 export interface Step {
   answer: Entry
+  /** The working behind the answer, such as "12 + 3". */
+  why?: string
   /** Also marked correct, e.g. the exam memo's optional final `for` row. */
   alsoAccept?: Entry[]
   /** Only the beliefs that would give a different answer from this same correct state. */

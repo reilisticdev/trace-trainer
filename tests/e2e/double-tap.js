@@ -1,6 +1,5 @@
-// A double tap must count once. With `pnpm dev` running:
-//   playwright-cli open about:blank
-//   playwright-cli run-code "$(sed '/^\/\//d' tests/e2e/double-tap.js)"
+// A double tap must count as one answer.
+// Run with `pnpm test:browser double-tap`.
 async page => {
   await page.setViewportSize({ width: 375, height: 740 });
   await page.goto('http://localhost:5173/');
@@ -14,5 +13,5 @@ async page => {
   await page.getByRole('button', { name: 'Program ends' }).dblclick();
   const rechecks = await page.getByText('Try that step again').count();
   const stopped = await page.getByRole('button', { name: /continue/ }).count();
-  return { expected: { afterCorrect: 0, rechecks: 1, stopped: 0 }, afterCorrect, rechecks, stopped };
+  return { ok: afterCorrect === 0 && rechecks === 1 && stopped === 0, afterCorrect, rechecks, stopped };
 }

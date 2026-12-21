@@ -1,6 +1,5 @@
-// Automated accessibility checks and a keyboard-only trace. With `pnpm dev` running:
-//   playwright-cli open about:blank
-//   playwright-cli run-code "$(sed '/^\/\//d' tests/e2e/a11y.js)"
+// Accessibility rules in every screen state, and one whole trace with the keyboard only.
+// Run with `pnpm test:browser a11y`.
 async page => {
   await page.setViewportSize({ width: 375, height: 740 });
   await page.goto('http://localhost:5173/');
@@ -73,5 +72,5 @@ async page => {
   await page.waitForTimeout(450);
   await page.getByRole('button', { name: /continue/ }).click();
   await click(7); await num('99'); await click(7); await num('99'); await axe('not sure');
-  return { violations, keyboardSteps: snippet.steps.length, lostFocus, hiddenFocus: hidden };
+  return { ok: Object.values(violations).flat().length === 0 && lostFocus === 0 && hidden === 0, violations, keyboardSteps: snippet.steps.length, lostFocus, hiddenFocus: hidden };
 }

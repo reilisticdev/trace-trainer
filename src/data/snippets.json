@@ -192,6 +192,7 @@
           "next": 4,
           "value": "False"
         },
+        "why": "2 <= 1",
         "predictions": {
           "while-runs-first": {
             "next": 5,
@@ -282,6 +283,7 @@
           "next": 4,
           "value": "True"
         },
+        "why": "2 <= 2",
         "predictions": {},
         "slips": {
           "true-false": {
@@ -299,6 +301,7 @@
           "next": 5,
           "value": "12"
         },
+        "why": "10 + 2",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -336,6 +339,7 @@
           "next": 6,
           "value": "3"
         },
+        "why": "2 + 1",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -373,6 +377,7 @@
           "next": 4,
           "value": "False"
         },
+        "why": "3 <= 2",
         "predictions": {},
         "slips": {
           "true-false": {
@@ -509,6 +514,7 @@
           "next": 4,
           "value": "True"
         },
+        "why": "2 <= 3",
         "predictions": {},
         "slips": {
           "true-false": {
@@ -526,6 +532,7 @@
           "next": 5,
           "value": "15"
         },
+        "why": "12 + 3",
         "predictions": {
           "reset-each-pass": {
             "next": 5,
@@ -584,6 +591,7 @@
           "next": 6,
           "value": "3"
         },
+        "why": "2 + 1",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -629,6 +637,7 @@
           "next": 4,
           "value": "True"
         },
+        "why": "3 <= 3",
         "predictions": {},
         "slips": {
           "true-false": {
@@ -646,6 +655,7 @@
           "next": 5,
           "value": "18"
         },
+        "why": "15 + 3",
         "predictions": {
           "reset-each-pass": {
             "next": 5,
@@ -708,6 +718,7 @@
           "next": 6,
           "value": "4"
         },
+        "why": "3 + 1",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -765,6 +776,7 @@
           "next": 4,
           "value": "False"
         },
+        "why": "4 <= 3",
         "predictions": {},
         "slips": {
           "true-false": {
@@ -834,6 +846,7 @@
         "answer": {
           "next": "end"
         },
+        "why": "the for loop has done its last value, 3",
         "alsoAccept": [
           {
             "next": 2,
@@ -972,6 +985,7 @@
           "next": 3,
           "value": "True"
         },
+        "why": "472 > 0",
         "predictions": {},
         "slips": {
           "true-false": {
@@ -989,6 +1003,7 @@
           "next": 4,
           "value": "2"
         },
+        "why": "0 + 2, as 472 MOD 10 is 2",
         "predictions": {
           "div-mod-swapped": {
             "next": 4,
@@ -1015,6 +1030,7 @@
           "next": 5,
           "value": "47"
         },
+        "why": "472 DIV 10",
         "predictions": {
           "div-mod-swapped": {
             "next": 5,
@@ -1045,6 +1061,7 @@
           "next": 3,
           "value": "True"
         },
+        "why": "47 > 0",
         "predictions": {},
         "slips": {
           "true-false": {
@@ -1062,6 +1079,7 @@
           "next": 4,
           "value": "9"
         },
+        "why": "2 + 7, as 47 MOD 10 is 7",
         "predictions": {
           "div-mod-swapped": {
             "next": 4,
@@ -1100,6 +1118,7 @@
           "next": 5,
           "value": "4"
         },
+        "why": "47 DIV 10",
         "predictions": {
           "div-mod-swapped": {
             "next": 5,
@@ -1138,6 +1157,7 @@
           "next": 3,
           "value": "True"
         },
+        "why": "4 > 0",
         "predictions": {},
         "slips": {
           "true-false": {
@@ -1155,6 +1175,7 @@
           "next": 4,
           "value": "13"
         },
+        "why": "9 + 4, as 4 MOD 10 is 4",
         "predictions": {
           "div-mod-swapped": {
             "next": 4,
@@ -1201,6 +1222,7 @@
           "next": 5,
           "value": "0"
         },
+        "why": "4 DIV 10",
         "predictions": {
           "div-mod-swapped": {
             "next": 5,
@@ -1243,6 +1265,7 @@
           "next": 3,
           "value": "False"
         },
+        "why": "0 > 0",
         "predictions": {},
         "slips": {
           "true-false": {
@@ -1436,6 +1459,7 @@
           "next": 3,
           "value": "14"
         },
+        "why": "1 * 14",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -1457,6 +1481,7 @@
           "next": 4,
           "value": "4"
         },
+        "why": "0 + 4, as 14 MOD 5 is 4",
         "predictions": {
           "div-mod-swapped": {
             "next": 4,
@@ -1541,6 +1566,7 @@
           "next": 3,
           "value": "28"
         },
+        "why": "2 * 14",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -1578,6 +1604,7 @@
           "next": 4,
           "value": "7"
         },
+        "why": "4 + 3, as 28 MOD 5 is 3",
         "predictions": {
           "div-mod-swapped": {
             "next": 4,
@@ -1718,6 +1745,7 @@
           "next": 3,
           "value": "42"
         },
+        "why": "3 * 14",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -1771,6 +1799,7 @@
           "next": 4,
           "value": "9"
         },
+        "why": "7 + 2, as 42 MOD 5 is 2",
         "predictions": {
           "div-mod-swapped": {
             "next": 4,
@@ -1889,6 +1918,7 @@
         "answer": {
           "next": "end"
         },
+        "why": "the for loop has done its last value, 3",
         "alsoAccept": [
           {
             "next": 2,
@@ -2017,6 +2047,7 @@
           "next": 2,
           "value": "ETOR"
         },
+        "why": "4 characters, beginning at position 3",
         "predictions": {
           "copy-end-position": {
             "next": 2,
@@ -2043,6 +2074,7 @@
           "next": 3,
           "value": "TORI"
         },
+        "why": "4 characters, beginning at position 4",
         "predictions": {
           "copy-end-position": {
             "next": 3,
@@ -2073,6 +2105,7 @@
           "next": 4,
           "value": "ETORT"
         },
+        "why": "ETOR joined to T, the first character of TORI",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -2102,6 +2135,7 @@
           "next": 5,
           "value": "5"
         },
+        "why": "the number of characters in ETORT",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -2305,6 +2339,7 @@
           "next": 2,
           "value": "DING"
         },
+        "why": "4 characters, beginning at position 3",
         "predictions": {
           "copy-end-position": {
             "next": 2,
@@ -2373,6 +2408,7 @@
           "next": 5,
           "value": "-CO"
         },
+        "why": "- joined to CO, 2 characters beginning at position 1",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -2472,6 +2508,7 @@
           "next": 5,
           "value": "-COOD"
         },
+        "why": "-CO joined to OD, 2 characters beginning at position 2",
         "predictions": {
           "reset-each-pass": {
             "next": 5,
@@ -2620,6 +2657,7 @@
           "next": 5,
           "value": "-COODDI"
         },
+        "why": "-COOD joined to DI, 2 characters beginning at position 3",
         "predictions": {
           "reset-each-pass": {
             "next": 5,
@@ -2738,6 +2776,7 @@
         "answer": {
           "next": "end"
         },
+        "why": "the for loop has done its last value, 3",
         "alsoAccept": [
           {
             "next": 4,
@@ -2908,6 +2947,7 @@
           "next": 3,
           "value": "True"
         },
+        "why": "20 > 3",
         "predictions": {},
         "slips": {
           "true-false": {
@@ -2925,6 +2965,7 @@
           "next": 4,
           "value": "6"
         },
+        "why": "20 DIV 3",
         "predictions": {
           "div-mod-swapped": {
             "next": 4,
@@ -2951,6 +2992,7 @@
           "next": 5,
           "value": "1"
         },
+        "why": "0 + 1",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -2976,6 +3018,7 @@
           "next": 3,
           "value": "True"
         },
+        "why": "6 > 3",
         "predictions": {},
         "slips": {
           "true-false": {
@@ -2993,6 +3036,7 @@
           "next": 4,
           "value": "2"
         },
+        "why": "6 DIV 3",
         "predictions": {
           "div-mod-swapped": {
             "next": 4,
@@ -3027,6 +3071,7 @@
           "next": 5,
           "value": "2"
         },
+        "why": "1 + 1",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -3056,6 +3101,7 @@
           "next": 3,
           "value": "False"
         },
+        "why": "2 > 3",
         "predictions": {},
         "slips": {
           "true-false": {
@@ -3098,6 +3144,7 @@
           "next": 7,
           "value": "False"
         },
+        "why": "2 > 9",
         "predictions": {
           "while-runs-first": {
             "next": 8,

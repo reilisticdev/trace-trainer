@@ -1,6 +1,6 @@
 // Runs the local browser checks side by side: `pnpm test:browser [name ...]`.
 // Needs playwright-cli. Starts and stops its own servers.
-import { spawn, type ChildProcess } from 'node:child_process'
+import { spawn, spawnSync, type ChildProcess } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
@@ -39,14 +39,19 @@ async function run(name: string): Promise<boolean> {
   const out = await cli(`${session} run-code --filename=${file}`)
   await cli(`${session} close`)
   const result = out.match(/### Result\r?\n(.*)/)?.[1]
-  console.log(`${result ? 'ran ' : 'FAIL'} ${name}: ${result ?? out.slice(0, 400)}`)
-  return result !== undefined
+  const ok = result?.startsWith('{"ok":true') ?? false
+  console.log(`${ok ? 'pass' : 'FAIL'} ${name}: ${result ?? out.slice(0, 400)}`)
+  return ok
 }
 
 const servers: ChildProcess[] = []
 try {
   servers.push(await serve(['--port', '5173'], 'http://localhost:5173/'))
-  if (names.includes('offline-retest')) servers.push(await serve(['preview', '--port', '4173'], 'http://localhost:4173/'))
+  if (names.includes('offline-retest')) {
+    const built = spawnSync(process.execPath, [vite, 'build', '--logLevel', 'error'], { cwd: root, stdio: 'inherit' })
+    if (built.status !== 0) throw new Error('Build failed')
+    servers.push(await serve(['preview', '--port', '4173'], 'http://localhost:4173/'))
+  }
   const queue = [...names]
   const results: boolean[] = []
   // Three at a time keeps a laptop responsive and the timings honest.
