@@ -11,8 +11,11 @@ export function isCorrect(step: Step, entry: Entry): boolean {
   return [step.answer, ...(step.alsoAccept ?? [])].some((ok) => sameEntry(ok, entry))
 }
 
-export function matchingBeliefs(step: Step, entry: Entry): string[] {
-  return Object.entries(step.predictions)
+export const matchingBeliefs = (step: Step, entry: Entry) => matching(step.predictions, entry)
+export const matchingSlips = (step: Step, entry: Entry) => matching(step.slips, entry)
+
+function matching(predictions: Record<string, Entry>, entry: Entry): string[] {
+  return Object.entries(predictions)
     .filter(([, predicted]) => sameEntry(predicted, entry))
     .map(([id]) => id)
 }

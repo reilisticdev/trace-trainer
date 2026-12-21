@@ -1,6 +1,6 @@
 # Compiler checks
 
-Each `.pas` file prints "line value" after every numbered line. The `.out` file is the real output,
+Each `.pas` file prints "line value;" after every numbered line. The `.out` file is the real output,
 copied from [OnlineGDB](https://www.onlinegdb.com/online_pascal_compiler), Free Pascal 3.2.2, `{$mode delphi}`
 (running_total run on 22 Dec 2026). `tests/pascal.test.ts` compares it with the app's steps.
 

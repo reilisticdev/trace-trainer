@@ -5,6 +5,7 @@ interface Props {
   snippet: Snippet
   answer: Entry
   belief: Belief | undefined
+  skippedCondition: boolean
   onContinue: () => void
 }
 
@@ -14,7 +15,7 @@ function describe(snippet: Snippet, entry: Entry) {
   return `line ${entry.next} runs, and ${column?.id === 'out' ? 'the output is' : `${column?.label} is`} ${entry.value}.`
 }
 
-export function Feedback({ snippet, answer, belief, onContinue }: Props) {
+export function Feedback({ snippet, answer, belief, skippedCondition, onContinue }: Props) {
   const [picked, setPicked] = useState<number | null>(null)
   const next = (
     <button type="button" autoFocus className="mt-3 min-h-11 w-full rounded bg-pen px-5 font-bold text-white" onClick={onContinue}>
@@ -25,7 +26,9 @@ export function Feedback({ snippet, answer, belief, onContinue }: Props) {
   if (!belief) {
     return (
       <div>
-        <p className="font-bold text-marker">Not quite. I’m not sure why.</p>
+        <p className="font-bold text-marker">
+          {skippedCondition ? 'You left out a condition check.' : 'Not quite. I’m not sure why.'}
+        </p>
         <p>Here {describe(snippet, answer)}</p>
         {next}
       </div>

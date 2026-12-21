@@ -37,3 +37,15 @@ misconception inventory had no match that we found.
 
 - A problem-significance source specific to South African IT learners. So far the case rests on the
   DBE papers in research.md.
+
+## One opinion, not data
+
+[ITWeb, 13 Jan 2026](https://www.itweb.co.za/article/sas-matric-it-learners-passing-but-not-mastering-subjects/lwrKx73YLr5qmg1o):
+researcher Jacqui Muller says learners "are not yet mastering their ability to identify, dissect and
+solve problems to the level that is required". Cite only as one researcher's view. Do not use the
+article's candidate figures; they look garbled.
+
+## For the user
+
+Download Sorva's full thesis (Aalto's site blocks automated fetches). Appendix A may support or replace
+the for-loop belief.

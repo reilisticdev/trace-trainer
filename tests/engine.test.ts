@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { build } from '../scripts/program.ts'
 import { programs } from '../scripts/snippets.ts'
-import { matchingBeliefs, sameEntry } from '../src/engine/check.ts'
+import { matchingBeliefs, matchingSlips, sameEntry } from '../src/engine/check.ts'
 import { start, submit, type Session } from '../src/engine/session.ts'
 import type { Belief, Entry, Snippet } from '../src/engine/types.ts'
 import beliefsJson from '../src/data/beliefs.json'
@@ -27,12 +27,11 @@ describe.each(snippets)('$id', (snippet) => {
     for (const id of Object.values(snippet.lineColumn)) expect(snippet.columns.map((c) => c.id)).toContain(id)
   })
 
-  it.each(snippet.beliefs)('separates %s from every other belief somewhere', (id) => {
+  it.each(snippet.beliefs)('separates %s from other beliefs and slips where it first shows', (id) => {
     expect(beliefs.map((b) => b.id)).toContain(id)
-    const unique = snippet.steps.filter(
-      (step) => step.predictions[id] && matchingBeliefs(step, step.predictions[id]).length === 1,
-    )
-    expect(unique.length).toBeGreaterThan(0)
+    const first = snippet.steps.find((step) => step.predictions[id])!
+    expect(matchingBeliefs(first, first.predictions[id])).toEqual([id])
+    expect(matchingSlips(first, first.predictions[id])).toEqual([])
   })
 
   it('never predicts an answer that is marked correct', () => {
@@ -62,7 +61,7 @@ describe('honesty rules', () => {
 
   it('says it is not sure when no belief predicts the answer', () => {
     const s = submit(snippet, submit(snippet, start, bad), bad)
-    expect(s.stopped).toEqual({ entry: bad, belief: null })
+    expect(s.stopped).toEqual({ entry: bad, belief: null, skippedCondition: false })
   })
 
   it('does not name a belief when the second answer differs from the first', () => {
@@ -70,6 +69,23 @@ describe('honesty rules', () => {
     const at = { ...start, index: step }
     const s = submit(snippet, submit(snippet, at, bad), snippet.steps[step].predictions['while-runs-first'])
     expect(s.stopped?.belief).toBeNull()
+  })
+})
+
+describe('false diagnoses found in review', () => {
+  const snippet = snippets[0]
+  const twice = (index: number, entry: Entry) => submit(snippet, submit(snippet, { ...start, index }, entry), entry)
+  const trueChecks = snippet.steps.flatMap((s, i) => (s.answer.next === 4 && s.answer.value === 'True' ? [i] : []))
+
+  it.each(trueChecks)('a skipped condition row at step %i is not called a belief', (i) => {
+    const skipped = snippet.steps[i + 1].answer
+    expect(twice(i, skipped).stopped).toMatchObject({ belief: null, skippedCondition: true })
+  })
+
+  it.each(['unchanged', 'added-only'])('the "%s" slip is never called a belief', (slip) => {
+    snippet.steps.forEach((step, i) => {
+      if (step.slips[slip]) expect(twice(i, step.slips[slip]).stopped?.belief).toBeNull()
+    })
   })
 })
 

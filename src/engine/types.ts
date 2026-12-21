@@ -18,6 +18,8 @@ export interface Step {
   alsoAccept?: Entry[]
   /** Only the beliefs that would give a different answer from this same correct state. */
   predictions: Record<string, Entry>
+  /** Ordinary slips that give a wrong answer. They are never named as beliefs, and they block naming one. */
+  slips: Record<string, Entry>
 }
 
 export interface Snippet {

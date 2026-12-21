@@ -11,10 +11,12 @@ export interface Program<S> extends Omit<Snippet, 'steps'> {
   /** Runs one line from `state`, under a wrong belief if given. */
   exec: (state: S, belief?: string) => { entry: Entry; state: S }
   alsoAccept?: (state: S) => Entry[] | undefined
+  /** Ordinary slips possible from `state`, when the correct answer is `answer`. */
+  slips: (state: S, answer: Entry, after: S) => Record<string, Entry>
 }
 
 export function build<S>(program: Program<S>): Snippet {
-  const { init, exec, alsoAccept, ...meta } = program
+  const { init, exec, alsoAccept, slips, ...meta } = program
   const steps: Step[] = []
   let state = init
   for (let guard = 0; guard < 200; guard++) {
@@ -24,7 +26,8 @@ export function build<S>(program: Program<S>): Snippet {
       const wrong = exec(state, belief).entry
       if (!sameEntry(wrong, answer)) predictions[belief] = wrong
     }
-    steps.push({ answer, alsoAccept: alsoAccept?.(state), predictions })
+    const rivals = Object.entries(slips(state, answer, after)).filter(([, e]) => !sameEntry(e, answer))
+    steps.push({ answer, alsoAccept: alsoAccept?.(state), predictions, slips: Object.fromEntries(rivals) })
     if (answer.next === 'end') return { ...meta, steps }
     state = after
   }

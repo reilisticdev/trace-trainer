@@ -49,8 +49,7 @@ export function App() {
       <div className="fixed inset-x-0 bottom-0 max-h-[60vh] overflow-y-auto overscroll-contain border-t-2 border-ink bg-page px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto max-w-xl">
           <p role="status" className="font-bold text-marker">
-            {session.recheck && !session.stopped &&
-              (session.recheck.next === step?.answer.next ? 'Check that value again.' : 'Check which line runs next.')}
+            {session.recheck && !session.stopped && 'Check this row once more.'}
           </p>
           {!step ? (
             <div>
@@ -64,6 +63,7 @@ export function App() {
               key={session.index}
               snippet={snippet}
               answer={step.answer}
+              skippedCondition={session.stopped.skippedCondition}
               belief={beliefs.find((b) => b.id === session.stopped?.belief)}
               onContinue={() => setSession(carryOn(session))}
             />
