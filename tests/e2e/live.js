@@ -27,7 +27,7 @@ async page => {
     await setOffline(false);
     await page.goto(url);
     await page.evaluate(() => localStorage.clear());
-    const worker = await page.evaluate(() => navigator.serviceWorker.ready.then(r => r.active.state));
+    const worker = await page.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(r => r.active.state), new Promise((_, fail) => setTimeout(() => fail(new Error('The offline worker did not install in 20 s')), 20000))]));
     const manifest = await page.evaluate(async () => {
       const m = await (await fetch(document.querySelector('link[rel=manifest]').href)).json();
       const icons = await Promise.all(m.icons.map(i => fetch(i.src).then(r => r.status)));

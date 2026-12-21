@@ -60,7 +60,7 @@ async outer => {
     await draw(`<div id="cap" class="abs"><h2></h2><p></p></div><div id="phone" class="abs"><iframe id="app" src="${url}"></iframe></div><div id="tap" class="abs"></div>${scene === 'offline' ? '<div id="net" class="abs fade" style="left:170px;bottom:150px;background:#b3121d;color:#fff;font-weight:700;padding:14px 30px;border-radius:12px">Network off</div>' : ''}`);
     await app.locator('#snippet').waitFor();
     await hideBars();
-    await set({ '--tx': 1450, '--ty': 1000 });
+    await set({ '--tx': 1450, '--ty': 1000, '--ps': 1, '--px': 0, '--py': 0, '--cap': 0 });
   };
   const hideBars = () => page.frames().at(-1).addStyleTag({ content: '::-webkit-scrollbar{display:none}' });
   const caption = async (title, text) => {
@@ -150,7 +150,17 @@ async outer => {
       await hold(1.6);
       await button(/^Retest:/, 0.5);
       await tween(0.2, { '--tap': 0 });
-      await hold(2);
+      await hold(0.7);
+      // Cut to the step in that program where the idea would show.
+      await phone({ open: 'halving', traces: { halving: { stops: 0, session: { index: 10 } } } }, [{ belief: 'while-runs-first', from: 'running-total' }]);
+      await app.locator('button[data-line="6"]').scrollIntoViewIfNeeded();
+      await set({ '--phone': 1 });
+      await caption('Got it this time?', 'Check the condition first, and the retest is passed.');
+      await hold(0.6);
+      await line(7, 0.4);
+      await button('False', 0.35);
+      await tween(0.2, { '--tap': 0 });
+      await hold(3);
     },
     async offline() {
       const done = [[1, '472'], [2, '0'], [3, 'True'], [4, '2']];
@@ -168,6 +178,18 @@ async outer => {
       await tween(0.2, { '--tap': 0 });
       await caption('Works with no data', 'Your trace is still there. No account, no server and no AI model at runtime.');
       await hold(2.6);
+    },
+    // Still pictures: the Devpost thumbnail and the preview for shared links.
+    async cover() {
+      for (const [file, w, h, k] of [['docs/cover.png', 1500, 1000, 1], ['public/share.png', 1200, 630, 0.72]]) {
+        await page.setViewportSize({ width: w, height: h });
+        await phone({ open: 'running-total', traces: { 'running-total': { stops: 1, picked: 1, session: { index: 3, recheck: { next: 5, value: '11' }, stopped: { entry: { next: 5, value: '11' } } } } } });
+        await app.locator('table', { hasText: 'It really prints' }).waitFor();
+        await page.addStyleTag({ content: `body{width:${w}px;height:${h}px} body::after{left:${60 * k}px} #cap{left:${100 * k}px;width:${680 * k}px;height:${h}px;gap:${26 * k}px} #cap h2{font-size:${112 * k}px} #cap p{font-size:${46 * k}px} #phone{left:${w - 660 * k}px;top:${-330 * k}px}` });
+        await page.evaluate(() => { document.querySelector('#cap h2').innerHTML = 'Trace trainer'; document.querySelector('#cap p').innerHTML = 'Find out <b class="pen">why</b> your Delphi trace went wrong. Then watch your idea run.'; });
+        await set({ '--cap': 1, '--phone': 1, '--ps': 1.18 * k, '--tap': 0 });
+        await page.screenshot({ path: file });
+      }
     },
     async honesty() {
       await draw(`<div class="abs" style="left:170px;top:170px;width:1600px"><h2 style="opacity:var(--a,0)">What has been checked</h2>

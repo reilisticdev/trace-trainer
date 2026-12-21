@@ -1,11 +1,12 @@
 // Makes the demo video from the live app: `pnpm video [scene ...]`. Needs playwright-cli and ffmpeg.
 // Each scene is drawn frame by frame, so the result is sharp and does not depend on computer speed.
 import { execFileSync, spawn } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, linkSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const order = ['hook', 'title', 'trace', 'idea', 'honest', 'retest', 'offline', 'honesty', 'end']
-const wanted = process.argv.length > 2 ? process.argv.slice(2) : order
+// `pnpm video join` only joins what has been filmed already.
+const wanted = process.argv.length > 2 ? process.argv.slice(2).filter((s) => s !== 'join') : order
 const url = process.env.APP_URL ?? 'https://trace-trainer.vercel.app/'
 const root = join(import.meta.dirname, '..', '..')
 const font = (weight: number) =>
@@ -50,9 +51,15 @@ await Promise.all([1, 2, 3, 4].map(async () => {
 
 if (order.every((scene) => existsSync(listFile(scene)))) {
   const frames = order.flatMap((scene) => JSON.parse(readFileSync(listFile(scene), 'utf8')) as [string, number][])
-  const last = frames.at(-1)![0]
-  writeFileSync(join(root, 'demo/frames/list.txt'), frames.map(([f, s]) => `file '${f}'\nduration ${s.toFixed(5)}`).join('\n') + `\nfile '${last}'\n`)
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', 'demo/frames/list.txt',
-    '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-movflags', '+faststart', 'demo/trace-trainer-demo.mp4'], { cwd: root, stdio: 'inherit' })
+  // One numbered link for every thirtieth of a second, so timing is exact.
+  const strip = join(root, 'demo/strip')
+  rmSync(strip, { recursive: true, force: true })
+  mkdirSync(strip)
+  let n = 0
+  for (const [file, seconds] of frames)
+    for (let i = 0; i < Math.max(1, Math.round(seconds * 30)); i++)
+      linkSync(join(root, 'demo/frames', file), join(strip, `${String(n++).padStart(5, '0')}.jpg`))
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', '30', '-i', 'demo/strip/%05d.jpg',
+    '-vf', 'format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-movflags', '+faststart', 'demo/trace-trainer-demo.mp4'], { cwd: root, stdio: 'inherit' })
   console.log('demo/trace-trainer-demo.mp4')
 }

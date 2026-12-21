@@ -44,6 +44,11 @@ body {
   outline-offset: 2px;
 }
 
+/* Boxes that only take focus so a screen reader reads them out. */
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
 button {
   touch-action: manipulation;
   cursor: pointer;

@@ -120,6 +120,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm, hasExa
 
       <div
         ref={dock}
+        data-panel
         tabIndex={-1}
         role="region"
         aria-label="Your answer"

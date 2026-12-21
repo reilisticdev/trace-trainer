@@ -7,9 +7,12 @@ interface Props {
   wrong?: Entry
 }
 
-/** Shows the wrong row. On a phone the panel can cover most of the screen, so the row goes near the top. */
+/** Scrolls the wrong row into view. On a phone it sits just above the answer panel, whatever its height. */
 export function reveal(row: Element | null) {
-  row?.scrollIntoView({ block: matchMedia('(width < 48rem)').matches ? 'start' : 'nearest' })
+  const panel = document.querySelector('[data-panel]')
+  if (!row || !panel) return
+  if (getComputedStyle(panel).position !== 'fixed') return row.scrollIntoView({ block: 'nearest' })
+  window.scrollBy(0, row.getBoundingClientRect().bottom + 12 - panel.getBoundingClientRect().top)
 }
 
 export function TraceTable({ snippet, title, rows, wrong }: Props) {
@@ -26,7 +29,7 @@ export function TraceTable({ snippet, title, rows, wrong }: Props) {
       </thead>
       <tbody className="text-pen">
         {all.map(({ entry, bad }, i) => (
-          <tr key={i} data-wrong={bad || undefined} ref={bad ? reveal : undefined} className={bad ? 'scroll-mt-[calc(25vh-3rem)] text-marker' : ''}>
+          <tr key={i} data-wrong={bad || undefined} ref={bad ? reveal : undefined} className={bad ? 'text-marker' : ''}>
             <td className="border border-rule py-1">
               {bad && (
                 <>
