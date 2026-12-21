@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "traces": "node scripts/generate.ts"
+    "traces": "node scripts/generate.ts",
+    "evaluate": "node scripts/evaluate.ts",
+    "replay": "node scripts/replay.ts"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.3.1",

@@ -10,6 +10,7 @@ pnpm dev
 ```
 
 `pnpm test` checks the engine, that each belief can be told apart, and that every step matches
-compiled Pascal. `tests/e2e/phone-flow.js` plays every snippet on a phone-sized screen.
+compiled Pascal. `tests/e2e/phone-flow.js` plays every snippet on a phone-sized screen. It works offline after one load.
+See [docs/evaluation.md](docs/evaluation.md): no human has tested it yet.
 
 Built with AI assistance (Claude Code). Not affiliated with the DBE.
