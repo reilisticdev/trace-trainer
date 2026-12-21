@@ -7,6 +7,8 @@ interface Props {
   belief: Belief | undefined
   skippedCondition: boolean
   onContinue: () => void
+  /** The student also picked the believer's answer on the short question. */
+  onConfirm: (belief: string) => void
 }
 
 function describe(snippet: Snippet, entry: Entry) {
@@ -15,7 +17,7 @@ function describe(snippet: Snippet, entry: Entry) {
   return `line ${entry.next} runs, and ${column?.id === 'out' ? 'the output is' : `${column?.label} is`} ${entry.value}.`
 }
 
-export function Feedback({ snippet, answer, belief, skippedCondition, onContinue }: Props) {
+export function Feedback({ snippet, answer, belief, skippedCondition, onContinue, onConfirm }: Props) {
   const [picked, setPicked] = useState<number | null>(null)
   const next = (
     <button type="button" autoFocus className="mt-3 min-h-11 w-full rounded bg-pen px-5 font-bold text-white" onClick={onContinue}>
@@ -49,7 +51,10 @@ export function Feedback({ snippet, answer, belief, skippedCondition, onContinue
             disabled={picked !== null}
             aria-pressed={picked === i}
             className="min-h-11 rounded border-2 border-pen font-bold text-pen aria-pressed:bg-pen aria-pressed:text-white disabled:cursor-default"
-            onClick={() => setPicked(i)}
+            onClick={() => {
+              setPicked(i)
+              if (i === probe.believer) onConfirm(belief.id)
+            }}
           >
             {option}
           </button>
@@ -65,6 +70,7 @@ export function Feedback({ snippet, answer, belief, skippedCondition, onContinue
                 : 'Not that either.'}
           </p>
           <p>{belief.explanation} The answer is {probe.options[probe.correct]}.</p>
+          {picked === probe.believer && <p>You’ll see this idea again on another snippet.</p>}
           <p>In your snippet, {describe(snippet, answer)}</p>
           {next}
         </div>

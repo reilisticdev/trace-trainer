@@ -1,5 +1,16 @@
 # Evidence for the write-up (checked 22 Dec 2026)
 
+## Lead with this: the DBE's own distractor
+
+In [November 2024 IT Paper 2](https://www.education.gov.za/LinkClick.aspx?fileticket=sRNTjUv9-6E%3d&tabid=5193&portalid=0&mid=13720),
+question 5.1.1 asks which code extracts the month from a `dd/mm/yyyy` string:
+
+- A. `copy(sDate,4,5)` reads the third number as where to stop. This is the belief our app diagnoses.
+- B. `copy(sDate,4,2)` is correct.
+
+What it shows: examiners anticipate this mistake. What it does not show: how many learners make it,
+or that it is examined often. It is one 1-mark item.
+
 ## Prior work on diagnosing bugs
 
 Brown, J. S. and Burton, R. R. (1978). Diagnostic models for procedural bugs in basic mathematical
@@ -65,24 +76,16 @@ questions mix both tasks, so these are not tracing-only scores:
 - 23% (127 students) scored 4 or lower out of 12; 27% scored 10 to 12 (Table 3.1, p. 121).
 - Question 2, a predict-the-result question, was answered correctly by 65% of those who attempted it (p. 122).
 
-## Qian and Lehman (2017): full text not read
-
-Qian, Y. and Lehman, J. (2017). Students' misconceptions and other difficulties in introductory
-programming: a literature review. *ACM Transactions on Computing Education* 18(1), 1-24.
-[doi:10.1145/3077618](https://doi.org/10.1145/3077618)
-
-Only the bibliographic record was checked; ACM refused the automated download. **Do not cite it for
-loop bounds, variables or off-by-one errors until someone has read those passages.**
-
 ## DBE examination reports: no IT enrolment or pass rates found
 
 Read the DBE National Senior Certificate Examination Reports for 2023, 2024 and 2025
 ([2025](https://www.education.gov.za/LinkClick.aspx?fileticket=QYzQZg_JK_U%3D&tabid=1442&portalid=0&mid=8130)).
 Their subject tables cover selected subjects, and Information Technology is not among them.
 
-Possible source, not read: the
+Also checked the
 [2024 School Subject Report](https://www.education.gov.za/LinkClick.aspx?fileticket=HIXM2qYfTPQ%3d&tabid=92&portalid=0&mid=4359)
-(over 10 MB, too large for the fetch tool).
+(741 pages, read on 22 Dec 2026, then deleted). It never mentions Information Technology.
+**We have no official IT enrolment or pass-rate figure. The write-up must not state one.**
 
 ## Strongest evidence so far
 

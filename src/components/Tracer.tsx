@@ -5,16 +5,19 @@ import { Feedback } from './Feedback.tsx'
 import { TraceTable } from './TraceTable.tsx'
 import beliefsJson from '../data/beliefs.json'
 import { carryOn, start, submit } from '../engine/session.ts'
-import type { Belief, Entry, Line, Snippet } from '../engine/types.ts'
+import type { Belief, Entry, Line, Snippet, Step } from '../engine/types.ts'
 
 const beliefs = beliefsJson as Belief[]
 
 interface Props {
   snippet: Snippet
   onNext: () => void
+  nextLabel: string
+  onPassed: (step: Step) => void
+  onConfirm: (belief: string) => void
 }
 
-export function Tracer({ snippet, onNext }: Props) {
+export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm }: Props) {
   const [session, setSession] = useState(start)
   const [line, setLine] = useState<Line | null>(null)
   const [attempt, setAttempt] = useState(0)
@@ -28,6 +31,7 @@ export function Tracer({ snippet, onNext }: Props) {
   function send(entry: Entry) {
     const next = submit(snippet, session, entry)
     if (next.stopped && !session.stopped) setStops(stops + 1)
+    if (step && next.index > session.index && !session.recheck) onPassed(step)
     setSession(next)
     setLine(null)
     setAttempt(attempt + 1)
@@ -61,7 +65,7 @@ export function Tracer({ snippet, onNext }: Props) {
                   Trace it again
                 </button>
                 <button type="button" className="min-h-11 rounded bg-pen font-bold text-white" onClick={onNext}>
-                  Next snippet
+                  {nextLabel}
                 </button>
               </div>
             </div>
@@ -73,6 +77,7 @@ export function Tracer({ snippet, onNext }: Props) {
               skippedCondition={session.stopped.skippedCondition}
               belief={beliefs.find((b) => b.id === session.stopped?.belief)}
               onContinue={() => setSession(carryOn(session))}
+              onConfirm={onConfirm}
             />
           ) : (
             <AnswerBar

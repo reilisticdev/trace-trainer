@@ -1,13 +1,19 @@
 import { useState } from 'react'
 import { Tracer } from './components/Tracer.tsx'
 import snippetsJson from './data/snippets.json'
+import beliefsJson from './data/beliefs.json'
+import { addRetest, passStep, retestSnippet } from './engine/queue.ts'
 import type { Snippet } from './engine/types.ts'
+import { useRetests } from './useRetests.ts'
 
 const snippets = snippetsJson as unknown as Snippet[]
 
 export function App() {
   const [index, setIndex] = useState(0)
   const snippet = snippets[index]
+  const [retests, setRetests] = useRetests()
+  const retest = retestSnippet(snippets, retests, index)
+  const waiting = beliefsJson.filter((b) => retests.some((r) => r.belief === b.id))
 
   function open(i: number) {
     setIndex(i)
@@ -29,7 +35,17 @@ export function App() {
           <option key={s.id} value={i}>{i + 1}. {s.title}</option>
         ))}
       </select>
-      <Tracer key={snippet.id} snippet={snippet} onNext={() => open((index + 1) % snippets.length)} />
+      {waiting.length > 0 && (
+        <p className="pb-2 text-sm">To check again: {waiting.map((b) => b.name.toLowerCase()).join('; ')}.</p>
+      )}
+      <Tracer
+        key={snippet.id}
+        snippet={snippet}
+        nextLabel={retest === null ? 'Next snippet' : `Retest: ${snippets[retest].title.toLowerCase()}`}
+        onNext={() => open(retest ?? (index + 1) % snippets.length)}
+        onPassed={(step) => setRetests((q) => passStep(q, step, snippet.id))}
+        onConfirm={(belief) => setRetests((q) => addRetest(q, belief, snippet.id))}
+      />
     </main>
   )
 }
