@@ -1,0 +1,38 @@
+[
+  {
+    "id": "for-stops-early",
+    "name": "The for loop stops before its last value",
+    "explanation": "for i := 1 to 3 runs with i = 1, 2 and 3. The last value is included.",
+    "probe": {
+      "code": ["iSum := 0;", "for i := 1 to 3 do", "  iSum := iSum + 10;"],
+      "question": "What is iSum afterwards?",
+      "options": ["20", "30", "40"],
+      "correct": 1,
+      "believer": 0
+    }
+  },
+  {
+    "id": "reset-each-pass",
+    "name": "The total starts again on every pass",
+    "explanation": "A variable keeps its value until a line changes it. Starting a new pass does not clear it.",
+    "probe": {
+      "code": ["iSum := 0;", "for i := 1 to 3 do", "  iSum := iSum + 5;"],
+      "question": "What is iSum afterwards?",
+      "options": ["5", "15", "0"],
+      "correct": 1,
+      "believer": 0
+    }
+  },
+  {
+    "id": "while-runs-first",
+    "name": "A while loop runs once before it checks",
+    "explanation": "while tests the condition first. If it is False at the start, the body never runs. repeat ... until is the loop that runs first.",
+    "probe": {
+      "code": ["iSum := 0;", "while iSum > 0 do", "  iSum := iSum + 5;"],
+      "question": "What is iSum afterwards?",
+      "options": ["0", "5", "10"],
+      "correct": 0,
+      "believer": 1
+    }
+  }
+]

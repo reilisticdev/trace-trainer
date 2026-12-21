@@ -1,0 +1,28 @@
+import { isCorrect, matchingBeliefs, sameEntry } from './check.ts'
+import type { Entry, Snippet } from './types.ts'
+
+export interface Session {
+  /** Index of the step the student is on. */
+  index: number
+  /** A first wrong answer, waiting for the student to check it. */
+  recheck: Entry | null
+  /** Set once the same wrong answer is given twice, or the answer changes and is still wrong. */
+  stopped: { entry: Entry; belief: string | null } | null
+}
+
+export const start: Session = { index: 0, recheck: null, stopped: null }
+
+export function submit(snippet: Snippet, s: Session, entry: Entry): Session {
+  const step = snippet.steps[s.index]
+  if (!step || s.stopped) return s
+  if (isCorrect(step, entry)) return { index: s.index + 1, recheck: null, stopped: null }
+  if (!s.recheck) return { ...s, recheck: entry }
+  // Name a belief only when the student stood by the answer and exactly one rule predicts it.
+  const matches = sameEntry(s.recheck, entry) ? matchingBeliefs(step, entry) : []
+  return { ...s, stopped: { entry, belief: matches.length === 1 ? matches[0] : null } }
+}
+
+/** After the feedback, fill in the correct row and carry on. */
+export function carryOn(s: Session): Session {
+  return { index: s.index + 1, recheck: null, stopped: null }
+}

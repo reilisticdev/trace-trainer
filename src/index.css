@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+/* An answer book: white page, ballpoint for the student, red pen for corrections. */
+@theme {
+  --color-page: #ffffff;
+  --color-ink: #14213d;
+  --color-pen: #1d4ed8;
+  --color-marker: #b3121d;
+  --color-highlight: #ffe66d;
+  --color-rule: #9aa7ba;
+  --color-shade: #eef2f8;
+  --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'Roboto Mono', monospace;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-pen);
+  outline-offset: 2px;
+}
+
+button {
+  touch-action: manipulation;
+  cursor: pointer;
+}

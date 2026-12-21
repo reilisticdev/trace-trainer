@@ -1,0 +1,306 @@
+[
+  {
+    "id": "running-total",
+    "title": "Running total",
+    "code": [
+      {
+        "n": null,
+        "text": "var"
+      },
+      {
+        "n": null,
+        "text": "  iNum, iCount, iTotal : Integer;"
+      },
+      {
+        "n": null,
+        "text": "begin"
+      },
+      {
+        "n": 1,
+        "text": "  iTotal := 0;"
+      },
+      {
+        "n": 2,
+        "text": "  for iNum := 1 to 3 do"
+      },
+      {
+        "n": null,
+        "text": "    begin"
+      },
+      {
+        "n": 3,
+        "text": "      iCount := 2;"
+      },
+      {
+        "n": 4,
+        "text": "      while iCount <= iNum do"
+      },
+      {
+        "n": null,
+        "text": "        begin"
+      },
+      {
+        "n": 5,
+        "text": "          iTotal := iTotal + iCount;"
+      },
+      {
+        "n": 6,
+        "text": "          Inc(iCount);"
+      },
+      {
+        "n": null,
+        "text": "        end;"
+      },
+      {
+        "n": 7,
+        "text": "      redOutput.Lines.Add(IntToStr(iTotal));"
+      },
+      {
+        "n": null,
+        "text": "    end;"
+      },
+      {
+        "n": null,
+        "text": "end;"
+      }
+    ],
+    "columns": [
+      {
+        "id": "iTotal",
+        "label": "iTotal",
+        "kind": "number"
+      },
+      {
+        "id": "iNum",
+        "label": "iNum",
+        "kind": "number"
+      },
+      {
+        "id": "iCount",
+        "label": "iCount",
+        "kind": "number"
+      },
+      {
+        "id": "cond",
+        "label": "iCount <= iNum ?",
+        "kind": "boolean"
+      },
+      {
+        "id": "out",
+        "label": "Output",
+        "kind": "number"
+      }
+    ],
+    "lineColumn": {
+      "1": "iTotal",
+      "2": "iNum",
+      "3": "iCount",
+      "4": "cond",
+      "5": "iTotal",
+      "6": "iCount",
+      "7": "out"
+    },
+    "beliefs": [
+      "for-stops-early",
+      "reset-each-pass",
+      "while-runs-first"
+    ],
+    "steps": [
+      {
+        "answer": {
+          "next": 1,
+          "value": "0"
+        },
+        "predictions": {}
+      },
+      {
+        "answer": {
+          "next": 2,
+          "value": "1"
+        },
+        "predictions": {}
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "2"
+        },
+        "predictions": {}
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "False"
+        },
+        "predictions": {
+          "while-runs-first": {
+            "next": 5,
+            "value": "2"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 7,
+          "value": "0"
+        },
+        "predictions": {}
+      },
+      {
+        "answer": {
+          "next": 2,
+          "value": "2"
+        },
+        "predictions": {}
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "2"
+        },
+        "predictions": {}
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "True"
+        },
+        "predictions": {
+          "while-runs-first": {
+            "next": 5,
+            "value": "2"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 5,
+          "value": "2"
+        },
+        "predictions": {}
+      },
+      {
+        "answer": {
+          "next": 6,
+          "value": "3"
+        },
+        "predictions": {}
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "False"
+        },
+        "predictions": {}
+      },
+      {
+        "answer": {
+          "next": 7,
+          "value": "2"
+        },
+        "predictions": {}
+      },
+      {
+        "answer": {
+          "next": 2,
+          "value": "3"
+        },
+        "predictions": {
+          "for-stops-early": {
+            "next": "end"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 3,
+          "value": "2"
+        },
+        "predictions": {}
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "True"
+        },
+        "predictions": {
+          "while-runs-first": {
+            "next": 5,
+            "value": "4"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 5,
+          "value": "4"
+        },
+        "predictions": {
+          "reset-each-pass": {
+            "next": 5,
+            "value": "2"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 6,
+          "value": "3"
+        },
+        "predictions": {}
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "True"
+        },
+        "predictions": {}
+      },
+      {
+        "answer": {
+          "next": 5,
+          "value": "7"
+        },
+        "predictions": {
+          "reset-each-pass": {
+            "next": 5,
+            "value": "5"
+          }
+        }
+      },
+      {
+        "answer": {
+          "next": 6,
+          "value": "4"
+        },
+        "predictions": {}
+      },
+      {
+        "answer": {
+          "next": 4,
+          "value": "False"
+        },
+        "predictions": {}
+      },
+      {
+        "answer": {
+          "next": 7,
+          "value": "7"
+        },
+        "predictions": {}
+      },
+      {
+        "answer": {
+          "next": "end"
+        },
+        "alsoAccept": [
+          {
+            "next": 2,
+            "value": "4"
+          }
+        ],
+        "predictions": {}
+      }
+    ]
+  }
+]
