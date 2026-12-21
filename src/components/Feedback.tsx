@@ -20,7 +20,7 @@ function describe(snippet: Snippet, entry: Entry) {
 export function Feedback({ snippet, answer, belief, skippedCondition, onContinue, onConfirm }: Props) {
   const [picked, setPicked] = useState<number | null>(null)
   const next = (
-    <button type="button" autoFocus className="mt-3 min-h-11 w-full rounded bg-pen px-5 font-bold text-white" onClick={onContinue}>
+    <button type="button" autoFocus={picked !== null} className="mt-3 min-h-11 w-full rounded bg-pen px-5 font-bold text-white hover:bg-ink" onClick={onContinue}>
       Fill in the right row and continue
     </button>
   )
@@ -50,7 +50,7 @@ export function Feedback({ snippet, answer, belief, skippedCondition, onContinue
             type="button"
             disabled={picked !== null}
             aria-pressed={picked === i}
-            className="min-h-11 rounded border-2 border-pen font-bold text-pen aria-pressed:bg-pen aria-pressed:text-white disabled:cursor-default"
+            className="min-h-11 rounded border-2 border-pen font-bold text-pen enabled:hover:bg-shade aria-pressed:bg-pen aria-pressed:text-white disabled:cursor-default"
             onClick={() => {
               setPicked(i)
               if (i === probe.believer) onConfirm(belief.id)
@@ -61,7 +61,7 @@ export function Feedback({ snippet, answer, belief, skippedCondition, onContinue
         ))}
       </div>
       {picked !== null && (
-        <div className="pt-3">
+        <div className="pt-3" role="status">
           <p className="font-bold">
             {picked === probe.believer
               ? `Likely mix-up: ${belief.name.toLowerCase()}.`

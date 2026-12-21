@@ -9,7 +9,7 @@ begin
   write('3 ', BoolToStr(iValue > 3, True), ';');
   while iValue > 3 do
     begin
-      iValue := iValue DIV 2; write('4 ', iValue, ';');
+      iValue := iValue DIV 3; write('4 ', iValue, ';');
       Inc(iSteps); write('5 ', iSteps, ';');
       write('3 ', BoolToStr(iValue > 3, True), ';');
     end;

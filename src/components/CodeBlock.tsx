@@ -14,8 +14,12 @@ export function CodeBlock({ code, current, chosen, onChoose }: Props) {
         const tone = n !== null && n === chosen ? 'bg-shade ring-2 ring-pen ring-inset' : n !== null && n === current ? 'bg-highlight' : ''
         const row = (
           <>
-            <span className="w-6 shrink-0 text-right tabular-nums" aria-hidden="true">{n}</span>
+            {/* The spoken name is the visible text plus "Line" and "(ran last)". */}
+            {n !== null && <span className="sr-only">Line </span>}
+            <span className="w-6 shrink-0 text-right tabular-nums">{n}</span>
+            {n !== null && <span className="sr-only">: </span>}
             <span className="min-w-0 break-all" style={{ paddingLeft: `${text.length - text.trimStart().length}ch` }} translate="no">{text.trimStart()}</span>
+            {n !== null && n === current && <span className="sr-only"> (ran last)</span>}
           </>
         )
         return (
@@ -25,9 +29,9 @@ export function CodeBlock({ code, current, chosen, onChoose }: Props) {
             ) : (
               <button
                 type="button"
+                data-line={n}
                 className={`flex min-h-7 w-full items-center gap-2 px-1 text-left hover:bg-shade ${tone}`}
                 aria-pressed={n === chosen}
-                aria-label={`Line ${n}: ${text.trim()}${n === current ? ' (ran last)' : ''}`}
                 onClick={() => onChoose(n)}
               >
                 {row}

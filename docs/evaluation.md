@@ -6,19 +6,24 @@
 |---|---|---|
 | Do the traces match real code? | Compiled in Free Pascal, Delphi mode (`tests/pascal/`) | All 6 snippets match step for step |
 | Can each belief be told apart? | Unit tests: unique among beliefs and slips where it first shows | All 5 beliefs, on 2 or 3 snippets each |
-| Are slips mistaken for beliefs? | [Slip stress test](evaluation-slips.md), 1,335 simulated slips | 10 false names (0.7%) |
-| Do written traces lead to sensible names? | [Persona replay](evaluation-personas.md), 4 AI personas | 7 named as described, 0 others, 10 "not sure" |
+| Are slips mistaken for beliefs? | [Slip stress test](evaluation-slips.md), simulated | 5 of 407 slips named where a name is possible (1.2%) |
+| Do written traces lead to sensible names? | [Persona replay](evaluation-personas.md), 4 AI personas, 24 traces | 6 named as described, 0 others, 10 "not sure", 8 with no mistake |
+| Does the screen agree with the engine? | `tests/e2e/persona-flow.js` plays the persona traces in the browser | Same verdict at all 16 stops |
+| Accessibility | `tests/e2e/a11y.js`: axe on 7 screen states, one keyboard-only trace | No violations; focus never lost or hidden in 23 steps |
 | Does it work on a phone and offline? | `tests/e2e/`, 375px browser | No sideways scroll or console errors; loads with the network off |
 
-Not yet done: accessibility audit, a real low-end Android phone, and any evidence of learning.
+Automated checks find only part of the accessibility problems. Not yet done: a screen reader, a real
+low-end Android phone, and any evidence of learning.
 
 ## Known weaknesses
 
-- Tapping "Program ends" early twice is read as "the for loop stops early" (3 of 81 tries).
-- One step in Halving reads some typing and copying slips as DIV and MOD swapped.
-- The follow-up question is what separates a belief from a slip in these cases, and no test measures how
-  students answer it.
-- A student with a mistake we did not model gets "not sure why".
+All five false names in the stress test (listed in [evaluation-slips.md](evaluation-slips.md)):
+
+- Tapping "Program ends" early twice is read as "the for loop stops early" (3 of them).
+- Two typing slips in "Adding digits", at steps 7 and 8, are read as DIV and MOD swapped.
+
+The follow-up question is what separates a belief from a slip in these cases, and no test measures how
+students answer it. A student with a mistake we did not model gets "not sure why".
 
 ## Classroom evaluation plan, after the hackathon
 

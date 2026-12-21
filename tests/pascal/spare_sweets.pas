@@ -8,7 +8,7 @@ begin
   for iBag := 1 to 3 do
     begin
       write('2 ', iBag, ';');
-      iSweets := iBag * 9; write('3 ', iSweets, ';');
+      iSweets := iBag * 14; write('3 ', iSweets, ';');
       iSpare := iSpare + iSweets MOD 5; write('4 ', iSpare, ';');
       write('5 ', IntToStr(iSpare), ';');
     end;

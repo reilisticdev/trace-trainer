@@ -19,13 +19,13 @@ export const matchingSlips = (step: Step, entry: Entry) => [
   ...(isNearMiss(entry, step.answer) ? ['near-miss'] : []),
 ]
 
-/** One out: a number off by one, or text with one character missing or extra. */
+/** One out: a number off by one, or one character missing or extra in a number or text. */
 export function isNearMiss(entry: Entry, answer: Entry): boolean {
   if (entry.next !== answer.next || entry.next === 'end') return false
   const a = norm(entry.value)
   const b = norm(answer.value)
   if (!a || !b) return false
-  if (!Number.isNaN(Number(a)) && !Number.isNaN(Number(b))) return Math.abs(Number(a) - Number(b)) === 1
+  if (Math.abs(Number(a) - Number(b)) === 1) return true
   const [short, long] = a.length < b.length ? [a, b] : [b, a]
   return long.length - short.length === 1 && [...long].some((_, i) => long.slice(0, i) + long.slice(i + 1) === short)
 }

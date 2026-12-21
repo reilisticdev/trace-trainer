@@ -40,3 +40,6 @@ Counted as the day 1 council. Next: end of day 4.
   snippet steps and two probes were changed so each belief's answer is further off than that.
 - Six snippets, five beliefs, each named on at least one snippet at the first step where it shows.
 - All five beliefs appear on at least two snippets, so the retest queue has somewhere to send a student.
+- Copying another value from the table, and a dropped digit, now block naming. "Spare sweets" (times 14)
+  and "Dividing down" (DIV 3) changed so their beliefs stay detectable.
+- After each answer, keyboard focus moves to the last line that ran.

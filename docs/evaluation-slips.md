@@ -5,21 +5,29 @@ is the worst case: a real student may correct it at "Check this row once more". 
 from a belief, so **any belief named is a false diagnosis**. The follow-up question, which comes after
 naming, is not counted.
 
-| Kind of slip | Tried | Belief named (false) | Rate |
-|---|---|---|---|
-| tapped "Program ends" by mistake | 81 | 3 | 3.7% |
-| skipped a row | 81 | 0 | 0.0% |
-| typing slip | 633 | 4 | 0.6% |
-| tapped the wrong line | 388 | 0 | 0.0% |
-| copied another value from the table | 137 | 3 | 2.2% |
-| wrong True or False | 15 | 0 | 0.0% |
-| **All** | **1335** | **10** | **0.7%** |
+**Where a false name is possible** (steps at which some belief predicts an answer): 5 of
+407 slips named, 1.2%. Across every step it is 0.4%, a figure that flatters
+the app because most steps can never name anything.
 
-## Where false names happen
+| Kind of slip | Tried | Of those, at a step that can name | Named (false) | Rate where possible |
+|---|---|---|---|---|
+| tapped "Program ends" by mistake | 78 | 23 | 3 | 13.0% |
+| skipped a row | 78 | 23 | 0 | 0.0% |
+| typing slip | 631 | 210 | 2 | 1.0% |
+| tapped the wrong line | 373 | 100 | 0 | 0.0% |
+| copied another value from the table | 132 | 49 | 0 | 0.0% |
+| wrong True or False | 14 | 2 | 0 | 0.0% |
+| **All** | **1306** | **407** | **5** | **1.2%** |
 
-- tapped "Program ends" by mistake: for-stops-early (for example letter-pairs step 10)
-- copied another value from the table: div-mod-swapped (for example halving step 4)
-- typing slip: div-mod-swapped (for example halving step 4)
+## Every false name
+
+| Snippet | Step | Right answer | Slip typed | Kind | Belief named |
+|---|---|---|---|---|---|
+| running-total | 13 | `2 3` | `end` | tapped "Program ends" by mistake | for-stops-early |
+| digit-sum | 7 | `4 9` | `4 6` | typing slip | div-mod-swapped |
+| digit-sum | 8 | `5 4` | `5 7` | typing slip | div-mod-swapped |
+| spare-sweets | 10 | `2 3` | `end` | tapped "Program ends" by mistake | for-stops-early |
+| letter-pairs | 10 | `4 3` | `end` | tapped "Program ends" by mistake | for-stops-early |
 
 ## Limits
 

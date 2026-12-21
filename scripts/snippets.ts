@@ -125,7 +125,7 @@ const spareSweets: Program = {
     '1|  iSpare := 0;',
     '2|  for iBag := 1 to 3 do',
     '|    begin',
-    '3|      iSweets := iBag * 9;',
+    '3|      iSweets := iBag * 14;',
     '4|      iSpare := iSpare + iSweets MOD 5;',
     '5|      redOutput.Lines.Add(IntToStr(iSpare));',
     '|    end;',
@@ -142,7 +142,7 @@ const spareSweets: Program = {
   lines: {
     1: { col: 'iSpare', sets: 'iSpare', value: () => 0, next: () => 2 },
     2: { col: 'iBag', sets: 'iBag', value: (v) => num(v, 'iBag') + 1, next: () => 3 },
-    3: { col: 'iSweets', sets: 'iSweets', value: (v) => num(v, 'iBag') * 9, next: () => 4 },
+    3: { col: 'iSweets', sets: 'iSweets', value: (v) => num(v, 'iBag') * 14, next: () => 4 },
     4: {
       col: 'iSpare',
       sets: 'iSpare',
@@ -262,7 +262,7 @@ const letterPairs: Program = {
 
 const halving: Program = {
   id: 'halving',
-  title: 'Halving',
+  title: 'Dividing down',
   code: code(
     '|var',
     '|  iValue, iSteps : Integer;',
@@ -271,7 +271,7 @@ const halving: Program = {
     '2|  iSteps := 0;',
     '3|  while iValue > 3 do',
     '|    begin',
-    '4|      iValue := iValue DIV 2;',
+    '4|      iValue := iValue DIV 3;',
     '5|      Inc(iSteps);',
     '|    end;',
     '6|  redOutput.Lines.Add(IntToStr(iSteps));',
@@ -293,7 +293,7 @@ const halving: Program = {
     1: { col: 'iValue', sets: 'iValue', value: () => 20, next: () => 2 },
     2: { col: 'iSteps', sets: 'iSteps', value: () => 0, next: () => 3 },
     3: { col: 'over3', value: (v) => num(v, 'iValue') > 3, next: (v) => (num(v, 'iValue') > 3 ? 4 : 6) },
-    4: { col: 'iValue', sets: 'iValue', value: (v, belief) => div(num(v, 'iValue'), 2, belief), next: () => 5 },
+    4: { col: 'iValue', sets: 'iValue', value: (v, belief) => div(num(v, 'iValue'), 3, belief), next: () => 5 },
     5: { col: 'iSteps', sets: 'iSteps', value: (v) => num(v, 'iSteps') + 1, next: () => 3 },
     6: {
       col: 'out',

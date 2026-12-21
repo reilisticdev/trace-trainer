@@ -1,0 +1,16 @@
+Average|word-parts|copy-end-position
+Average|letter-pairs|copy-end-position
+Rushing|running-total|for-stops-early
+Rushing|digit-sum|div-mod-swapped
+Rushing|spare-sweets|div-mod-swapped
+Rushing|letter-pairs|for-stops-early
+Typo-prone|running-total|not sure
+Typo-prone|digit-sum|not sure
+Typo-prone|spare-sweets|not sure
+Typo-prone|word-parts|not sure
+Typo-prone|letter-pairs|not sure
+Typo-prone|halving|not sure
+Unmodelled|digit-sum|not sure
+Unmodelled|word-parts|not sure
+Unmodelled|letter-pairs|not sure
+Unmodelled|halving|not sure

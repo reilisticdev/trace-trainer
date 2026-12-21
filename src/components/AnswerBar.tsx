@@ -8,8 +8,8 @@ interface Props {
   onEnd: () => void
 }
 
-const primary = 'min-h-11 rounded bg-pen px-5 font-bold text-white'
-const secondary = 'min-h-11 rounded border-2 border-pen px-5 font-bold text-pen'
+const primary = 'min-h-11 rounded bg-pen px-5 font-bold text-white hover:bg-ink'
+const secondary = 'min-h-11 rounded border-2 border-pen px-5 font-bold text-pen hover:bg-shade'
 
 export function AnswerBar({ line, column, onSubmit, onEnd }: Props) {
   const [value, setValue] = useState('')

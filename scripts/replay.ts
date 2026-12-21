@@ -26,6 +26,7 @@ const parse = (row: string): Entry => {
 
 const rows: string[] = []
 const count = { traces: 0, clean: 0, right: 0, wrong: 0, unsure: 0 }
+const verdicts: { persona: string; snippet: string; belief: string | null }[] = []
 const personas: Persona[] = readdirSync(folder)
   .filter((f) => f.endsWith('.json'))
   .map((f) => JSON.parse(readFileSync(new URL(f, folder), 'utf8')))
@@ -48,6 +49,7 @@ for (const persona of personas)
     }
     const entry = answers[at] ?? { next: 'end' }
     const belief = submit(snippet, submit(snippet, session, entry), entry).stopped?.belief ?? null
+    verdicts.push({ persona: persona.name, snippet: snippet.id, belief })
     const verdict = !belief ? 'not sure' : persona.holds.includes(belief) ? 'named, matches persona' : 'named, NOT in persona'
     count[!belief ? 'unsure' : persona.holds.includes(belief) ? 'right' : 'wrong']++
     const right = snippet.steps[session.index].answer
@@ -77,5 +79,6 @@ ${rows.join('\n')}
 - A persona can stray from its character, so "not in persona" may still be a fair reading of what it wrote.
 - Only the first wrong entry of each trace is judged.
 `
+writeFileSync(new URL('verdicts.txt', folder), verdicts.map((v) => [v.persona, v.snippet, v.belief ?? 'not sure'].join('|')).join('\n') + '\n')
 writeFileSync(new URL('../docs/evaluation-personas.md', import.meta.url), report)
 console.log(report)

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnswerBar } from './AnswerBar.tsx'
 import { CodeBlock } from './CodeBlock.tsx'
 import { Feedback } from './Feedback.tsx'
@@ -28,6 +28,14 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm }: Prop
   const current = rows.at(-1)?.next ?? null
   const column = typeof line === 'number' ? snippet.columns.find((c) => c.id === snippet.lineColumn[line]) : undefined
 
+  // The button just used disappears, so put keyboard and screen reader users somewhere useful.
+  const dock = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (attempt === 0) return
+    if (session.stopped || !step) dock.current?.focus({ preventScroll: true })
+    else document.querySelector<HTMLElement>(`[data-line="${current ?? 1}"]`)?.focus({ preventScroll: true })
+  }, [attempt, session])
+
   function send(entry: Entry) {
     const next = submit(snippet, session, entry)
     if (next.stopped && !session.stopped) setStops(stops + 1)
@@ -52,7 +60,12 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm }: Prop
         <TraceTable snippet={snippet} rows={rows} wrong={session.stopped?.entry} />
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 max-h-[60vh] overflow-y-auto overscroll-contain border-t-2 border-ink bg-page px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div
+        ref={dock}
+        tabIndex={-1}
+        role="region"
+        aria-label="Your answer"
+        className="fixed inset-x-0 bottom-0 max-h-[60vh] overflow-y-auto overscroll-contain border-t-2 border-ink bg-page px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="mx-auto max-w-xl">
           <p role="status" className="font-bold text-marker">
             {session.recheck && !session.stopped && 'Check this row once more.'}
@@ -61,10 +74,10 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm }: Prop
             <div>
               <p className="pb-2 font-bold">Trace complete. {stops === 0 ? 'No mistakes stopped you.' : `You were stopped ${stops} ${stops === 1 ? 'time' : 'times'}.`}</p>
               <div className="grid grid-cols-2 gap-3">
-                <button type="button" className="min-h-11 rounded border-2 border-pen font-bold text-pen" onClick={() => { setSession(start); setStops(0) }}>
+                <button type="button" className="min-h-11 rounded border-2 border-pen font-bold text-pen hover:bg-shade" onClick={() => { setSession(start); setStops(0) }}>
                   Trace it again
                 </button>
-                <button type="button" className="min-h-11 rounded bg-pen font-bold text-white" onClick={onNext}>
+                <button type="button" className="min-h-11 rounded bg-pen font-bold text-white hover:bg-ink" onClick={onNext}>
                   {nextLabel}
                 </button>
               </div>

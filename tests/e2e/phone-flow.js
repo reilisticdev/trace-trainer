@@ -12,7 +12,7 @@ async page => {
 
   const answer = async (snippet, entry) => {
     if (entry.next === 'end') return page.getByRole('button', { name: 'Program ends' }).click();
-    await page.getByRole('button', { name: new RegExp(`^Line ${entry.next}:`) }).click();
+    await page.locator(`button[data-line="${entry.next}"]`).click();
     const column = snippet.columns.find(c => c.id === snippet.lineColumn[entry.next]);
     if (column.kind === 'boolean') return page.getByRole('button', { name: entry.value, exact: true }).click();
     await page.locator('#value').fill(entry.value);

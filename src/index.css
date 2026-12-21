@@ -13,6 +13,12 @@
   --font-mono: ui-monospace, 'Cascadia Mono', Consolas, 'Roboto Mono', monospace;
 }
 
+/* Keep a focused line above the answer panel. */
+html {
+  color-scheme: light;
+  scroll-padding-bottom: 18rem;
+}
+
 body {
   background: var(--color-page);
   color: var(--color-ink);

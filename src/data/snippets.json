@@ -129,6 +129,10 @@
           "unchanged": {
             "next": 2,
             "value": "0"
+          },
+          "copied-iTotal": {
+            "next": 2,
+            "value": "10"
           }
         }
       },
@@ -142,6 +146,14 @@
           "unchanged": {
             "next": 3,
             "value": "0"
+          },
+          "copied-iTotal": {
+            "next": 3,
+            "value": "10"
+          },
+          "copied-iNum": {
+            "next": 3,
+            "value": "1"
           }
         }
       },
@@ -173,7 +185,16 @@
           "value": "10"
         },
         "predictions": {},
-        "slips": {}
+        "slips": {
+          "copied-iNum": {
+            "next": 7,
+            "value": "1"
+          },
+          "copied-iCount": {
+            "next": 7,
+            "value": "2"
+          }
+        }
       },
       {
         "answer": {
@@ -185,6 +206,18 @@
           "unchanged": {
             "next": 2,
             "value": "1"
+          },
+          "copied-iTotal": {
+            "next": 2,
+            "value": "10"
+          },
+          "copied-iNum": {
+            "next": 2,
+            "value": "1"
+          },
+          "copied-out": {
+            "next": 2,
+            "value": "10"
           }
         }
       },
@@ -194,7 +227,16 @@
           "value": "2"
         },
         "predictions": {},
-        "slips": {}
+        "slips": {
+          "copied-iTotal": {
+            "next": 3,
+            "value": "10"
+          },
+          "copied-out": {
+            "next": 3,
+            "value": "10"
+          }
+        }
       },
       {
         "answer": {
@@ -224,6 +266,22 @@
             "next": 5,
             "value": "10"
           },
+          "copied-iTotal": {
+            "next": 5,
+            "value": "10"
+          },
+          "copied-iNum": {
+            "next": 5,
+            "value": "2"
+          },
+          "copied-iCount": {
+            "next": 5,
+            "value": "2"
+          },
+          "copied-out": {
+            "next": 5,
+            "value": "10"
+          },
           "added-only": {
             "next": 5,
             "value": "2"
@@ -240,6 +298,22 @@
           "unchanged": {
             "next": 6,
             "value": "2"
+          },
+          "copied-iTotal": {
+            "next": 6,
+            "value": "12"
+          },
+          "copied-iNum": {
+            "next": 6,
+            "value": "2"
+          },
+          "copied-iCount": {
+            "next": 6,
+            "value": "2"
+          },
+          "copied-out": {
+            "next": 6,
+            "value": "10"
           }
         }
       },
@@ -266,7 +340,20 @@
           "value": "12"
         },
         "predictions": {},
-        "slips": {}
+        "slips": {
+          "copied-iNum": {
+            "next": 7,
+            "value": "2"
+          },
+          "copied-iCount": {
+            "next": 7,
+            "value": "3"
+          },
+          "copied-out": {
+            "next": 7,
+            "value": "10"
+          }
+        }
       },
       {
         "answer": {
@@ -282,6 +369,18 @@
           "unchanged": {
             "next": 2,
             "value": "2"
+          },
+          "copied-iTotal": {
+            "next": 2,
+            "value": "12"
+          },
+          "copied-iNum": {
+            "next": 2,
+            "value": "2"
+          },
+          "copied-out": {
+            "next": 2,
+            "value": "12"
           }
         }
       },
@@ -295,6 +394,22 @@
           "unchanged": {
             "next": 3,
             "value": "3"
+          },
+          "copied-iTotal": {
+            "next": 3,
+            "value": "12"
+          },
+          "copied-iNum": {
+            "next": 3,
+            "value": "3"
+          },
+          "copied-iCount": {
+            "next": 3,
+            "value": "3"
+          },
+          "copied-out": {
+            "next": 3,
+            "value": "12"
           }
         }
       },
@@ -331,6 +446,22 @@
             "next": 5,
             "value": "12"
           },
+          "copied-iTotal": {
+            "next": 5,
+            "value": "12"
+          },
+          "copied-iNum": {
+            "next": 5,
+            "value": "3"
+          },
+          "copied-iCount": {
+            "next": 5,
+            "value": "2"
+          },
+          "copied-out": {
+            "next": 5,
+            "value": "12"
+          },
           "added-only": {
             "next": 5,
             "value": "3"
@@ -347,6 +478,18 @@
           "unchanged": {
             "next": 6,
             "value": "2"
+          },
+          "copied-iTotal": {
+            "next": 6,
+            "value": "15"
+          },
+          "copied-iCount": {
+            "next": 6,
+            "value": "2"
+          },
+          "copied-out": {
+            "next": 6,
+            "value": "12"
           }
         }
       },
@@ -383,6 +526,22 @@
             "next": 5,
             "value": "15"
           },
+          "copied-iTotal": {
+            "next": 5,
+            "value": "15"
+          },
+          "copied-iNum": {
+            "next": 5,
+            "value": "3"
+          },
+          "copied-iCount": {
+            "next": 5,
+            "value": "3"
+          },
+          "copied-out": {
+            "next": 5,
+            "value": "12"
+          },
           "added-only": {
             "next": 5,
             "value": "3"
@@ -399,6 +558,22 @@
           "unchanged": {
             "next": 6,
             "value": "3"
+          },
+          "copied-iTotal": {
+            "next": 6,
+            "value": "18"
+          },
+          "copied-iNum": {
+            "next": 6,
+            "value": "3"
+          },
+          "copied-iCount": {
+            "next": 6,
+            "value": "3"
+          },
+          "copied-out": {
+            "next": 6,
+            "value": "12"
           }
         }
       },
@@ -425,7 +600,20 @@
           "value": "18"
         },
         "predictions": {},
-        "slips": {}
+        "slips": {
+          "copied-iNum": {
+            "next": 7,
+            "value": "3"
+          },
+          "copied-iCount": {
+            "next": 7,
+            "value": "4"
+          },
+          "copied-out": {
+            "next": 7,
+            "value": "12"
+          }
+        }
       },
       {
         "answer": {
@@ -548,7 +736,12 @@
           "value": "0"
         },
         "predictions": {},
-        "slips": {}
+        "slips": {
+          "copied-iNum": {
+            "next": 2,
+            "value": "472"
+          }
+        }
       },
       {
         "answer": {
@@ -582,6 +775,14 @@
           "unchanged": {
             "next": 4,
             "value": "0"
+          },
+          "copied-iNum": {
+            "next": 4,
+            "value": "472"
+          },
+          "copied-iSum": {
+            "next": 4,
+            "value": "0"
           }
         }
       },
@@ -600,6 +801,14 @@
           "unchanged": {
             "next": 5,
             "value": "472"
+          },
+          "copied-iNum": {
+            "next": 5,
+            "value": "472"
+          },
+          "copied-iSum": {
+            "next": 5,
+            "value": "2"
           }
         }
       },
@@ -636,6 +845,14 @@
             "next": 4,
             "value": "2"
           },
+          "copied-iNum": {
+            "next": 4,
+            "value": "47"
+          },
+          "copied-iSum": {
+            "next": 4,
+            "value": "2"
+          },
           "added-only": {
             "next": 4,
             "value": "7"
@@ -657,6 +874,14 @@
           "unchanged": {
             "next": 5,
             "value": "47"
+          },
+          "copied-iNum": {
+            "next": 5,
+            "value": "47"
+          },
+          "copied-iSum": {
+            "next": 5,
+            "value": "9"
           }
         }
       },
@@ -693,6 +918,14 @@
             "next": 4,
             "value": "9"
           },
+          "copied-iNum": {
+            "next": 4,
+            "value": "4"
+          },
+          "copied-iSum": {
+            "next": 4,
+            "value": "9"
+          },
           "added-only": {
             "next": 4,
             "value": "4"
@@ -714,6 +947,14 @@
           "unchanged": {
             "next": 5,
             "value": "4"
+          },
+          "copied-iNum": {
+            "next": 5,
+            "value": "4"
+          },
+          "copied-iSum": {
+            "next": 5,
+            "value": "13"
           }
         }
       },
@@ -740,7 +981,12 @@
           "value": "13"
         },
         "predictions": {},
-        "slips": {}
+        "slips": {
+          "copied-iNum": {
+            "next": 6,
+            "value": "0"
+          }
+        }
       },
       {
         "answer": {
@@ -781,7 +1027,7 @@
       },
       {
         "n": 3,
-        "text": "      iSweets := iBag * 9;"
+        "text": "      iSweets := iBag * 14;"
       },
       {
         "n": 4,
@@ -852,19 +1098,31 @@
           "unchanged": {
             "next": 2,
             "value": "0"
+          },
+          "copied-iSpare": {
+            "next": 2,
+            "value": "0"
           }
         }
       },
       {
         "answer": {
           "next": 3,
-          "value": "9"
+          "value": "14"
         },
         "predictions": {},
         "slips": {
           "unchanged": {
             "next": 3,
             "value": "0"
+          },
+          "copied-iSpare": {
+            "next": 3,
+            "value": "0"
+          },
+          "copied-iBag": {
+            "next": 3,
+            "value": "1"
           }
         }
       },
@@ -876,13 +1134,25 @@
         "predictions": {
           "div-mod-swapped": {
             "next": 4,
-            "value": "1"
+            "value": "2"
           }
         },
         "slips": {
           "unchanged": {
             "next": 4,
             "value": "0"
+          },
+          "copied-iSpare": {
+            "next": 4,
+            "value": "0"
+          },
+          "copied-iBag": {
+            "next": 4,
+            "value": "1"
+          },
+          "copied-iSweets": {
+            "next": 4,
+            "value": "14"
           }
         }
       },
@@ -892,7 +1162,16 @@
           "value": "4"
         },
         "predictions": {},
-        "slips": {}
+        "slips": {
+          "copied-iBag": {
+            "next": 5,
+            "value": "1"
+          },
+          "copied-iSweets": {
+            "next": 5,
+            "value": "14"
+          }
+        }
       },
       {
         "answer": {
@@ -904,19 +1183,51 @@
           "unchanged": {
             "next": 2,
             "value": "1"
+          },
+          "copied-iSpare": {
+            "next": 2,
+            "value": "4"
+          },
+          "copied-iBag": {
+            "next": 2,
+            "value": "1"
+          },
+          "copied-iSweets": {
+            "next": 2,
+            "value": "14"
+          },
+          "copied-out": {
+            "next": 2,
+            "value": "4"
           }
         }
       },
       {
         "answer": {
           "next": 3,
-          "value": "18"
+          "value": "28"
         },
         "predictions": {},
         "slips": {
           "unchanged": {
             "next": 3,
-            "value": "9"
+            "value": "14"
+          },
+          "copied-iSpare": {
+            "next": 3,
+            "value": "4"
+          },
+          "copied-iBag": {
+            "next": 3,
+            "value": "2"
+          },
+          "copied-iSweets": {
+            "next": 3,
+            "value": "14"
+          },
+          "copied-out": {
+            "next": 3,
+            "value": "4"
           }
         }
       },
@@ -925,9 +1236,30 @@
           "next": 4,
           "value": "7"
         },
-        "predictions": {},
+        "predictions": {
+          "div-mod-swapped": {
+            "next": 4,
+            "value": "9"
+          }
+        },
         "slips": {
           "unchanged": {
+            "next": 4,
+            "value": "4"
+          },
+          "copied-iSpare": {
+            "next": 4,
+            "value": "4"
+          },
+          "copied-iBag": {
+            "next": 4,
+            "value": "2"
+          },
+          "copied-iSweets": {
+            "next": 4,
+            "value": "28"
+          },
+          "copied-out": {
             "next": 4,
             "value": "4"
           },
@@ -943,7 +1275,20 @@
           "value": "7"
         },
         "predictions": {},
-        "slips": {}
+        "slips": {
+          "copied-iBag": {
+            "next": 5,
+            "value": "2"
+          },
+          "copied-iSweets": {
+            "next": 5,
+            "value": "28"
+          },
+          "copied-out": {
+            "next": 5,
+            "value": "4"
+          }
+        }
       },
       {
         "answer": {
@@ -959,19 +1304,51 @@
           "unchanged": {
             "next": 2,
             "value": "2"
+          },
+          "copied-iSpare": {
+            "next": 2,
+            "value": "7"
+          },
+          "copied-iBag": {
+            "next": 2,
+            "value": "2"
+          },
+          "copied-iSweets": {
+            "next": 2,
+            "value": "28"
+          },
+          "copied-out": {
+            "next": 2,
+            "value": "7"
           }
         }
       },
       {
         "answer": {
           "next": 3,
-          "value": "27"
+          "value": "42"
         },
         "predictions": {},
         "slips": {
           "unchanged": {
             "next": 3,
-            "value": "18"
+            "value": "28"
+          },
+          "copied-iSpare": {
+            "next": 3,
+            "value": "7"
+          },
+          "copied-iBag": {
+            "next": 3,
+            "value": "3"
+          },
+          "copied-iSweets": {
+            "next": 3,
+            "value": "28"
+          },
+          "copied-out": {
+            "next": 3,
+            "value": "7"
           }
         }
       },
@@ -983,11 +1360,27 @@
         "predictions": {
           "div-mod-swapped": {
             "next": 4,
-            "value": "12"
+            "value": "15"
           }
         },
         "slips": {
           "unchanged": {
+            "next": 4,
+            "value": "7"
+          },
+          "copied-iSpare": {
+            "next": 4,
+            "value": "7"
+          },
+          "copied-iBag": {
+            "next": 4,
+            "value": "3"
+          },
+          "copied-iSweets": {
+            "next": 4,
+            "value": "42"
+          },
+          "copied-out": {
             "next": 4,
             "value": "7"
           },
@@ -1003,7 +1396,20 @@
           "value": "9"
         },
         "predictions": {},
-        "slips": {}
+        "slips": {
+          "copied-iBag": {
+            "next": 5,
+            "value": "3"
+          },
+          "copied-iSweets": {
+            "next": 5,
+            "value": "42"
+          },
+          "copied-out": {
+            "next": 5,
+            "value": "7"
+          }
+        }
       },
       {
         "answer": {
@@ -1137,6 +1543,10 @@
             "next": 2,
             "value": ""
           },
+          "copied-sWord": {
+            "next": 2,
+            "value": "PRETORIA"
+          },
           "counted-from-0": {
             "next": 2,
             "value": "TORI"
@@ -1159,6 +1569,14 @@
             "next": 3,
             "value": ""
           },
+          "copied-sWord": {
+            "next": 3,
+            "value": "PRETORIA"
+          },
+          "copied-sA": {
+            "next": 3,
+            "value": "ETOR"
+          },
           "counted-from-0": {
             "next": 3,
             "value": "ORIA"
@@ -1176,6 +1594,18 @@
             "next": 4,
             "value": "ETOR"
           },
+          "copied-sWord": {
+            "next": 4,
+            "value": "PRETORIA"
+          },
+          "copied-sA": {
+            "next": 4,
+            "value": "ETOR"
+          },
+          "copied-sB": {
+            "next": 4,
+            "value": "TORI"
+          },
           "counted-from-0": {
             "next": 4,
             "value": "ETORO"
@@ -1192,6 +1622,18 @@
           "unchanged": {
             "next": 5,
             "value": "0"
+          },
+          "copied-sWord": {
+            "next": 5,
+            "value": "PRETORIA"
+          },
+          "copied-sA": {
+            "next": 5,
+            "value": "ETORT"
+          },
+          "copied-sB": {
+            "next": 5,
+            "value": "TORI"
           }
         }
       },
@@ -1201,7 +1643,20 @@
           "value": "ETORT"
         },
         "predictions": {},
-        "slips": {}
+        "slips": {
+          "copied-sWord": {
+            "next": 6,
+            "value": "PRETORIA"
+          },
+          "copied-sB": {
+            "next": 6,
+            "value": "TORI"
+          },
+          "copied-iLen": {
+            "next": 6,
+            "value": "5"
+          }
+        }
       },
       {
         "answer": {
@@ -1330,6 +1785,10 @@
           }
         },
         "slips": {
+          "copied-sWord": {
+            "next": 2,
+            "value": "CODING"
+          },
           "counted-from-0": {
             "next": 2,
             "value": "ING"
@@ -1346,6 +1805,14 @@
           "unchanged": {
             "next": 3,
             "value": ""
+          },
+          "copied-sWord": {
+            "next": 3,
+            "value": "CODING"
+          },
+          "copied-out": {
+            "next": 3,
+            "value": "DING"
           }
         }
       },
@@ -1359,6 +1826,18 @@
           "unchanged": {
             "next": 4,
             "value": "0"
+          },
+          "copied-sWord": {
+            "next": 4,
+            "value": "CODING"
+          },
+          "copied-out": {
+            "next": 4,
+            "value": "DING"
+          },
+          "copied-sLine": {
+            "next": 4,
+            "value": "-"
           }
         }
       },
@@ -1372,6 +1851,22 @@
           "unchanged": {
             "next": 5,
             "value": "-"
+          },
+          "copied-sWord": {
+            "next": 5,
+            "value": "CODING"
+          },
+          "copied-out": {
+            "next": 5,
+            "value": "DING"
+          },
+          "copied-sLine": {
+            "next": 5,
+            "value": "-"
+          },
+          "copied-iPos": {
+            "next": 5,
+            "value": "1"
           },
           "added-only": {
             "next": 5,
@@ -1389,7 +1884,20 @@
           "value": "-CO"
         },
         "predictions": {},
-        "slips": {}
+        "slips": {
+          "copied-sWord": {
+            "next": 6,
+            "value": "CODING"
+          },
+          "copied-out": {
+            "next": 6,
+            "value": "DING"
+          },
+          "copied-iPos": {
+            "next": 6,
+            "value": "1"
+          }
+        }
       },
       {
         "answer": {
@@ -1399,6 +1907,22 @@
         "predictions": {},
         "slips": {
           "unchanged": {
+            "next": 4,
+            "value": "1"
+          },
+          "copied-sWord": {
+            "next": 4,
+            "value": "CODING"
+          },
+          "copied-out": {
+            "next": 4,
+            "value": "-CO"
+          },
+          "copied-sLine": {
+            "next": 4,
+            "value": "-CO"
+          },
+          "copied-iPos": {
             "next": 4,
             "value": "1"
           }
@@ -1424,6 +1948,22 @@
             "next": 5,
             "value": "-CO"
           },
+          "copied-sWord": {
+            "next": 5,
+            "value": "CODING"
+          },
+          "copied-out": {
+            "next": 5,
+            "value": "-CO"
+          },
+          "copied-sLine": {
+            "next": 5,
+            "value": "-CO"
+          },
+          "copied-iPos": {
+            "next": 5,
+            "value": "2"
+          },
           "added-only": {
             "next": 5,
             "value": "OD"
@@ -1440,7 +1980,20 @@
           "value": "-COOD"
         },
         "predictions": {},
-        "slips": {}
+        "slips": {
+          "copied-sWord": {
+            "next": 6,
+            "value": "CODING"
+          },
+          "copied-out": {
+            "next": 6,
+            "value": "-CO"
+          },
+          "copied-iPos": {
+            "next": 6,
+            "value": "2"
+          }
+        }
       },
       {
         "answer": {
@@ -1454,6 +2007,22 @@
         },
         "slips": {
           "unchanged": {
+            "next": 4,
+            "value": "2"
+          },
+          "copied-sWord": {
+            "next": 4,
+            "value": "CODING"
+          },
+          "copied-out": {
+            "next": 4,
+            "value": "-COOD"
+          },
+          "copied-sLine": {
+            "next": 4,
+            "value": "-COOD"
+          },
+          "copied-iPos": {
             "next": 4,
             "value": "2"
           }
@@ -1479,6 +2048,22 @@
             "next": 5,
             "value": "-COOD"
           },
+          "copied-sWord": {
+            "next": 5,
+            "value": "CODING"
+          },
+          "copied-out": {
+            "next": 5,
+            "value": "-COOD"
+          },
+          "copied-sLine": {
+            "next": 5,
+            "value": "-COOD"
+          },
+          "copied-iPos": {
+            "next": 5,
+            "value": "3"
+          },
           "added-only": {
             "next": 5,
             "value": "DI"
@@ -1495,7 +2080,20 @@
           "value": "-COODDI"
         },
         "predictions": {},
-        "slips": {}
+        "slips": {
+          "copied-sWord": {
+            "next": 6,
+            "value": "CODING"
+          },
+          "copied-out": {
+            "next": 6,
+            "value": "-COOD"
+          },
+          "copied-iPos": {
+            "next": 6,
+            "value": "3"
+          }
+        }
       },
       {
         "answer": {
@@ -1514,7 +2112,7 @@
   },
   {
     "id": "halving",
-    "title": "Halving",
+    "title": "Dividing down",
     "code": [
       {
         "n": null,
@@ -1546,7 +2144,7 @@
       },
       {
         "n": 4,
-        "text": "      iValue := iValue DIV 2;"
+        "text": "      iValue := iValue DIV 3;"
       },
       {
         "n": 5,
@@ -1639,7 +2237,12 @@
           "value": "0"
         },
         "predictions": {},
-        "slips": {}
+        "slips": {
+          "copied-iValue": {
+            "next": 2,
+            "value": "20"
+          }
+        }
       },
       {
         "answer": {
@@ -1654,25 +2257,33 @@
           },
           "skipped-condition": {
             "next": 4,
-            "value": "10"
+            "value": "6"
           }
         }
       },
       {
         "answer": {
           "next": 4,
-          "value": "10"
+          "value": "6"
         },
         "predictions": {
           "div-mod-swapped": {
             "next": 4,
-            "value": "0"
+            "value": "2"
           }
         },
         "slips": {
           "unchanged": {
             "next": 4,
             "value": "20"
+          },
+          "copied-iValue": {
+            "next": 4,
+            "value": "20"
+          },
+          "copied-iSteps": {
+            "next": 4,
+            "value": "0"
           }
         }
       },
@@ -1686,6 +2297,14 @@
           "unchanged": {
             "next": 5,
             "value": "0"
+          },
+          "copied-iValue": {
+            "next": 5,
+            "value": "6"
+          },
+          "copied-iSteps": {
+            "next": 5,
+            "value": "0"
           }
         }
       },
@@ -1702,14 +2321,14 @@
           },
           "skipped-condition": {
             "next": 4,
-            "value": "5"
+            "value": "2"
           }
         }
       },
       {
         "answer": {
           "next": 4,
-          "value": "5"
+          "value": "2"
         },
         "predictions": {
           "div-mod-swapped": {
@@ -1720,68 +2339,32 @@
         "slips": {
           "unchanged": {
             "next": 4,
-            "value": "10"
-          }
-        }
-      },
-      {
-        "answer": {
-          "next": 5,
-          "value": "2"
-        },
-        "predictions": {},
-        "slips": {
-          "unchanged": {
-            "next": 5,
-            "value": "1"
-          }
-        }
-      },
-      {
-        "answer": {
-          "next": 3,
-          "value": "True"
-        },
-        "predictions": {},
-        "slips": {
-          "true-false": {
-            "next": 3,
-            "value": "False"
+            "value": "6"
           },
-          "skipped-condition": {
+          "copied-iValue": {
             "next": 4,
-            "value": "2"
-          }
-        }
-      },
-      {
-        "answer": {
-          "next": 4,
-          "value": "2"
-        },
-        "predictions": {
-          "div-mod-swapped": {
+            "value": "6"
+          },
+          "copied-iSteps": {
             "next": 4,
             "value": "1"
-          }
-        },
-        "slips": {
-          "unchanged": {
-            "next": 4,
-            "value": "5"
           }
         }
       },
       {
         "answer": {
           "next": 5,
-          "value": "3"
+          "value": "2"
         },
         "predictions": {},
         "slips": {
           "unchanged": {
             "next": 5,
-            "value": "2"
+            "value": "1"
+          },
+          "copied-iSteps": {
+            "next": 5,
+            "value": "1"
           }
         }
       },
@@ -1798,14 +2381,14 @@
           },
           "skipped-condition": {
             "next": 6,
-            "value": "3"
+            "value": "2"
           }
         }
       },
       {
         "answer": {
           "next": 6,
-          "value": "3"
+          "value": "2"
         },
         "predictions": {},
         "slips": {}
