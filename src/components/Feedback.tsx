@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Belief, Entry, Snippet } from '../engine/types.ts'
 
 interface Props {
@@ -19,8 +19,15 @@ function describe(snippet: Snippet, entry: Entry) {
 
 export function Feedback({ snippet, answer, belief, skippedCondition, onContinue, onConfirm }: Props) {
   const [picked, setPicked] = useState<number | null>(null)
+  const result = useRef<HTMLDivElement>(null)
+  // The panel grows once answered. Bring the verdict into it, and the circled cell back above it.
+  useEffect(() => {
+    if (picked === null) return
+    result.current?.focus()
+    document.querySelector('[data-wrong]')?.scrollIntoView({ block: 'start' })
+  }, [picked])
   const next = (
-    <button type="button" autoFocus={picked !== null} className="mt-3 min-h-11 w-full rounded bg-pen px-5 font-bold text-white hover:bg-ink" onClick={onContinue}>
+    <button type="button" className="mt-3 min-h-11 w-full rounded bg-pen px-5 font-bold text-white hover:bg-ink" onClick={onContinue}>
       Fill in the right row and continue
     </button>
   )
@@ -61,7 +68,7 @@ export function Feedback({ snippet, answer, belief, skippedCondition, onContinue
         ))}
       </div>
       {picked !== null && (
-        <div className="pt-3" role="status">
+        <div className="pt-3" role="status" tabIndex={-1} ref={result}>
           <p className="font-bold">
             {picked === probe.believer
               ? `Likely mix-up: ${belief.name.toLowerCase()}.`

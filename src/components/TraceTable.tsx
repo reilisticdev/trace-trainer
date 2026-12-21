@@ -22,7 +22,7 @@ export function TraceTable({ snippet, rows, wrong }: Props) {
       </thead>
       <tbody className="text-pen">
         {all.map(({ entry, bad }, i) => (
-          <tr key={i} ref={bad ? reveal : undefined} className={bad ? 'scroll-mt-[25vh] text-marker' : ''}>
+          <tr key={i} data-wrong={bad || undefined} ref={bad ? reveal : undefined} className={bad ? 'scroll-mt-[25vh] text-marker' : ''}>
             <td className="border border-rule py-1">{entry.next === 'end' ? 'End' : entry.next}</td>
             {snippet.columns.map((c) => {
               const filled = entry.next !== 'end' && snippet.lineColumn[entry.next] === c.id

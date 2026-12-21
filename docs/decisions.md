@@ -43,3 +43,6 @@ Counted as the day 1 council. Next: end of day 4.
 - Copying another value from the table, and a dropped digit, now block naming. "Spare sweets" (times 14)
   and "Dividing down" (DIV 3) changed so their beliefs stay detectable.
 - After each answer, keyboard focus moves to the last line that ran.
+- Kept the five remaining false suspicions: the follow-up question already stands between each one and a
+  name, and removing the "Program ends" cases would need new snippet endings and re-verification.
+- 22 Dec: published to github.com/reilisticdev/trace-trainer and https://trace-trainer.vercel.app.

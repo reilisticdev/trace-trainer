@@ -10,7 +10,8 @@
     "test": "vitest run",
     "traces": "node scripts/generate.ts",
     "evaluate": "node scripts/evaluate.ts",
-    "replay": "node scripts/replay.ts"
+    "replay": "node scripts/replay.ts",
+    "test:live": "node scripts/live.ts"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
