@@ -9,4 +9,4 @@ const code = readFileSync(new URL('../tests/e2e/live.js', import.meta.url), 'utf
   .replace('__URL__', url)
   .replace('__SNIPPETS__', () => JSON.stringify(JSON.parse(snippets)))
 writeFileSync(new URL('../.playwright-cli/live.generated.js', import.meta.url), code)
-execFileSync('bash', ['-c', 'playwright-cli open about:blank >/dev/null && playwright-cli run-code "$(cat .playwright-cli/live.generated.js)"; playwright-cli close >/dev/null'], { stdio: 'inherit' })
+execFileSync('bash', ['-c', 'playwright-cli open about:blank >/dev/null && playwright-cli run-code --filename=.playwright-cli/live.generated.js; playwright-cli close >/dev/null'], { stdio: 'inherit' })

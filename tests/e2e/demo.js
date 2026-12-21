@@ -5,7 +5,7 @@
 async outer => {
   const url = 'https://trace-trainer.vercel.app/';
   const size = { width: 1280, height: 720 };
-  const context = await outer.context().browser().newContext({ viewport: size, recordVideo: { dir: 'demo/frames', size } });
+  const context = await outer.context().browser().newContext({ viewport: size, recordVideo: { dir: 'demo/frames', size }, bypassCSP: true }); // only so the recording can draw captions
   const page = await context.newPage();
   await page.goto(url);
   await page.evaluate(() => localStorage.clear());

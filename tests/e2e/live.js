@@ -69,6 +69,7 @@ async page => {
   await page.getByRole('button', { name: /continue/ }).click();
     for (const step of first.steps.slice(at + 1)) await answer(first, step.answer);
     const offered = await page.getByRole('button', { name: /^Retest:/ }).textContent();
+    await page.waitForTimeout(450);
     await page.getByRole('button', { name: /^Retest:/ }).click();
     const second = snippets[Number(await page.locator('#snippet').inputValue())];
     const catches = second.steps.findIndex(s => s.predictions['while-runs-first']);
