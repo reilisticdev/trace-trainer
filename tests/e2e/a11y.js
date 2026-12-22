@@ -63,6 +63,7 @@ async page => {
   if (teachersFocus !== 'H1') lostFocus++;
   await page.getByRole('link', { name: 'Back to the app' }).click();
   await page.locator('#snippet').waitFor();
+  if (await page.evaluate(() => document.activeElement?.id) !== 'snippet') lostFocus++;
 
   await page.evaluate(() => localStorage.clear());
   await page.reload();
@@ -83,6 +84,10 @@ async page => {
   await num('10'); await click(2); await num('1'); await click(3); await num('2');
   await click(5); await num('11'); await axe('check again');
   await click(5); await num('11'); await axe('follow-up question');
+  // Looking at the teacher page must not lose an open question.
+  await page.getByRole('link', { name: /^For teachers/ }).click();
+  await page.getByRole('heading', { level: 1, name: /^Five wrong ideas/ }).waitFor();
+  await page.goBack();
   await page.getByRole('button', { name: '15', exact: true }).click(); await axe('follow-up answered');
   await page.waitForTimeout(450);
   await page.getByRole('button', { name: /continue/ }).click();

@@ -67,9 +67,10 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
   const belief = beliefs.find((b) => b.id === session.stopped?.belief)
   const runs = belief && watched !== null ? split(snippet, belief.id) : null
   const owner = example ? 'Their idea' : 'Your idea'
-  const lastRow = rows.at(-1)
-  const lastColumn = lastRow && lastRow.next !== 'end' ? snippet.columns.find((c) => c.id === snippet.lineColumn[lastRow.next as number]) : undefined
-  const last = lastRow && lastColumn && `line ${lastRow.next}, ${lastColumn.label.replace(' ?', '')} is ${lastRow.value}`
+  const values = snippet.columns.flatMap((c) => {
+    const row = rows.findLast((r) => r.next !== 'end' && snippet.lineColumn[r.next] === c.id)
+    return row && c.kind !== 'boolean' && c.id !== 'out' ? [{ label: c.label, value: row.value, latest: row === rows.at(-1) }] : []
+  })
   const column = typeof line === 'number' ? snippet.columns.find((c) => c.id === snippet.lineColumn[line]) : undefined
 
   // Ideas from earlier that this trace has now got right, and when.
@@ -122,7 +123,8 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
         // Stepping through a run is meant to be quick, and can be undone.
         const rapid = (e.target as Element).closest('[data-rapid]')
         if (!rapid && e.timeStamp - time < 400 && Math.hypot(e.clientX - x, e.clientY - y) < 30) e.stopPropagation()
-        else lastTap = { time: e.timeStamp, x: e.clientX, y: e.clientY }
+        // Blocked taps count too, so tapping on and on cannot get through.
+        lastTap = { time: e.timeStamp, x: e.clientX, y: e.clientY }
       }}
       onKeyDownCapture={(e) => {
         if (e.key === 'Enter' && e.repeat) e.preventDefault()
@@ -133,7 +135,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
         {trace.index === 0 && !trace.recheck && !example && (
           <div className="pb-3">
             <p className="font-bold">Be the computer. Tap the line that runs next, then give its result.</p>
-            <p className="text-pretty">Stuck? The app looks for the idea behind the mistake, then runs that idea beside Delphi.</p>
+            <p className="text-pretty">If the app can name the idea behind a mistake, you can watch it run beside Delphi.</p>
             {hasExample && (
               <button type="button" className="mt-2 min-h-11 rounded border-2 border-pen px-4 font-bold text-pen hover:bg-shade" onClick={() => showExample(true)}>
                 Try an example mistake
@@ -174,9 +176,14 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
               <strong className="text-pass"><Icon name="tick" /> Retest passed.</strong> Earlier it looked as if you thought {passed.ideas.join(', and ')}. This time you didn’t.
             </p>
           )}
-          {/* On a phone the table is below the code, so repeat the row just added. */}
-          {step && !session.stopped && !session.recheck && last && (
-            <p className="pb-1 text-sm text-pen md:hidden">Row added: {last}</p>
+          {/* On a phone the table is below the code, so repeat the latest value in each column. */}
+          {step && !session.stopped && values.length > 0 && (
+            <p className="pb-1 text-sm md:hidden">
+              Your table now:{' '}
+              {values.map(({ label, value, latest }, i) => (
+                <span key={label} className={latest ? 'font-bold text-pen' : ''}>{label} {value}{i < values.length - 1 && ', '}</span>
+              ))}
+            </p>
           )}
           {!step ? (
             <div>

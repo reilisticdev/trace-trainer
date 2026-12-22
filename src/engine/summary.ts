@@ -7,8 +7,8 @@ export function summary(beliefs: Belief[], named: string[], queue: Retest[], fin
     .filter((b) => named.includes(b.id))
     .map((b) =>
       queue.some((r) => r.belief === b.id)
-        ? `- May think: ${b.name}. Not checked again yet.`
+        ? `- May think: ${b.name}. Still to be retested on another snippet.`
         : `- Earlier seemed to think: ${b.name}. Got it right once since, on another snippet.`,
     )
-  return ['Trace trainer summary', `Snippets finished: ${finished} of ${total}`, ...lines, 'This is not a mark, and the app can be wrong.'].join('\n')
+  return ['Trace trainer summary', `Snippets finished: ${finished} of ${total}`, ...lines, 'Only ideas the app could name are listed. This is not a mark, and the app can be wrong.'].join('\n')
 }

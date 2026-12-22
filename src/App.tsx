@@ -37,7 +37,19 @@ export function App() {
     addEventListener('hashchange', update)
     return () => removeEventListener('hashchange', update)
   }, [])
-  return hash === '#teachers' ? <Teachers snippets={snippets} beliefs={beliefs} /> : <Trainer />
+  const teachers = hash === '#teachers'
+  const was = useRef(teachers)
+  useEffect(() => {
+    if (was.current && !teachers) document.getElementById('snippet')?.focus()
+    was.current = teachers
+  }, [teachers])
+  return (
+    <>
+      {teachers && <Teachers snippets={snippets} beliefs={beliefs} />}
+      {/* Hidden, not removed, so a half-finished answer is still there on the way back. */}
+      <div hidden={teachers}><Trainer /></div>
+    </>
+  )
 }
 
 function Trainer() {
@@ -74,7 +86,7 @@ function Trainer() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 pt-3 xl:max-w-7xl">
+    <main className="group mx-auto max-w-5xl px-4 pt-3 xl:max-w-7xl">
       <header className="flex flex-wrap items-center gap-x-8 gap-y-2 border-b-2 border-ink pb-3">
         <h1 className="text-xl font-bold">Trace trainer</h1>
         <div className="grow basis-72">
@@ -83,14 +95,14 @@ function Trainer() {
       </header>
       <h2 id="snippet" tabIndex={-1} className="pt-3 pb-1 text-2xl font-bold">{snippet.title}</h2>
       {waiting > 0 && (
-        <p className="pb-2 text-sm">
+        <p className="pb-2 text-sm group-has-[[data-mark]]:hidden">
           To check again: {waiting} {waiting === 1 ? 'idea' : 'ideas'}{retest !== null && `, next on snippet ${retest + 1}`}.
         </p>
       )}
       <Tracer
         key={snippet.id}
         snippet={snippet}
-        nextLabel={retest === null ? 'Next snippet' : `Retest: ${snippets[retest].title.toLowerCase()}`}
+        nextLabel={retest === null ? 'Next snippet' : `Retest: snippet ${retest + 1}`}
         onNext={() => moveOn(retest ?? (index + 1) % snippets.length)}
         saved={progress.current[snippet.id]}
         onSave={(p) => {

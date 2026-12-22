@@ -42,13 +42,20 @@ async outer => {
       for (let n = 0; n < 40 && (await button('Next step').count()); n++) { await button('Next step').click(); steps++; await look(); }
       const shown = await page.locator('[data-panel] dd').filter({ hasText: 'Printed:' }).allInnerTexts();
       const { shown: idea, ends } = snippet.wouldPrint[id];
-      const want = [idea.join(', ') || 'nothing yet', snippet.prints.join(', ')].map(t => `Printed: ${t}`);
+      const want = [idea.join(', ') || 'nothing', snippet.prints.join(', ')].map(t => `Printed: ${t}`);
       if (shown.map(t => t.replace(/\s+/g, ' ').trim()).join('|') !== want.join('|')) wrong.push(`${snippet.id} ${id}: ${shown} not ${want}`);
       if (!ends && !(await page.getByText('The idea never does.').count())) wrong.push(`${snippet.id} ${id}: does not say it never ends`);
       // A double tap on the last step must not skip the ending, and focus must never be lost.
       await button('Back').click();
       await page.waitForTimeout(450);
-      await button('Next step').dblclick();
+      const spot = await button('Next step').boundingBox();
+      // Someone who keeps on tapping the same spot must not skip it either. Sent inside the page, so a busy computer cannot stretch the gaps.
+      await page.evaluate(async ([x, y]) => {
+        for (let tap = 0; tap < 5; tap++) {
+          document.elementFromPoint(x, y).dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1, clientX: x, clientY: y }));
+          await new Promise(r => setTimeout(r, 150));
+        }
+      }, [spot.x + spot.width / 2, spot.y + spot.height / 2]);
       if (!(await button('Finish watching').count())) wrong.push(`${snippet.id} ${id}: a double tap skipped the ending`);
       await page.waitForTimeout(450);
       while (await button('Back').isEnabled()) await button('Back').click();

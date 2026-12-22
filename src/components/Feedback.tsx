@@ -60,7 +60,7 @@ export function Feedback({ snippet, step, belief, skippedCondition, example, pic
   return (
     <div>
       <p id="verdict" className="font-bold text-marker">
-        {example ? 'Example: a learner gave this wrong answer twice.' : 'Not quite. Try this short one.'}
+        {example ? 'Example: a learner gave this wrong answer twice.' : picked === null ? 'Not quite. Try this short one.' : 'Not quite.'}
       </p>
       {example && (
         <p>

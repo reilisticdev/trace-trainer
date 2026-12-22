@@ -11,9 +11,9 @@ it('separates ideas still waiting from ideas passed since, and leaves out the re
     [
       'Trace trainer summary',
       'Snippets finished: 3 of 6',
-      '- May think: a while loop always runs at least once. Not checked again yet.',
+      '- May think: a while loop always runs at least once. Still to be retested on another snippet.',
       '- Earlier seemed to think: DIV and MOD are the other way round. Got it right once since, on another snippet.',
-      'This is not a mark, and the app can be wrong.',
+      'Only ideas the app could name are listed. This is not a mark, and the app can be wrong.',
     ].join('\n'),
   )
 })

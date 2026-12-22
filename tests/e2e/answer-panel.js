@@ -81,6 +81,7 @@ async page => {
     await page.addStyleTag({ content: 'html { font-size: 32px }' });
     await look(`${size} complete`);
     await button('Show a summary for my teacher').click(); await look(`${size} summary`);
+    if (await page.evaluate(() => document.activeElement?.id) !== 'summary') result.cutOff.push(`${size} summary: focus lost`);
   }
   const ok = result.undoneByButton === 1 && result.undoneByLine === 1 && result.focusKept === '3' && result.emptyRefused && result.spacesRefused && result.cutOff.length === 0;
   return { ok, ...result };

@@ -45,7 +45,7 @@
     "id": "while-runs-first",
     "name": "a while loop always runs at least once",
     "explanation": "A while loop tests its condition first. If that is False at the start, the body never runs. A repeat … until loop is the one that always runs at least once.",
-    "why": "Delphi checks the condition first. It is False, so the loop body is skipped.",
+    "why": "Delphi checks the condition first. It will be False, so the loop body is skipped.",
     "probe": {
       "code": [
         "iSum := 10;",
@@ -87,7 +87,7 @@
     "id": "copy-end-position",
     "name": "the third number in copy is where to stop",
     "explanation": "In copy(s, start, count), the third number is how many characters to take, beginning at start. Positions begin at 1.",
-    "why": "The idea stops at that position. Delphi takes that many characters.",
+    "why": "The idea stops at position 4. Delphi takes 4 characters.",
     "probe": {
       "code": [
         "sWord := 'ORANGE';",
