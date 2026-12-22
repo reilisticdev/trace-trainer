@@ -7,6 +7,9 @@
   --color-pen: #1d4ed8;
   --color-marker: #b3121d;
   --color-highlight: #ffe66d;
+  /* Finished, or a retest passed. Always with a tick. */
+  --color-pass: #166534;
+  --color-pass-shade: #e3f5e8;
   --color-rule: #9aa7ba;
   --color-shade: #eef2f8;
   /* Borders of things you can use: at least 3:1 against the page. */
@@ -33,6 +36,11 @@ html {
   }
 }
 
+/* The red margin of an exam book, between the line numbers and the code. */
+.margin-line {
+  background: linear-gradient(to right, transparent 1.9375rem, #f0b8bd 1.9375rem 2.0625rem, transparent 2.0625rem);
+}
+
 body {
   background: var(--color-page);
   color: var(--color-ink);
@@ -52,4 +60,36 @@ body {
 button {
   touch-action: manipulation;
   cursor: pointer;
+}
+
+/* Motion only shows what has just changed: a row written in, a mistake circled. */
+@media (prefers-reduced-motion: no-preference) {
+  .new-row {
+    animation: write 220ms ease-out;
+  }
+
+  .circled {
+    animation: circle 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  button {
+    transition: background-color 120ms, border-color 120ms, color 120ms;
+  }
+
+  button:active:enabled {
+    transform: translateY(1px);
+  }
+}
+
+@keyframes write {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes circle {
+  from {
+    opacity: 0;
+    transform: scale(1.6);
+  }
 }

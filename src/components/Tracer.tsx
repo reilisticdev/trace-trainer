@@ -2,9 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnswerBar } from './AnswerBar.tsx'
 import { CodeBlock } from './CodeBlock.tsx'
 import { Feedback } from './Feedback.tsx'
+import { Icon } from './Icon.tsx'
+import { RunTable } from './RunTable.tsx'
+import { SplitRun } from './SplitRun.tsx'
 import { TraceTable } from './TraceTable.tsx'
 import beliefsJson from '../data/beliefs.json'
 import { carryOn, exampleMistake, start, submit, type Session } from '../engine/session.ts'
+import { split } from '../engine/split.ts'
 import type { Belief, Entry, Line, Snippet, Step } from '../engine/types.ts'
 
 const beliefs = beliefsJson as Belief[]
@@ -46,6 +50,8 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
   const [stops, setStops] = useState(saved?.stops ?? 0)
   const [picked, setPicked] = useState(saved?.picked ?? null)
   const [examplePicked, setExamplePicked] = useState<number | null>(null)
+  // The row being watched while the idea runs beside Delphi.
+  const [watched, setWatched] = useState<number | null>(null)
   useEffect(() => {
     onSave({ session: trace, stops, picked })
   }, [trace, stops, picked])
@@ -56,6 +62,8 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
   const shown = session.optional && !step ? [...rows.slice(0, -1), session.optional, ...rows.slice(-1)] : rows
   const said = (e: Entry) => (e.next === 'end' ? 'the program ends' : `line ${e.next} gives ${e.value}`)
   const belief = beliefs.find((b) => b.id === session.stopped?.belief)
+  const runs = belief && watched !== null ? split(snippet, belief.id) : null
+  const owner = example ? 'Their idea' : 'Your idea'
   const lastRow = rows.at(-1)
   const lastColumn = lastRow && lastRow.next !== 'end' ? snippet.columns.find((c) => c.id === snippet.lineColumn[lastRow.next as number]) : undefined
   const last = lastRow && lastColumn && `line ${lastRow.next}, ${lastColumn.label.replace(' ?', '')} is ${lastRow.value}`
@@ -75,6 +83,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
   function showExample(on: boolean) {
     setExample(on)
     setExamplePicked(null)
+    setWatched(null)
     setLine(null)
     setAttempt(attempt + 1)
   }
@@ -102,29 +111,42 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
       onClickCapture={(e) => {
         if (e.detail === 0) return // from the keyboard
         const { time, x, y } = lastTap
-        if (e.timeStamp - time < 400 && Math.hypot(e.clientX - x, e.clientY - y) < 30) e.stopPropagation()
+        // Stepping through a run is meant to be quick, and can be undone.
+        const rapid = (e.target as Element).closest('[data-rapid]')
+        if (!rapid && e.timeStamp - time < 400 && Math.hypot(e.clientX - x, e.clientY - y) < 30) e.stopPropagation()
         else lastTap = { time: e.timeStamp, x: e.clientX, y: e.clientY }
       }}
       onKeyDownCapture={(e) => {
         if (e.key === 'Enter' && e.repeat) e.preventDefault()
       }}
-      className="pb-[80vh] md:grid md:grid-cols-2 md:grid-rows-[auto_1fr] md:items-start md:gap-x-8 md:pb-12">
-      <section className="md:row-span-2">
-        {hasExample && !example && (
-          <button type="button" className="mb-2 min-h-11 rounded border-2 border-pen px-4 font-bold text-pen hover:bg-shade" onClick={() => showExample(true)}>
-            Try an example mistake
-          </button>
+      className="pb-[80vh] md:grid md:grid-cols-2 md:grid-rows-[auto_1fr] md:items-start md:gap-x-8 md:pb-12 xl:grid-cols-[1.25fr_1fr_1.05fr] xl:grid-rows-none">
+      <section className="md:row-span-2 xl:row-span-1">
+        {/* Only needed before the first row, so the code gets the space after that. */}
+        {trace.index === 0 && !trace.recheck && !example && (
+          <div className="pb-3">
+            <p className="font-bold">Be the computer. Tap the line that runs next, then say what it changes.</p>
+            <p className="text-pretty">Give the same wrong answer twice and the app looks for the idea behind it. Then you can watch that idea run beside Delphi.</p>
+            {hasExample && (
+              <button type="button" className="mt-2 min-h-11 rounded border-2 border-pen px-4 font-bold text-pen hover:bg-shade" onClick={() => showExample(true)}>
+                Try an example mistake
+              </button>
+            )}
+          </div>
         )}
         <CodeBlock
           code={snippet.code}
-          current={current}
+          current={runs ? null : current}
           chosen={line}
+          marks={runs && watched !== null ? [
+            { name: owner, at: runs.rows[watched].idea.line, idea: true },
+            { name: 'Delphi', at: runs.rows[watched].real.line, idea: false },
+          ] : undefined}
           onChoose={step && !session.stopped ? (n) => setLine(n === line ? null : n) : undefined}
         />
       </section>
 
-      <section className="pt-4 md:col-start-2 md:row-start-2">
-        <TraceTable snippet={snippet} title={example ? 'Example trace table' : 'Your trace table'} rows={shown} wrong={session.stopped?.entry} />
+      <section className="pt-4 md:col-start-2 md:row-start-2 xl:col-start-3 xl:row-start-1 xl:pt-0">
+        {runs && watched !== null ? <RunTable rows={runs.rows.slice(0, watched + 1)} owner={owner} /> : <TraceTable snippet={snippet} title={example ? 'Example trace table' : 'Your trace table'} rows={shown} wrong={session.stopped?.entry} />}
       </section>
 
       <div
@@ -134,14 +156,14 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
         role="region"
         aria-label="Your answer"
         aria-describedby={session.stopped || !step ? 'verdict' : undefined}
-        className="fixed inset-x-0 bottom-0 max-h-[75vh] overflow-y-auto overscroll-contain border-t-2 border-ink bg-page px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:static md:col-start-2 md:row-start-1 md:max-h-none md:rounded md:border-2 md:pb-4">
+        className="fixed inset-x-0 bottom-0 max-h-[75vh] overflow-y-auto overscroll-contain border-t-2 border-ink bg-page px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:static md:col-start-2 md:row-start-1 md:max-h-none md:rounded md:border-2 md:pb-4 xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)] xl:overflow-y-auto">
         <div className="mx-auto max-w-xl wrap-break-word">
           <p role="status" className="font-bold text-marker">
             {session.recheck && !session.stopped && `Not right yet: you said ${said(session.recheck)}. Try that step again.`}
           </p>
           {passed.ideas.length > 0 && (passed.attempt === attempt || !step) && (
-            <p role="status" className="pb-2">
-              <strong>Retest passed.</strong> Earlier it looked as if you thought {passed.ideas.join(', and ')}. This time you didn’t.
+            <p role="status" className="mb-2 rounded border-l-4 border-pass bg-pass-shade px-3 py-2">
+              <strong className="text-pass"><Icon name="tick" /> Retest passed.</strong> Earlier it looked as if you thought {passed.ideas.join(', and ')}. This time you didn’t.
             </p>
           )}
           {/* On a phone the table is below the code, so repeat the row just added. */}
@@ -150,7 +172,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
           )}
           {!step ? (
             <div>
-              <p id="verdict" className="pb-2 font-bold">Trace complete. {stops === 0 ? 'No mistakes stopped you.' : `You were stopped ${stops} ${stops === 1 ? 'time' : 'times'}.`}</p>
+              <p id="verdict" className="pb-2 text-lg font-bold"><Icon name="tick" className="text-pass" /> Trace complete. {stops === 0 ? 'No mistakes stopped you.' : `You were stopped ${stops} ${stops === 1 ? 'time' : 'times'}.`}</p>
               {session.optional && <p className="pb-2">Your last for row is fine. Delphi leaves that value undefined, so it is optional.</p>}
               <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-3">
                 <button type="button" className="min-h-11 rounded border-2 border-pen px-3 py-2 leading-tight font-bold text-pen hover:bg-shade" onClick={() => { setSession(start); setStops(0); setPassed({ ideas: [], attempt: -1 }); setAttempt(attempt + 1) }}>
@@ -161,6 +183,17 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
                 </button>
               </div>
             </div>
+          ) : runs && watched !== null ? (
+            <SplitRun
+              snippet={snippet}
+              rows={runs.rows}
+              at={runs.at}
+              row={watched}
+              owner={owner}
+              stoppedAt={session.index}
+              onRow={setWatched}
+              onClose={() => setWatched(null)}
+            />
           ) : session.stopped ? (
             <Feedback
               key={example ? 'example' : session.index}
@@ -175,7 +208,11 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
                 setPicked(option)
                 if (belief && option === belief.probe.believer) onConfirm(belief.id)
               }}
-              continueLabel={!example ? 'Fill in the right row and continue' : trace.index > 0 ? 'Back to my trace' : 'Start my own trace'}
+              onWatch={() => {
+                if (belief) setWatched(split(snippet, belief.id).at - 1)
+                dock.current?.focus({ preventScroll: true })
+              }}
+              continueLabel={example ? 'Start my own trace' : 'Fill in the right row and continue'}
               onContinue={() => {
                 if (example) return showExample(false)
                 setSession(carryOn(session))
@@ -188,6 +225,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
               key={`${attempt}-${line}`}
               line={line}
               first={session.index === 0}
+              tips={session.index < 5 || session.recheck !== null}
               column={column}
               onSubmit={send}
               onEnd={() => send({ next: 'end' })}

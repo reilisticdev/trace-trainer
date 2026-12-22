@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { IdeaRun } from './IdeaRun.tsx'
 import { reveal } from './TraceTable.tsx'
 import type { Belief, Snippet, Step } from '../engine/types.ts'
 
@@ -13,6 +12,8 @@ interface Props {
   /** The option chosen on the short question, if any. */
   picked: number | null
   onPick: (option: number) => void
+  /** Step through the student's idea beside Delphi. */
+  onWatch: () => void
   continueLabel: string
   onContinue: () => void
 }
@@ -23,7 +24,7 @@ function describe(snippet: Snippet, { answer: entry, why }: Step) {
   return `line ${entry.next} runs, and ${column?.id === 'out' ? 'the output is' : `${column?.label.replace(' ?', '')} is`} ${entry.value}${why ? ` (${why})` : ''}.`
 }
 
-export function Feedback({ snippet, step, belief, skippedCondition, example, picked, onPick, continueLabel, onContinue }: Props) {
+export function Feedback({ snippet, step, belief, skippedCondition, example, picked, onPick, onWatch, continueLabel, onContinue }: Props) {
   const result = useRef<HTMLDivElement>(null)
   // The panel grows once answered. Bring the verdict into it, and the circled cell back above it.
   useEffect(() => {
@@ -31,8 +32,13 @@ export function Feedback({ snippet, step, belief, skippedCondition, example, pic
     result.current?.focus()
     reveal(document.querySelector('[data-wrong]'))
   }, [picked])
+  const named = belief && picked === belief.probe.believer
   const next = (
-    <button type="button" className="mt-3 min-h-11 w-full rounded bg-pen px-5 font-bold text-white hover:bg-ink" onClick={onContinue}>
+    <button
+      type="button"
+      className={`mt-3 min-h-11 w-full rounded px-5 font-bold ${named ? 'border-2 border-pen text-pen hover:bg-shade' : 'bg-pen text-white hover:bg-ink'}`}
+      onClick={onContinue}
+    >
       {continueLabel}
     </button>
   )
@@ -50,6 +56,7 @@ export function Feedback({ snippet, step, belief, skippedCondition, example, pic
   }
 
   const { probe } = belief
+  const { shown, ends } = snippet.wouldPrint[belief.id]
   return (
     <div>
       <p id="verdict" className="font-bold text-marker">
@@ -87,10 +94,17 @@ export function Feedback({ snippet, step, belief, skippedCondition, example, pic
                 : 'Not that either.'}
           </p>
           <p>{belief.explanation} The answer is {probe.options[probe.correct]}.</p>
-          {picked === probe.believer && (
-            <IdeaRun snippet={snippet} belief={belief.id} title={example ? 'That idea, run on this whole program' : 'Your idea, run on this whole program'} />
+          {named && (
+            <div className="border-l-4 border-marker bg-shade p-3">
+              <p>
+                If Delphi worked that way, this whole program would {ends ? `print ${shown.join(', ')}` : `go round for ever${shown.length ? '' : ' and print nothing'}`}.
+                It really prints {snippet.prints.join(', ')}.
+              </p>
+              <button type="button" className="mt-2 min-h-11 w-full rounded bg-pen px-3 py-2 leading-tight font-bold text-white hover:bg-ink" onClick={onWatch}>
+                {example ? 'Watch that idea run beside Delphi' : 'Watch your idea run beside Delphi'}
+              </button>
+            </div>
           )}
-          {picked === probe.believer && <p>{example ? 'In a real trace, this idea would come back on another snippet.' : 'You’ll see this idea again on another snippet.'}</p>}
           <p>The right row: {describe(snippet, step)}</p>
           {next}
         </div>

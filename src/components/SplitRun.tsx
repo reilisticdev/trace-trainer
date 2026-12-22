@@ -1,0 +1,103 @@
+import { useLayoutEffect, useRef } from 'react'
+import { agrees, printedBy, type Lane, type SplitRow } from '../engine/split.ts'
+import type { Snippet } from '../engine/types.ts'
+
+interface Props {
+  snippet: Snippet
+  rows: SplitRow[]
+  /** The first row where the runs differ. */
+  at: number
+  row: number
+  /** Whose idea it is: the student's own, or the learner's in the example. */
+  owner: string
+  /** The row the student was on when stopped. */
+  stoppedAt: number
+  onRow: (row: number) => void
+  onClose: () => void
+}
+
+/** One sentence on what is worth noticing in this row. */
+function notice(snippet: Snippet, { rows, at, row, owner }: Pick<Props, 'rows' | 'at' | 'row' | 'owner'>) {
+  const { idea, real } = rows[row]
+  const start = row === at ? 'The runs split here. ' : ''
+  if (row === rows.length - 1) return idea.state === 'loops' ? 'Delphi finishes. The idea never does.' : 'Both programs are over. Compare what they printed.'
+  if (agrees(rows[row])) return row < at ? 'So far, both runs agree.' : 'This row is the same in both.'
+  if (idea.entry && real.entry) {
+    if (snippet.lineColumn[idea.line] === 'out') return `${start}Same line, but a different answer is printed.`
+    return `${start}Same line, different value.`
+  }
+  if (idea.entry) return `${start}${owner} runs line ${idea.line}. Delphi does not.`
+  if (idea.state === 'loops') return `${owner} goes round for ever. Delphi carries on.`
+  return `${start}Delphi still runs line ${real.line}. ${owner} ${idea.state === 'over' ? 'has already ended the program' : 'does not'}.`
+}
+
+/** Controls for stepping two runs of one program: as the wrong idea has it, and as Delphi has it. */
+export function SplitRun({ snippet, rows, at, row, owner, stoppedAt, onRow, onClose }: Props) {
+  const last = rows.length - 1
+  const spots = useRef<Record<string, { x: number; y: number }>>({})
+  useLayoutEffect(() => {
+    const marks = [...document.querySelectorAll<HTMLElement>('[data-mark]')]
+    const panel = document.querySelector('[data-panel]')
+    if (!panel || !marks.length) return
+    // On a phone, keep both markers in the code above the panel.
+    const boxes = marks.map((m) => m.closest('li')!.getBoundingClientRect())
+    const floor = getComputedStyle(panel).position === 'fixed' ? panel.getBoundingClientRect().top : innerHeight
+    const top = Math.min(...boxes.map((b) => b.top))
+    const bottom = Math.max(...boxes.map((b) => b.bottom))
+    if (top < 8 || bottom > floor - 8) window.scrollBy(0, Math.min(top - 8, bottom - floor + 8))
+    // Slide each marker from the line it was on.
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+    for (const mark of marks) {
+      const box = mark.getBoundingClientRect()
+      const now = { x: box.right + scrollX, y: box.top + scrollY }
+      const was = spots.current[mark.dataset.mark!]
+      if (was && !still && (was.x !== now.x || was.y !== now.y))
+        mark.animate([{ transform: `translate(${was.x - now.x}px, ${was.y - now.y}px)` }, { transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' })
+      spots.current[mark.dataset.mark!] = now
+    }
+  }, [row])
+
+  const describe = ({ entry, state, line }: Lane) => {
+    if (state === 'over') return 'Program over'
+    if (state === 'loops') return 'Goes round for ever'
+    if (!entry) return `Waits at line ${line}`
+    const column = snippet.columns.find((c) => c.id === snippet.lineColumn[line])!
+    if (column.id === 'out') return `Prints ${entry.value}`
+    return column.kind === 'boolean' ? `${column.label.replace(' ?', '')} is ${entry.value}` : `${column.label} becomes ${entry.value}`
+  }
+  const lane = (side: 'idea' | 'real', name: string, tone: string) => {
+    const now = rows[row][side]
+    return (
+      <div className="flex flex-col overflow-hidden rounded border border-rule">
+        <dt className={`px-2 py-1 text-center font-bold text-white ${tone}`}>{name}</dt>
+        <dd className="min-h-14 grow px-2 pt-1 leading-6">
+          {now.entry && <strong>Line {now.line}. </strong>}
+          {describe(now)}
+        </dd>
+        <dd className="px-2 pb-1 text-sm">
+          Printed: <strong>{printedBy(snippet, rows.slice(0, row + 1).map((r) => r[side])).join(', ') || 'nothing yet'}</strong>
+        </dd>
+      </div>
+    )
+  }
+  const button = 'min-h-11 rounded border-2 border-pen px-3 py-2 leading-tight font-bold text-pen enabled:hover:bg-shade disabled:border-rule disabled:text-control'
+  return (
+    <div data-rapid>
+      <div role="status">
+        <p id="verdict" className="font-bold">{notice(snippet, { rows, at, row, owner })}</p>
+        {row === at && stoppedAt > at && <p>You were stopped on a later row. Used from the start, the idea already goes wrong here.</p>}
+        <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2 pt-2">
+          {lane('idea', owner, 'bg-marker')}
+          {lane('real', 'Delphi', 'bg-pen')}
+        </dl>
+      </div>
+      <div className="flex flex-wrap gap-2 pt-3">
+        <button type="button" className={button} disabled={row === 0} onClick={() => onRow(row - 1)}>Back</button>
+        <button type="button" className="min-h-11 grow rounded bg-pen px-3 py-2 leading-tight font-bold text-white hover:bg-ink" onClick={() => (row === last ? onClose() : onRow(row + 1))}>
+          {row === last ? 'Done' : 'Next step'}
+        </button>
+        <button type="button" className={button} disabled={row === last} onClick={() => onRow(last)}>To the end</button>
+      </div>
+    </div>
+  )
+}

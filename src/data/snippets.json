@@ -116,6 +116,59 @@
           "10",
           "12"
         ],
+        "rows": [
+          {
+            "next": 1,
+            "value": "10"
+          },
+          {
+            "next": 2,
+            "value": "1"
+          },
+          {
+            "next": 3,
+            "value": "2"
+          },
+          {
+            "next": 4,
+            "value": "False"
+          },
+          {
+            "next": 7,
+            "value": "10"
+          },
+          {
+            "next": 2,
+            "value": "2"
+          },
+          {
+            "next": 3,
+            "value": "2"
+          },
+          {
+            "next": 4,
+            "value": "True"
+          },
+          {
+            "next": 5,
+            "value": "12"
+          },
+          {
+            "next": 6,
+            "value": "3"
+          },
+          {
+            "next": 4,
+            "value": "False"
+          },
+          {
+            "next": 7,
+            "value": "12"
+          },
+          {
+            "next": "end"
+          }
+        ],
         "ends": true
       },
       "reset-each-pass": {
@@ -124,6 +177,99 @@
           "12",
           "16"
         ],
+        "rows": [
+          {
+            "next": 1,
+            "value": "10"
+          },
+          {
+            "next": 2,
+            "value": "1"
+          },
+          {
+            "next": 3,
+            "value": "2"
+          },
+          {
+            "next": 4,
+            "value": "False"
+          },
+          {
+            "next": 7,
+            "value": "10"
+          },
+          {
+            "next": 2,
+            "value": "2"
+          },
+          {
+            "next": 3,
+            "value": "2"
+          },
+          {
+            "next": 4,
+            "value": "True"
+          },
+          {
+            "next": 5,
+            "value": "12"
+          },
+          {
+            "next": 6,
+            "value": "3"
+          },
+          {
+            "next": 4,
+            "value": "False"
+          },
+          {
+            "next": 7,
+            "value": "12"
+          },
+          {
+            "next": 2,
+            "value": "3"
+          },
+          {
+            "next": 3,
+            "value": "2"
+          },
+          {
+            "next": 4,
+            "value": "True"
+          },
+          {
+            "next": 5,
+            "value": "13"
+          },
+          {
+            "next": 6,
+            "value": "3"
+          },
+          {
+            "next": 4,
+            "value": "True"
+          },
+          {
+            "next": 5,
+            "value": "16"
+          },
+          {
+            "next": 6,
+            "value": "4"
+          },
+          {
+            "next": 4,
+            "value": "False"
+          },
+          {
+            "next": 7,
+            "value": "16"
+          },
+          {
+            "next": "end"
+          }
+        ],
         "ends": true
       },
       "while-runs-first": {
@@ -131,6 +277,107 @@
           "11",
           "13",
           "19"
+        ],
+        "rows": [
+          {
+            "next": 1,
+            "value": "10"
+          },
+          {
+            "next": 2,
+            "value": "1"
+          },
+          {
+            "next": 3,
+            "value": "2"
+          },
+          {
+            "next": 5,
+            "value": "11"
+          },
+          {
+            "next": 6,
+            "value": "3"
+          },
+          {
+            "next": 4,
+            "value": "False"
+          },
+          {
+            "next": 7,
+            "value": "11"
+          },
+          {
+            "next": 2,
+            "value": "2"
+          },
+          {
+            "next": 3,
+            "value": "2"
+          },
+          {
+            "next": 4,
+            "value": "True"
+          },
+          {
+            "next": 5,
+            "value": "13"
+          },
+          {
+            "next": 6,
+            "value": "3"
+          },
+          {
+            "next": 4,
+            "value": "False"
+          },
+          {
+            "next": 7,
+            "value": "13"
+          },
+          {
+            "next": 2,
+            "value": "3"
+          },
+          {
+            "next": 3,
+            "value": "2"
+          },
+          {
+            "next": 4,
+            "value": "True"
+          },
+          {
+            "next": 5,
+            "value": "16"
+          },
+          {
+            "next": 6,
+            "value": "3"
+          },
+          {
+            "next": 4,
+            "value": "True"
+          },
+          {
+            "next": 5,
+            "value": "19"
+          },
+          {
+            "next": 6,
+            "value": "4"
+          },
+          {
+            "next": 4,
+            "value": "False"
+          },
+          {
+            "next": 7,
+            "value": "19"
+          },
+          {
+            "next": "end"
+          }
         ],
         "ends": true
       }
@@ -950,6 +1197,40 @@
     "wouldPrint": {
       "div-mod-swapped": {
         "shown": [],
+        "rows": [
+          {
+            "next": 1,
+            "value": "472"
+          },
+          {
+            "next": 2,
+            "value": "0"
+          },
+          {
+            "next": 3,
+            "value": "True"
+          },
+          {
+            "next": 4,
+            "value": "47"
+          },
+          {
+            "next": 5,
+            "value": "2"
+          },
+          {
+            "next": 3,
+            "value": "True"
+          },
+          {
+            "next": 4,
+            "value": "47"
+          },
+          {
+            "next": 5,
+            "value": "2"
+          }
+        ],
         "ends": false
       }
     },
@@ -1417,6 +1698,47 @@
           "4",
           "7"
         ],
+        "rows": [
+          {
+            "next": 1,
+            "value": "0"
+          },
+          {
+            "next": 2,
+            "value": "1"
+          },
+          {
+            "next": 3,
+            "value": "14"
+          },
+          {
+            "next": 4,
+            "value": "4"
+          },
+          {
+            "next": 5,
+            "value": "4"
+          },
+          {
+            "next": 2,
+            "value": "2"
+          },
+          {
+            "next": 3,
+            "value": "28"
+          },
+          {
+            "next": 4,
+            "value": "7"
+          },
+          {
+            "next": 5,
+            "value": "7"
+          },
+          {
+            "next": "end"
+          }
+        ],
         "ends": true
       },
       "div-mod-swapped": {
@@ -1424,6 +1746,63 @@
           "2",
           "7",
           "15"
+        ],
+        "rows": [
+          {
+            "next": 1,
+            "value": "0"
+          },
+          {
+            "next": 2,
+            "value": "1"
+          },
+          {
+            "next": 3,
+            "value": "14"
+          },
+          {
+            "next": 4,
+            "value": "2"
+          },
+          {
+            "next": 5,
+            "value": "2"
+          },
+          {
+            "next": 2,
+            "value": "2"
+          },
+          {
+            "next": 3,
+            "value": "28"
+          },
+          {
+            "next": 4,
+            "value": "7"
+          },
+          {
+            "next": 5,
+            "value": "7"
+          },
+          {
+            "next": 2,
+            "value": "3"
+          },
+          {
+            "next": 3,
+            "value": "42"
+          },
+          {
+            "next": 4,
+            "value": "15"
+          },
+          {
+            "next": 5,
+            "value": "15"
+          },
+          {
+            "next": "end"
+          }
         ],
         "ends": true
       }
@@ -2025,6 +2404,35 @@
         "shown": [
           "ETT"
         ],
+        "rows": [
+          {
+            "next": 1,
+            "value": "PRETORIA"
+          },
+          {
+            "next": 2,
+            "value": "ET"
+          },
+          {
+            "next": 3,
+            "value": "T"
+          },
+          {
+            "next": 4,
+            "value": "ETT"
+          },
+          {
+            "next": 5,
+            "value": "3"
+          },
+          {
+            "next": 6,
+            "value": "ETT"
+          },
+          {
+            "next": "end"
+          }
+        ],
         "ends": true
       }
     },
@@ -2299,6 +2707,47 @@
           "-CO",
           "-COOD"
         ],
+        "rows": [
+          {
+            "next": 1,
+            "value": "CODING"
+          },
+          {
+            "next": 2,
+            "value": "DING"
+          },
+          {
+            "next": 3,
+            "value": "-"
+          },
+          {
+            "next": 4,
+            "value": "1"
+          },
+          {
+            "next": 5,
+            "value": "-CO"
+          },
+          {
+            "next": 6,
+            "value": "-CO"
+          },
+          {
+            "next": 4,
+            "value": "2"
+          },
+          {
+            "next": 5,
+            "value": "-COOD"
+          },
+          {
+            "next": 6,
+            "value": "-COOD"
+          },
+          {
+            "next": "end"
+          }
+        ],
         "ends": true
       },
       "reset-each-pass": {
@@ -2308,6 +2757,59 @@
           "-OD",
           "-DI"
         ],
+        "rows": [
+          {
+            "next": 1,
+            "value": "CODING"
+          },
+          {
+            "next": 2,
+            "value": "DING"
+          },
+          {
+            "next": 3,
+            "value": "-"
+          },
+          {
+            "next": 4,
+            "value": "1"
+          },
+          {
+            "next": 5,
+            "value": "-CO"
+          },
+          {
+            "next": 6,
+            "value": "-CO"
+          },
+          {
+            "next": 4,
+            "value": "2"
+          },
+          {
+            "next": 5,
+            "value": "-OD"
+          },
+          {
+            "next": 6,
+            "value": "-OD"
+          },
+          {
+            "next": 4,
+            "value": "3"
+          },
+          {
+            "next": 5,
+            "value": "-DI"
+          },
+          {
+            "next": 6,
+            "value": "-DI"
+          },
+          {
+            "next": "end"
+          }
+        ],
         "ends": true
       },
       "copy-end-position": {
@@ -2316,6 +2818,59 @@
           "-CO",
           "-COO",
           "-COO"
+        ],
+        "rows": [
+          {
+            "next": 1,
+            "value": "CODING"
+          },
+          {
+            "next": 2,
+            "value": "DI"
+          },
+          {
+            "next": 3,
+            "value": "-"
+          },
+          {
+            "next": 4,
+            "value": "1"
+          },
+          {
+            "next": 5,
+            "value": "-CO"
+          },
+          {
+            "next": 6,
+            "value": "-CO"
+          },
+          {
+            "next": 4,
+            "value": "2"
+          },
+          {
+            "next": 5,
+            "value": "-COO"
+          },
+          {
+            "next": 6,
+            "value": "-COO"
+          },
+          {
+            "next": 4,
+            "value": "3"
+          },
+          {
+            "next": 5,
+            "value": "-COO"
+          },
+          {
+            "next": 6,
+            "value": "-COO"
+          },
+          {
+            "next": "end"
+          }
         ],
         "ends": true
       }
@@ -2905,12 +3460,110 @@
           "2",
           "0"
         ],
+        "rows": [
+          {
+            "next": 1,
+            "value": "20"
+          },
+          {
+            "next": 2,
+            "value": "0"
+          },
+          {
+            "next": 3,
+            "value": "True"
+          },
+          {
+            "next": 4,
+            "value": "6"
+          },
+          {
+            "next": 5,
+            "value": "1"
+          },
+          {
+            "next": 3,
+            "value": "True"
+          },
+          {
+            "next": 4,
+            "value": "2"
+          },
+          {
+            "next": 5,
+            "value": "2"
+          },
+          {
+            "next": 3,
+            "value": "False"
+          },
+          {
+            "next": 6,
+            "value": "2"
+          },
+          {
+            "next": 8,
+            "value": "0"
+          },
+          {
+            "next": 7,
+            "value": "False"
+          },
+          {
+            "next": 9,
+            "value": "0"
+          },
+          {
+            "next": "end"
+          }
+        ],
         "ends": true
       },
       "div-mod-swapped": {
         "shown": [
           "1",
           "2"
+        ],
+        "rows": [
+          {
+            "next": 1,
+            "value": "20"
+          },
+          {
+            "next": 2,
+            "value": "0"
+          },
+          {
+            "next": 3,
+            "value": "True"
+          },
+          {
+            "next": 4,
+            "value": "2"
+          },
+          {
+            "next": 5,
+            "value": "1"
+          },
+          {
+            "next": 3,
+            "value": "False"
+          },
+          {
+            "next": 6,
+            "value": "1"
+          },
+          {
+            "next": 7,
+            "value": "False"
+          },
+          {
+            "next": 9,
+            "value": "2"
+          },
+          {
+            "next": "end"
+          }
         ],
         "ends": true
       }

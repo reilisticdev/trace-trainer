@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { SnippetNav } from './components/SnippetNav.tsx'
 import { Tracer, type Progress } from './components/Tracer.tsx'
 import snippetsJson from './data/snippets.json'
 import beliefsJson from './data/beliefs.json'
@@ -34,6 +35,8 @@ export function App() {
 
   // Kept across snippets and reloads, so a wrong tap or a refresh loses nothing.
   const progress = useRef(saved.traces)
+  const finished = () => snippets.filter((s) => progress.current[s.id]?.session.index === s.steps.length).map((s) => s.id)
+  const [done, setDone] = useState(finished)
 
   function open(i: number) {
     setIndex(i)
@@ -51,23 +54,14 @@ export function App() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 pt-4">
-      <header className="pb-3">
-        <h1 className="text-2xl font-bold">Trace trainer</h1>
-        <p className="text-pretty">Tap the code line that runs next, then answer what it changes. Stuck on a step? The app tries to work out why.</p>
+    <main className="mx-auto max-w-5xl px-4 pt-3 xl:max-w-7xl">
+      <header className="flex flex-wrap items-center gap-x-8 gap-y-2 border-b-2 border-ink pb-3">
+        <h1 className="text-xl font-bold">Trace trainer</h1>
+        <div className="grow basis-72">
+          <SnippetNav snippets={snippets} open={index} done={done} retest={retest} onOpen={open} />
+        </div>
       </header>
-      <label htmlFor="snippet" className="sr-only">Snippet</label>
-      <select
-        id="snippet"
-        name="snippet"
-        value={index}
-        onChange={(e) => open(Number(e.target.value))}
-        className="mb-2 min-h-11 w-full rounded border-2 border-control bg-page px-2 text-lg font-bold text-ink md:w-80"
-      >
-        {snippets.map((s, i) => (
-          <option key={s.id} value={i}>{i + 1}. {s.title}</option>
-        ))}
-      </select>
+      <h2 id="snippet" tabIndex={-1} className="pt-3 pb-1 text-2xl font-bold">{snippet.title}</h2>
       {waiting.length > 0 && (
         <p className="pb-2 text-sm">
           To check again: {waiting.length} {waiting.length === 1 ? 'idea' : 'ideas'} from earlier, on another snippet.
@@ -81,6 +75,7 @@ export function App() {
         saved={progress.current[snippet.id]}
         onSave={(p) => {
           progress.current[snippet.id] = p
+          setDone((old) => (old.join() === finished().join() ? old : finished()))
           write(progressKey, { open: snippet.id, traces: progress.current })
         }}
         hasExample={index === 0}

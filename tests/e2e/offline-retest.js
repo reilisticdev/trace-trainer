@@ -26,7 +26,7 @@ async page => {
   const answerKept = await page.getByText('You may be thinking').count();
   await page.getByRole('button', { name: /continue/ }).click();
   const stillQueued = await page.getByText('To check again').count();
-  await page.locator('#snippet').selectOption('5');
+  await page.locator('[data-snippet="5"]').click();
   await line(1); await num('20'); await line(2); await num('0');
   await line(3); await page.getByRole('button', { name: 'True', exact: true }).click();
   for (const [l, v] of [[4, '6'], [5, '1']]) { await line(l); await num(v); }

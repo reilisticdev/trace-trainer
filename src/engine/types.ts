@@ -26,6 +26,8 @@ export interface Step {
 
 export interface Printed {
   shown: string[]
+  /** Every row it would run, each wrong value carried forward. */
+  rows: Entry[]
   /** False if it would go round for ever. */
   ends: boolean
 }

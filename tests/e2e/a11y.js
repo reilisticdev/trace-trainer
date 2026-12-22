@@ -2,6 +2,8 @@
 // Run with `pnpm test:browser a11y`.
 async page => {
   await page.setViewportSize({ width: 375, height: 740 });
+  // Colours are measured once things have settled, not halfway through fading in.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('http://localhost:5173/');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
@@ -60,6 +62,12 @@ async page => {
   await page.getByRole('button', { name: 'Try an example mistake' }).click(); await axe('example');
   await page.waitForTimeout(450);
   await page.getByRole('button', { name: '15', exact: true }).click(); await axe('example answered');
+  await page.waitForTimeout(450);
+  await page.getByRole('button', { name: 'Watch that idea run beside Delphi' }).click(); await axe('runs agree');
+  await page.getByRole('button', { name: 'Next step' }).click(); await axe('runs split');
+  await page.getByRole('button', { name: 'To the end' }).click(); await axe('runs over');
+  await page.waitForTimeout(450);
+  await page.getByRole('button', { name: 'Done' }).click();
   await page.waitForTimeout(450);
   await page.getByRole('button', { name: 'Start my own trace' }).click();
   const click = n => page.locator(`button[data-line="${n}"]`).click();

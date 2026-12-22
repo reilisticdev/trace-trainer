@@ -1,9 +1,12 @@
 import { useState } from 'react'
+import { Icon } from './Icon.tsx'
 import type { Column, Entry, Line } from '../engine/types.ts'
 
 interface Props {
   line: Line | null
   first: boolean
+  /** Tips help at the start and after a wrong try, then make room for the code. */
+  tips: boolean
   column: Column | undefined
   onSubmit: (entry: Entry) => void
   onEnd: () => void
@@ -11,10 +14,29 @@ interface Props {
   onCancel: () => void
 }
 
+/** What to do for this kind of line. It never says which line, or what the answer is. */
+const tips = {
+  start: 'Skip var and begin. The first line with a number runs first.',
+  next: 'The yellow line ran last. Where does the computer go after it?',
+  boolean: 'Put in the latest values from your table. Is it true right now?',
+  number: 'Use the latest value of each variable in your table.',
+  text: 'Count characters from 1, and use the latest values in your table.',
+  out: 'Write exactly what appears on the screen.',
+}
+
+function Tip({ id }: { id: keyof typeof tips }) {
+  return (
+    <p className="flex items-start gap-1.5 pt-2 text-sm">
+      <Icon name="tip" className="mt-px text-pen" />
+      <span><strong>Tip:</strong> {tips[id]}</span>
+    </p>
+  )
+}
+
 const primary = 'min-h-11 rounded bg-pen px-5 font-bold text-white hover:bg-ink'
 const secondary = 'min-h-11 rounded border-2 border-pen px-4 font-bold text-pen hover:bg-shade'
 
-export function AnswerBar({ line, first, column, onSubmit, onEnd, onCancel }: Props) {
+export function AnswerBar({ line, first, tips: showTips, column, onSubmit, onEnd, onCancel }: Props) {
   const [value, setValue] = useState('')
   const cancel = (
     <button type="button" className="min-h-11 rounded text-pen underline hover:bg-shade" onClick={onCancel}>
@@ -24,9 +46,12 @@ export function AnswerBar({ line, first, column, onSubmit, onEnd, onCancel }: Pr
 
   if (line === null || line === 'end' || !column) {
     return (
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="grow basis-32 font-bold">{first ? 'Start here: tap the line that runs first.' : 'Which line runs next? Tap it.'}</p>
-        <button type="button" className={secondary} onClick={onEnd}>Program ends</button>
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="grow basis-32 text-lg leading-snug font-bold">{first ? 'Start here: tap the line that runs first.' : 'Which line runs next? Tap it.'}</p>
+          <button type="button" className={secondary} onClick={onEnd}>Program ends</button>
+        </div>
+        {showTips && <Tip id={first ? 'start' : 'next'} />}
       </div>
     )
   }
@@ -35,7 +60,7 @@ export function AnswerBar({ line, first, column, onSubmit, onEnd, onCancel }: Pr
     return (
       <div role="group" aria-labelledby="ask">
         <div className="flex flex-wrap items-center justify-between gap-x-3 pb-1">
-          <p id="ask" className="font-bold">Line {line}: {column.label}</p>
+          <p id="ask" className="text-lg font-bold">Line {line}: {column.label}</p>
           {cancel}
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-3">
@@ -43,6 +68,7 @@ export function AnswerBar({ line, first, column, onSubmit, onEnd, onCancel }: Pr
             <button key={v} type="button" className={secondary} onClick={() => onSubmit({ next: line, value: v })}>{v}</button>
           ))}
         </div>
+        {showTips && <Tip id="boolean" />}
       </div>
     )
   }
@@ -55,7 +81,7 @@ export function AnswerBar({ line, first, column, onSubmit, onEnd, onCancel }: Pr
       }}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-3 pb-1">
-        <label htmlFor="value" className="font-bold">
+        <label htmlFor="value" className="text-lg font-bold">
           Line {line}: {column.id === 'out' ? 'what is shown?' : `${column.label} becomes?`}
         </label>
         {cancel}
@@ -80,6 +106,7 @@ export function AnswerBar({ line, first, column, onSubmit, onEnd, onCancel }: Pr
         />
         <button type="submit" className={primary}>Check</button>
       </div>
+      {showTips && <Tip id={column.id === 'out' ? 'out' : column.kind} />}
     </form>
   )
 }

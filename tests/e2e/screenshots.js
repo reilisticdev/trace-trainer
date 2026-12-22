@@ -23,7 +23,7 @@ async outer => {
   await tall('4-named', 500);
 
   // The app offers the retest on "Dividing down", where line 7 needs the same idea.
-  await page.locator('#snippet').selectOption('5');
+  await page.locator('[data-snippet="5"]').click();
   await line(1); await num('20'); await line(2); await num('0');
   for (const [value, steps] of [['6', '1'], ['2', '2']]) { await line(3); await bool('True'); await line(4); await num(value); await line(5); await num(steps); }
   await line(3); await bool('False'); await line(6); await num('2'); await line(7); await bool('False');

@@ -61,3 +61,16 @@ Counted as the day 1 council. Next: end of day 4.
 - Code frozen after this. Only the submission itself and factual corrections from here.
 - Reopened on 22 Dec for faults a final AI tester and engineer found: two ways to a false "Retest passed",
   a line choice that could not be undone, and text cut off at 200% size. Each fix has a browser check.
+
+## 22 Dec 2026, improvements before the deadline
+
+- Reopened again, at the entrant's request, with a week left. Work is on the `next` branch, so the submitted
+  version stays as it is until the new one is approved.
+- "Your idea, run" is now something to watch. Two markers step through the same code, one for the idea and one
+  for Delphi, from the row where they split. Rows that run the same line are lined up, so an extra or missing
+  pass shows as one run waiting. The runs are generated, and written out again by hand in `tests/runs.test.ts`.
+- Three columns on a laptop, so a circled mistake sits beside its explanation. Numbered snippets replace the
+  menu and show what is finished and what is due for a retest.
+- Tips show for the first five rows and after a wrong try, then make way for the code. After line 1, no tip says which line
+  runs, or what the answer is, since that would hide the mistake the app is looking for.
+- Research found no measured rate for these five ideas among school learners. The write-up says so.

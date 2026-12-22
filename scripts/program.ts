@@ -45,22 +45,24 @@ function exec(lines: Program['lines'], { at, v }: State, belief?: string): { ent
   return { entry: { next: n, value: show(line.value(v, belief)) }, state: { at: n, v: after } }
 }
 
-/** What the program prints from start to finish, really or as if a belief were how Delphi works. */
+/** The program from start to finish, really or as if a belief were how Delphi works. */
 function outputs(lines: Program['lines'], vars: Vars, belief?: string): Printed {
   let { at, v }: State = { at: 0, v: vars }
   const shown: string[] = []
+  const rows: Entry[] = []
   const seen = new Set<string>()
   for (;;) {
     const n = at === 0 ? 1 : lines[at].next(v, belief)
-    if (n === 'end') return { shown, ends: true }
+    if (n === 'end') return { shown, rows: [...rows, { next: n }], ends: true }
     const line = lines[n]
     const value = line.value(v, belief)
     if (line.col === 'out') shown.push(show(value))
+    rows.push({ next: n, value: show(value) })
     v = { ...v, ...line.also?.(v), ...(line.sets && { [line.sets]: value as number | string }) }
     at = n
     // The same line with the same values again means it would go round for ever.
     const state = JSON.stringify([at, v])
-    if (seen.has(state)) return { shown, ends: false }
+    if (seen.has(state)) return { shown, rows, ends: false }
     seen.add(state)
   }
 }

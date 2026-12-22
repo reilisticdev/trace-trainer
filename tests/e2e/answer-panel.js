@@ -69,6 +69,9 @@ async page => {
     await look(`${size} question`);
     await button('15').click(); await settle();
     await look(`${size} named`);
+    await button('Watch your idea run beside Delphi').click(); await settle();
+    await button('Next step').click(); await look(`${size} split`);
+    await button('To the end').click(); await look(`${size} runs over`);
     await start(width, height, true, { open: 'running-total', traces: { 'running-total': { stops: 1, session: { index: 3 } } } });
     await line(4); await look(`${size} true or false`);
     await page.evaluate(() => localStorage.setItem('trace-trainer.retests', JSON.stringify([{ belief: 'while-runs-first', from: 'running-total' }])));

@@ -1,3 +1,4 @@
+import { Icon } from './Icon.tsx'
 import type { Entry, Snippet } from '../engine/types.ts'
 
 interface Props {
@@ -18,22 +19,22 @@ export function reveal(row: Element | null) {
 export function TraceTable({ snippet, title, rows, wrong }: Props) {
   const all = [...rows.map((entry) => ({ entry, bad: false })), ...(wrong ? [{ entry: wrong, bad: true }] : [])]
   return (
-    <table className="w-full table-fixed border-collapse text-center text-sm tabular-nums">
-      <caption className="pb-1 text-left text-base font-bold">{title}</caption>
+    <table className="w-full table-fixed border-collapse text-center text-sm tabular-nums xl:text-base">
+      <caption className="pb-1 text-left text-lg font-bold">{title}</caption>
       <thead>
         <tr>
           {['Line', ...snippet.columns.map((c) => c.label)].map((label) => (
-            <th key={label} scope="col" className="border border-rule bg-shade px-0.5 py-1 align-bottom text-xs break-words">{label.replace(' ?', '\u00a0?')}</th>
+            <th key={label} scope="col" className="border border-rule bg-shade px-0.5 py-1 align-bottom text-xs break-words xl:text-sm">{label.replace(' ?', '\u00a0?')}</th>
           ))}
         </tr>
       </thead>
       <tbody className="text-pen">
         {all.map(({ entry, bad }, i) => (
-          <tr key={i} data-wrong={bad || undefined} ref={bad ? reveal : undefined} className={bad ? 'text-marker' : ''}>
+          <tr key={i} data-wrong={bad || undefined} ref={bad ? reveal : undefined} className={`new-row ${bad ? 'text-marker' : i === rows.length - 1 && !wrong ? 'bg-highlight' : ''}`}>
             <td className="border border-rule py-1">
               {bad && (
                 <>
-                  <span aria-hidden="true">✗ </span>
+                  <Icon name="cross" className="mr-1" />
                   <span className="sr-only">Wrong: </span>
                 </>
               )}
@@ -43,7 +44,7 @@ export function TraceTable({ snippet, title, rows, wrong }: Props) {
               const filled = entry.next !== 'end' && snippet.lineColumn[entry.next] === c.id
               return (
                 <td key={c.id} className="border border-rule py-1 break-words">
-                  {filled && <span className={`[overflow-wrap:anywhere] ${bad ? 'inline-block max-w-full min-w-7 rounded-[50%] border-2 border-marker px-1' : ''}`}>{entry.value}</span>}
+                  {filled && <span className={`[overflow-wrap:anywhere] ${bad ? 'circled inline-block max-w-full min-w-7 rounded-[50%] border-2 border-marker px-1' : ''}`}>{entry.value}</span>}
                 </td>
               )
             })}

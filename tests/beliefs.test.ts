@@ -81,7 +81,8 @@ const cases = snippets.flatMap((s) => s.beliefs.map((belief) => ({ s, id: s.id, 
 
 it.each(cases)('$id would print the same under $belief when written by hand', ({ s, id, belief }) => {
   const expected = byHand[id][belief]()
-  const actual: Printed = s.wouldPrint[belief]
+  const { shown, ends }: Printed = s.wouldPrint[belief]
+  const actual = { shown, ends }
   if (expected === 'never ends') expect(actual).toEqual({ shown: [], ends: false })
   else expect(actual).toEqual({ shown: expected.map(String), ends: true })
 })

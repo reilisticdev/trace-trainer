@@ -43,7 +43,7 @@ async page => {
     let overflow = 0;
     let lostFocus = 0;
     for (const [i, snippet] of snippets.entries()) {
-      await page.locator('#snippet').selectOption(String(i));
+      await page.locator(`[data-snippet=\"${i}\"]`).click();
       for (const step of snippet.steps) {
         await answer(snippet, step.answer);
         if (await page.evaluate(() => document.activeElement === document.body)) lostFocus++;
@@ -65,10 +65,10 @@ async page => {
     const exampleLeftNothing = (await page.getByText('To check again').count()) === 0 && (await page.getByText('Your first row will appear here').count()) === 1;
 
     // A reload keeps the open snippet and its rows.
-    await page.locator('#snippet').selectOption('1');
+    await page.locator('[data-snippet="1"]').click();
     for (const step of snippets[1].steps.slice(0, 5)) await answer(snippets[1], step.answer);
     await page.reload();
-    const kept = `${await page.locator('#snippet').inputValue()}:${await page.locator('tbody tr').count()}`;
+    const kept = `${await page.locator('[data-snippet][aria-current]').getAttribute('data-snippet')}:${await page.locator('tbody tr').count()}`;
 
     // Damaged storage must not break the page.
     await page.evaluate(() => { localStorage.setItem('trace-trainer.progress', '{"open":7,"traces":{"running-total":{"session":{"index":999}}}}'); localStorage.setItem('trace-trainer.retests', '[null]'); });
@@ -93,7 +93,7 @@ async page => {
     const offered = await page.getByRole('button', { name: /^Retest:/ }).textContent();
     await page.waitForTimeout(450);
     await page.getByRole('button', { name: /^Retest:/ }).click();
-    const second = snippets[Number(await page.locator('#snippet').inputValue())];
+    const second = snippets[Number(await page.locator('[data-snippet][aria-current]').getAttribute('data-snippet'))];
     const catches = second.steps.findIndex(s => s.predictions['while-runs-first']);
     for (const step of second.steps.slice(0, catches + 1)) await answer(second, step.answer);
     const cleared = (await page.getByText('To check again').count()) === 0;

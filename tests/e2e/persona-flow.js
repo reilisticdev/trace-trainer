@@ -17,7 +17,7 @@ async page => {
     for (const [i, snippet] of snippets.entries()) {
       await page.evaluate(() => localStorage.clear());
       await page.reload();
-      await page.locator('#snippet').selectOption(String(i));
+      await page.locator(`[data-snippet=\"${i}\"]`).click();
       const enter = async row => {
         if (row === 'end') { await page.waitForTimeout(450); return page.getByRole('button', { name: 'Program ends' }).click(); }
         const [line, ...rest] = row.split(' ');
