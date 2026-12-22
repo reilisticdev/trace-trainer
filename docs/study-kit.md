@@ -23,7 +23,8 @@ never count for marks.
 - **Main result:** the difference between the halves in marks out of 5 on the post-test, allowing for the pre-test.
   Reported with group sizes and a range, whatever it shows. A class of 20 to 40 can expose problems. It cannot prove a gain.
 - **Diagnosis check, before anything else:** the raters agree with at least 8 in 10 of the ideas the app named. If not, I fix
-  the diagnosis first and stop there.
+  the diagnosis first and stop there. If the app names fewer than 10 ideas in total, the check is undecided and I add
+  learners. Raters work from a recording, paused before the app responds.
 - **Also reported:** how often the app said "not sure" when the raters agreed on one of the five ideas (missed), and how many
   post-test answers were the believer's answer.
 

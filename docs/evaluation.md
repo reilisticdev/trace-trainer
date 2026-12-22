@@ -14,7 +14,7 @@
 | Does the screen agree with the engine? | `tests/e2e/persona-flow.js` plays the persona traces in the browser | Same verdict at all 16 stops |
 | Accessibility | `tests/e2e/a11y.js`: axe on 13 screen states, one keyboard-only trace | No violations; focus never lost or hidden in 23 steps |
 | Large text and wrong taps | `tests/e2e/answer-panel.js`: 200% text at 320 and 375px, an undone line choice, empty answers | Nothing cut off in the answer panel |
-| AI review (simulated) | Several rounds of AI reviewers, on the live site and on the files ([decisions](decisions.md)) | Found a wrong follow-up question, double taps counting twice, false "Retest passed" messages and layout faults, since fixed. Retests are checked by `tests/e2e/offline-retest.js` |
+| AI review (simulated) | Several rounds of AI reviewers, on the live site and on the files | Found a wrong follow-up question, double taps counting twice, false "Retest passed" messages and layout faults, since fixed. Retests are checked by `tests/e2e/offline-retest.js` |
 | Does it work on a phone and offline? | `tests/e2e/` at 375px; `pnpm test:live` on the live site at phone and desktop sizes | No sideways scroll or console errors; loads with the network off |
 | How big is it? | Live site, measured 22 Dec 2026 | About 136 KB to download with every offline file, 354 KB stored |
 
@@ -47,16 +47,18 @@ timeline. It needs a school's permission, and consent from guardians for learner
 1. **Who:** one or two Grade 11 or 12 IT classes, ideally 20 to 40 learners, with approval from the school and,
    where needed, the provincial education department, and guardians' consent for anyone under 18. Learners must
    agree too, may stop at any time, and results never count for marks.
-2. **Before:** a 15-minute paper trace test with items for all five beliefs. The teacher marks it without
-   seeing the app.
+2. **Teachers and phones first:** two teachers check the items and wording, and the app is tried on low-end Android
+   phones.
 3. **Diagnosis check:** 8 to 10 learners use the app while saying their thinking aloud. For each stop,
    two people write down what the learner believed before they see what the app named. These learners do not join
    the learning check. Report precision, and how often it said "not sure" when both raters had seen one of the five
    beliefs. If they agree with the app on fewer than 8 in 10 named beliefs, fix the diagnosis first.
-4. **Learning check:** learners are split at random. Half use the app for two sessions. Half trace the same programs
+4. **Before:** a 15-minute paper trace test with items for all five beliefs. The teacher marks it without
+   seeing the app.
+5. **Learning check:** learners are split at random. Half use the app for two sessions. Half trace the same programs
    on paper, with a teacher marking and explaining, so both halves get feedback. A matched test on new programs
    compares the halves, then they swap.
-5. **Lasting check:** another matched test two weeks later. Both halves have used the app by then, so it shows
+6. **Lasting check:** the first form again, two weeks after the swap. Both halves have used the app by then, so it shows
    what lasts, not app against paper.
-6. **Report:** every number with its group size, including null results. A class this size can show a
+7. **Report:** every number with its group size, including null results. A class this size can show a
    problem with the diagnosis but cannot prove a learning gain.

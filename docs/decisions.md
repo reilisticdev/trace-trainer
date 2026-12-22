@@ -64,8 +64,8 @@ Counted as the day 1 council. Next: end of day 4.
 
 ## 22 Dec 2026, improvements before the deadline
 
-- Reopened again, at the entrant's request, with a week left. Work is on the `next` branch, so the submitted
-  version stays as it is until the new one is approved.
+- Reopened again, at the entrant's request, with a week left. Work stayed on a `next` branch until
+  every check had passed, then went live on 22 Dec with the new video, PDF and Devpost text.
 - "Your idea, run" is now something to watch. Two markers step through the same code, one for the idea and one
   for Delphi, from the row where they split. Rows that run the same line are lined up, so an extra or missing
   pass shows as one run waiting. The runs are generated, and written a second time, separately, in `tests/runs.test.ts`.

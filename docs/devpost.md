@@ -22,7 +22,8 @@ the third number in `copy` says where to stop. It actually says how many charact
 
 A learner who holds that idea can keep getting such questions wrong, and a cross next to the answer does
 not tell them why. The same is true of a trace table: it can show *where* you went wrong, not *which
-belief* took you there.
+belief* took you there. This is for a learner practising alone on a phone, with nobody
+to ask "what were you thinking?"
 
 Tracing is examined. I checked eight IT Paper 2s from the Department of Basic Education (DBE), which sets
 the national exams, from 2022 to 2026. The newest I found published, May/June 2026, has a six-mark trace table in Delphi. Two
@@ -65,7 +66,7 @@ study would have to confirm them all ([evidence](https://github.com/reilisticdev
 
 - **The third number in `copy` is where to stop:** A DBE paper offers it as a wrong option
 - **A `while` loop always runs at least once:** [4 students in a study of 67 first-years](https://doi.org/10.3390/computers12100192) in Russia did this. Its loop questions had 63 and 47 answers
-- **The total starts again on every pass:** A [close match](https://progmiscon.org/misconceptions/Scratch/ResetStateEachLoopIteration/) is listed for Scratch. Of the two school studies it cites, one found it in 0 of 57 learners. The other is listed at over 96%, which I could not check
+- **The total starts again on every pass:** A [close match](https://progmiscon.org/misconceptions/Scratch/ResetStateEachLoopIteration/) is listed for Scratch. Of the two school studies it cites, one found it in 0 of 57 learners. The other's figure looks like a rate for all wrong answers, so I don't use it
 - **`DIV` and `MOD` are the other way round:** A [2024 Cambridge examiner report](https://www.cambridgeinternational.org/Images/673617-june-2024-examiner-report.pdf) lists `MOD` used for `DIV` as a common error
 - **The `for` loop stops before its last value:** Hypothesis. I found no direct support
 
@@ -95,7 +96,8 @@ found no Delphi tool.
 
 The part I care most about is restraint. A diagnosis that is wrong teaches the wrong lesson, so the app
 names nothing when the evidence is a single True or False, a value one out, a value copied from elsewhere
-in the table, or anything two explanations fit.
+in the table, an answer that fits two ideas, or one that fits an idea and a slip it checks for. An early "Program ends"
+is the exception: there it asks first.
 
 ![An unexplained mistake: the app says it is not sure](https://raw.githubusercontent.com/reilisticdev/trace-trainer/main/docs/devpost-images/3-not-sure.png)
 
@@ -148,18 +150,19 @@ With one or two Grade 11 or 12 classes, ideally 20 to 40 learners, with approval
 where needed, the provincial education department, and guardians' consent for anyone under 18. Learners must agree
 too, may stop at any time, and results never count for marks:
 
-1. **Before:** a 15-minute paper trace test covering all five beliefs, marked by a teacher who has not seen
-   the app.
+1. **Teachers and phones first.** Two teachers check the snippets and wording for exam accuracy, and I test on low-end
+   Android phones.
 2. **Is the diagnosis right?** 8 to 10 learners use it while thinking aloud. For each stop, two people judge what
    the learner believed before they see what the app named, including stops where it was not sure, so missed ideas
-   are counted too. These learners do not join step 3. If the two agree with the app on fewer than 8 in 10 named
+   are counted too. These learners do not join the rest. If the two agree with the app on fewer than 8 in 10 named
    beliefs, I fix the diagnosis before testing anything else.
-3. **Does it help?** Learners are split at random. Half use the app for two sessions. Half trace the same programs
+3. **Before:** a 15-minute paper trace test covering all five beliefs, marked by a teacher who has not seen
+   the app.
+4. **Does it help?** Learners are split at random. Half use the app for two sessions. Half trace the same programs
    on paper, with a teacher marking and explaining, so both halves get feedback. A matched test on new programs
    compares the halves, then they swap.
-4. **Did it last?** Another matched test two weeks later. By then both halves have used the app, so it checks
-   what lasts, not app against paper.
-5. **Teacher review** of the snippets and wording for exam accuracy, and testing on low-end Android phones.
+5. **Did it last?** The first test form again, two weeks after the swap. By then both halves have used the app, so it
+   checks what lasts, not app against paper.
 6. **Honest reporting** of group sizes and null results. A class this size can expose problems but cannot prove a gain.
 
 After that come more snippets and beliefs, grounded in what learners actually write.
