@@ -43,7 +43,8 @@ cover IT, so I make no claim about how many learners this affects.
 5. It then runs their idea on the whole program. A learner who thinks a `while` loop runs once before it
    checks sees that the program would print 11, 13, 19, when it really prints 10, 12, 18. Mixing up `DIV` and
    `MOD` in another snippet gives a program that would never finish.
-6. A confirmed belief is queued and tested again on a different snippet.
+6. A confirmed belief is tested again on a different snippet. Get it right there and the app says so.
+7. Every correction shows the working, such as "iTotal is 15 (12 + 3)", even when the app is not sure why.
 
 ![A wrong entry circled, with the follow-up question](screenshots/3-follow-up.png)
 ![The named belief and why](screenshots/4-named.png)
@@ -88,8 +89,8 @@ in the table, or anything two explanations fit.
 ## How it is built
 
 - **Phone first, like an answer book:** your entries in blue, corrections circled in red.
-- **Offline:** an installable web app, about 140 KB to download and 310 KB stored, for learners who cannot
-  count on data. No account.
+- **Offline:** an installable web app, about 140 KB to download and 330 KB stored, for learners who cannot
+  count on data. No account, and a trace in progress survives a reload.
 - **No interpreter and no AI model at runtime:** each snippet is a small hand-written program that
   generates the right answer, each believer's answer and the likely slips ahead of time. The app only
   compares. The same input always gets the same diagnosis.
@@ -142,7 +143,7 @@ ideas a class shares; and the classroom study above.
 
 I am a university IT student. I set the problem and constraints and made the go and no-go decisions. An AI
 coding assistant (Claude Code) did much of the work under that direction: research, code, tests, the
-simulated evaluation and drafts of this text. "Council" reviews and "students" mentioned in the repository
+simulated evaluation, the demo video and drafts of this text. "Council" reviews and "students" mentioned in the repository
 are AI simulations, never people. The app itself uses no AI.
 
 [nov24]: https://www.education.gov.za/LinkClick.aspx?fileticket=sRNTjUv9-6E%3d&tabid=5193&portalid=0&mid=13720

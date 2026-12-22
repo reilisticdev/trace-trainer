@@ -54,9 +54,10 @@ pnpm test:browser   # phone, laptop, keyboard, accessibility and offline checks
 pnpm test:live      # the same flow against the deployed site
 pnpm evaluate       # simulated slips, writes docs/evaluation-slips.md
 pnpm replay         # AI persona traces, writes docs/evaluation-personas.md
+pnpm video          # films the demo from the live app, frame by frame
 ```
 
-The two browser commands need `playwright-cli`. After changing a snippet, run `pnpm traces`.
+The two browser commands and the video need `playwright-cli`, and the video also needs `ffmpeg`. After changing a snippet, run `pnpm traces`.
 
 **Free Pascal.** Each `tests/pascal/*.pas` prints the line number and value after every step, and
 `pnpm test` compares the saved output with the app's steps. To repeat it:

@@ -138,7 +138,6 @@ async outer => {
     },
     async honest() {
       await phone({ open: 'running-total', traces: { 'running-total': { stops: 1, session: { index: 4, recheck: { next: 7, value: '99' }, stopped: { entry: { next: 7, value: '99' } } } } } });
-      await page.frames().at(-1).evaluate(() => document.querySelector('[data-wrong]').scrollIntoView({ block: 'center' }));
       await set({ '--phone': 1 });
       await caption('No guessing', 'If a mistake fits no idea, or could be a slip, it says <b>“I’m not sure why”</b> and shows the right row.');
       await hold(4);

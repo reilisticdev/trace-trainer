@@ -51,9 +51,11 @@ Counted as the day 1 council. Next: end of day 4.
 - Not done: a reason for each "not sure".
 - 22 Dec: published to github.com/reilisticdev/trace-trainer and https://trace-trainer.vercel.app.
 - Added "Try an example mistake", for people who do not know Delphi, and progress that survives a reload.
-- Second council, on the live site: judge 74/100 (was 67), teacher 8/10 (was 7), engineer 7/10. Fixed: a
+- Second council, on the live site: judge 74/100 (was 67), teacher 8/10 (was 7),
+  student 7/10 (was 6), engineer 7/10. Scored before these fixes. Fixed: a
   false statement about `repeat … until`, no message when a retest was passed, the example being hard to
   follow without Delphi, browser checks that could not fail, and lost half-finished traces. Corrections now
   show the working. Known: one row of Spare sweets shows 7 beside 7 by coincidence.
 - Added "your idea, run": the whole program under the named belief, beside its real output. One strong
   feature was chosen over several small ones. Prior art is credited in evidence.md.
+- Code frozen after this. Only the submission itself and factual corrections from here.
