@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addRetest, passStep, retestSnippet } from '../src/engine/queue.ts'
+import { addRetest, failRetest, passStep, retestSnippet } from '../src/engine/queue.ts'
 import type { Snippet } from '../src/engine/types.ts'
 import beliefsJson from '../src/data/beliefs.json'
 import snippetsJson from '../src/data/snippets.json'
@@ -23,6 +23,11 @@ describe.each(beliefsJson)('retesting $id', ({ id }) => {
     expect(passStep(queue, catches, other.id)).toEqual([])
     expect(passStep(queue, misses, other.id)).toEqual(queue)
     expect(passStep(queue, catches, snippets[from].id)).toEqual(queue)
+    // Missed there first: the later right answer on that snippet no longer clears it.
+    const missed = failRetest(queue, id, other.id)
+    expect(missed).toEqual([{ belief: id, from: other.id }])
+    expect(passStep(missed, catches, other.id)).toEqual(missed)
+    expect(failRetest([], id, other.id)).toEqual([])
   })
 })
 

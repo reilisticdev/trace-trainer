@@ -15,6 +15,8 @@ interface Props {
   nextLabel: string
   /** Returns the ideas this right answer clears from the retest queue. */
   onPassed: (step: Step) => string[]
+  /** A belief's answer was given twice, whatever the follow-up question then shows. */
+  onMissed: (belief: string) => void
   onConfirm: (belief: string) => void
   /** Offer a ready-made mistake, for someone who does not know Delphi. */
   hasExample: boolean
@@ -34,7 +36,7 @@ export interface Progress {
 // component so that it still counts when the snippet changes under the finger.
 let lastTap = { time: -1000, x: 0, y: 0 }
 
-export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm, hasExample, saved, onSave }: Props) {
+export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfirm, hasExample, saved, onSave }: Props) {
   const [trace, setSession] = useState(saved?.session ?? start)
   // The example is shown in place of the trace, which stays as it was underneath.
   const [example, setExample] = useState(false)
@@ -82,6 +84,13 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm, hasExa
     if (next.stopped && !session.stopped) setStops(stops + 1)
     const cleared = step && next.index > session.index && !session.recheck ? onPassed(step) : []
     if (cleared.length) setPassed({ ideas: [...passed.ideas, ...cleared], attempt: attempt + 1 })
+    const missed = beliefs.find((b) => b.id === next.stopped?.belief)
+    if (missed) {
+      // It has come back, so it can no longer count as a passed retest.
+      if (passed.ideas.includes(missed.name)) onConfirm(missed.id)
+      else onMissed(missed.id)
+      setPassed({ ...passed, ideas: passed.ideas.filter((idea) => idea !== missed.name) })
+    }
     setSession(next)
     setLine(null)
     setAttempt(attempt + 1)
@@ -110,7 +119,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm, hasExa
           code={snippet.code}
           current={current}
           chosen={line}
-          onChoose={step && !session.stopped ? setLine : undefined}
+          onChoose={step && !session.stopped ? (n) => setLine(n === line ? null : n) : undefined}
         />
       </section>
 
@@ -126,7 +135,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm, hasExa
         aria-label="Your answer"
         aria-describedby={session.stopped || !step ? 'verdict' : undefined}
         className="fixed inset-x-0 bottom-0 max-h-[75vh] overflow-y-auto overscroll-contain border-t-2 border-ink bg-page px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:static md:col-start-2 md:row-start-1 md:max-h-none md:rounded md:border-2 md:pb-4">
-        <div className="mx-auto max-w-xl">
+        <div className="mx-auto max-w-xl wrap-break-word">
           <p role="status" className="font-bold text-marker">
             {session.recheck && !session.stopped && `Not right yet: you said ${said(session.recheck)}. Try that step again.`}
           </p>
@@ -143,8 +152,8 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm, hasExa
             <div>
               <p id="verdict" className="pb-2 font-bold">Trace complete. {stops === 0 ? 'No mistakes stopped you.' : `You were stopped ${stops} ${stops === 1 ? 'time' : 'times'}.`}</p>
               {session.optional && <p className="pb-2">Your last for row is fine. Delphi leaves that value undefined, so it is optional.</p>}
-              <div className="grid grid-cols-2 gap-3">
-                <button type="button" className="min-h-11 rounded border-2 border-pen px-3 py-2 leading-tight font-bold text-pen hover:bg-shade" onClick={() => { setSession(start); setStops(0); setAttempt(attempt + 1) }}>
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-3">
+                <button type="button" className="min-h-11 rounded border-2 border-pen px-3 py-2 leading-tight font-bold text-pen hover:bg-shade" onClick={() => { setSession(start); setStops(0); setPassed({ ideas: [], attempt: -1 }); setAttempt(attempt + 1) }}>
                   Trace it again
                 </button>
                 <button type="button" className="min-h-11 rounded bg-pen px-3 py-2 leading-tight font-bold text-white hover:bg-ink" onClick={onNext}>
@@ -164,11 +173,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm, hasExa
               onPick={(option) => {
                 if (example) return setExamplePicked(option)
                 setPicked(option)
-                if (belief && option === belief.probe.believer) {
-                  // It has come back, so it can no longer count as a passed retest.
-                  setPassed({ ...passed, ideas: passed.ideas.filter((idea) => idea !== belief.name) })
-                  onConfirm(belief.id)
-                }
+                if (belief && option === belief.probe.believer) onConfirm(belief.id)
               }}
               continueLabel={!example ? 'Fill in the right row and continue' : trace.index > 0 ? 'Back to my trace' : 'Start my own trace'}
               onContinue={() => {
@@ -186,6 +191,10 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm, hasExa
               column={column}
               onSubmit={send}
               onEnd={() => send({ next: 'end' })}
+              onCancel={() => {
+                document.querySelector<HTMLElement>(`[data-line="${line}"]`)?.focus()
+                setLine(null)
+              }}
             />
           )}
         </div>

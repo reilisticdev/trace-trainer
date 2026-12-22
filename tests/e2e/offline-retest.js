@@ -50,6 +50,23 @@ async page => {
   if (!after.includes('Trace complete')) await page.getByRole('button', { name: 'Program ends' }).click({ timeout: 3000 }).catch(() => errors.push(after));
   await page.getByText('Trace complete').waitFor();
   const falsePass = await page.getByText('Retest passed.').count();
+
+  // Giving the believer's answer and then picking the right option is not a pass either, on this row or the next.
+  await page.waitForTimeout(450);
+  await page.evaluate(() => {
+    localStorage.setItem('trace-trainer.progress', JSON.stringify({ open: 'halving', traces: { halving: { stops: 0, session: { index: 10 } } } }));
+    localStorage.setItem('trace-trainer.retests', JSON.stringify([{ belief: 'while-runs-first', from: 'running-total' }]));
+  });
+  await page.reload();
+  await line(8); await num('0'); await line(8); await num('0');
+  await page.getByRole('button', { name: '10', exact: true }).click();
+  await page.waitForTimeout(450);
+  await page.getByRole('button', { name: /continue/ }).click();
+  await page.waitForTimeout(450);
+  await line(9); await num('2');
+  const passedAfterMiss = await page.getByText('Retest passed.').count();
+  const keptAfterMiss = await page.getByText('To check again').count();
+  const goesElsewhere = await page.evaluate(() => JSON.parse(localStorage.getItem('trace-trainer.retests'))[0]?.from);
   await page.context().setOffline(false);
-  return { ok: queuedAgain === 1 && falsePass === 0 && loadedOffline && fontOffline && rowsAfterReload === 4 && answerKept === 1 && stillQueued === 1 && beforeCatch === 1 && afterCatch === 0 && passedMessage === 1 && errors.length === 0, queuedAgain, falsePass, passedMessage, answerKept, loadedOffline, fontOffline, queuedAfterReload, rowsAfterReload, stillQueued, beforeCatch, afterCatch, errors };
+  return { ok: passedAfterMiss === 0 && keptAfterMiss === 1 && goesElsewhere === 'halving' && queuedAgain === 1 && falsePass === 0 && loadedOffline && fontOffline && rowsAfterReload === 4 && answerKept === 1 && stillQueued === 1 && beforeCatch === 1 && afterCatch === 0 && passedMessage === 1 && errors.length === 0, passedAfterMiss, keptAfterMiss, goesElsewhere, queuedAgain, falsePass, passedMessage, answerKept, loadedOffline, fontOffline, queuedAfterReload, rowsAfterReload, stillQueued, beforeCatch, afterCatch, errors };
 }

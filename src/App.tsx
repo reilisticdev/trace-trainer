@@ -3,7 +3,7 @@ import { Tracer, type Progress } from './components/Tracer.tsx'
 import snippetsJson from './data/snippets.json'
 import beliefsJson from './data/beliefs.json'
 import { restore } from './engine/session.ts'
-import { addRetest, passStep, retestSnippet } from './engine/queue.ts'
+import { addRetest, failRetest, passStep, retestSnippet } from './engine/queue.ts'
 import type { Snippet } from './engine/types.ts'
 import { read, write } from './storage.ts'
 import { useRetests } from './useRetests.ts'
@@ -89,6 +89,7 @@ export function App() {
           setRetests(left)
           return beliefsJson.filter((b) => retests.some((r) => r.belief === b.id) && !left.some((r) => r.belief === b.id)).map((b) => b.name)
         }}
+        onMissed={(belief) => setRetests((q) => failRetest(q, belief, snippet.id))}
         onConfirm={(belief) => setRetests((q) => addRetest(q, belief, snippet.id))}
       />
     </main>

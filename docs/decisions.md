@@ -59,3 +59,5 @@ Counted as the day 1 council. Next: end of day 4.
 - Added "your idea, run": the whole program under the named belief, beside its real output. One strong
   feature was chosen over several small ones. Prior art is credited in evidence.md.
 - Code frozen after this. Only the submission itself and factual corrections from here.
+- Reopened on 22 Dec for faults a final AI tester and engineer found: two ways to a false "Retest passed",
+  a line choice that could not be undone, and text cut off at 200% size. Each fix has a browser check.

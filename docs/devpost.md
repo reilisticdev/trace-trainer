@@ -30,8 +30,8 @@ weak at predicting what short code does and at completing it; 23% of the 556 giv
 scored 4 or less ([Lister et al., 2004](https://doi.org/10.1145/1041624.1041673)). Those were university students, the questions mixed
 both tasks, and completion was the weaker one, so this does not show how matric learners trace Delphi.
 
-I found no official figures on Grade 12 IT enrolment or pass rates, and the DBE diagnostic reports do not
-cover IT, so I make no claim about how many learners this affects.
+I found no official figures on Grade 12 IT enrolment or pass rates, and the DBE's 2024 and 2025
+diagnostic reports do not cover IT, so I make no claim about how many learners this affects.
 
 ## What it does
 
@@ -64,10 +64,11 @@ rest are hypotheses, and a classroom study would have to confirm them all ([evid
 Diagnosing the faulty rule behind a wrong answer is an old idea: Brown and Burton's BUGGY did it for
 arithmetic in [1978](https://doi.org/10.1207/s15516709cog0202_4). In programming, Sekiya and Yamaguchi published a [tracing quiz set](https://doi.org/10.1145/2526968.2526978) to
 identify misconceptions in 2013, and [Lu and Krishnamurthi](https://doi.org/10.1145/3649823) (2024) built "misinterpreters", which run
-code under a misconception, to classify university students' answers.
+code under a misconception, to classify university students' answers. Their tutor also
+corrects students with refutation texts.
 
-This project puts that kind of engine in the learner's hands. Instead of only classifying the answer, it
-shows the learner their own idea running to the end. Setting a wrong idea against what really happens is
+This project puts that kind of engine in the learner's hands, and shows the learner their own idea running
+to the end. Setting a wrong idea against what really happens is
 called cognitive conflict. Combined with visualisation, it helped novices build better mental models of
 assignment in an [initial study](https://doi.org/10.1145/1352135.1352253). That study was not about tracing, Delphi or this app.
 
@@ -111,7 +112,7 @@ or copying the wrong value. Each is now blocked and has a test.
 **No person has tested this app yet.** Everything here is automated or simulated ([details](https://github.com/reilisticdev/trace-trainer/blob/main/docs/evaluation.md)).
 
 - **Could one belief be mistaken for another?** No. At the step where a belief first shows up, no other belief gives the same answer (unit tests)
-- **Do ordinary slips look like beliefs?** Of 439 simulated slips at steps where a belief is possible, 5 (1.1%) brought up its follow-up question. Three of them are an early "Program ends"
+- **Is a slip (a typo, a wrong tap, a skipped row) mistaken for a belief?** Of 439 simulated slips at steps where a belief is possible, 5 (1.1%) brought up its follow-up question. Three of them are an early "Program ends"
 - **What happens with traces written by AI "students"?** In 24 traces, 8 had no mistake. In 6, the app asked the follow-up question for the belief the AI had been told to hold, and never for a different one. In 10 it said "not sure"
 - **Is "your idea, run" right?** Yes, for all 12 snippet and belief pairs, against versions written separately by hand
 - **Does the live site work offline?** Yes, on phone and desktop sizes, with the network cut
@@ -126,19 +127,20 @@ more** by using it.
 
 ## Plan to evaluate with learners
 
-With one or two Grade 11 or 12 classes, ideally 20 to 40 learners, a school's permission and guardians'
-consent for anyone under 18:
+With one or two Grade 11 or 12 classes, ideally 20 to 40 learners, with approval from the school and,
+where needed, the provincial education department, and guardians' consent for anyone under 18:
 
 1. **Before:** a 15-minute paper trace test covering all five beliefs, marked by a teacher who has not seen
    the app.
 2. **Is the diagnosis right?** 8 to 10 learners use it while thinking aloud. Two people judge, for each
-   stop, whether the learner really held the named belief. If they disagree with the app more often than they
-   agree, I fix the diagnosis before testing anything else.
-3. **Does it help?** Half a class uses the app for two sessions while half traces on paper, then they swap,
-   with matched tests between and two weeks later. By then both halves have used the app, so the last test
-   checks what lasts, not app against paper.
-4. **Teacher review** of the snippets and wording for exam accuracy, and testing on low-end Android phones.
-5. Report group sizes and null results. A class this size can expose problems but cannot prove a gain.
+   stop, whether the learner really held the named belief. If they agree with the app on fewer than 8 in 10
+   named beliefs, I fix the diagnosis before testing anything else.
+3. **Does it help?** Half a class uses the app for two sessions while half traces on paper. A matched test
+   compares the halves, then they swap.
+4. **Did it last?** Another matched test two weeks later. By then both halves have used the app, so it checks
+   what lasts, not app against paper.
+5. **Teacher review** of the snippets and wording for exam accuracy, and testing on low-end Android phones.
+6. **Honest reporting** of group sizes and null results. A class this size can expose problems but cannot prove a gain.
 
 ## What is next
 

@@ -13,7 +13,7 @@ async page => {
   page.on('pageerror', e => errors.push(String(e)));
 
   const answer = async (snippet, entry) => {
-    if (entry.next === 'end') return page.getByRole('button', { name: 'Program ends' }).click();
+    if (entry.next === 'end') { await page.waitForTimeout(450); return page.getByRole('button', { name: 'Program ends' }).click(); }
     await page.locator(`button[data-line="${entry.next}"]`).click();
     const column = snippet.columns.find(c => c.id === snippet.lineColumn[entry.next]);
     if (column.kind === 'boolean') return page.getByRole('button', { name: entry.value, exact: true }).click();

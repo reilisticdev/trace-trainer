@@ -61,7 +61,7 @@ export function Feedback({ snippet, step, belief, skippedCondition, example, pic
           asks a short question. <strong>Choose {probe.options[probe.believer]}</strong>, as that learner would.
         </p>
       )}
-      <pre className="my-2 bg-shade p-2 font-mono text-[13px]" translate="no">{probe.code.join('\n')}</pre>
+      <pre className="my-2 bg-shade p-2 font-mono text-[0.8125rem] whitespace-pre-wrap" translate="no">{probe.code.join('\n')}</pre>
       <p className="pb-2 font-bold">{probe.question}</p>
       <div className="grid grid-cols-3 gap-2">
         {probe.options.map((option, i) => (

@@ -11,7 +11,8 @@
 | Do written traces lead to sensible names? | [Persona replay](evaluation-personas.md), 4 AI personas, 24 traces | Asked the follow-up for the described belief 6 times, for another 0 times, 10 "not sure", 8 with no mistake |
 | Does the screen agree with the engine? | `tests/e2e/persona-flow.js` plays the persona traces in the browser | Same verdict at all 16 stops |
 | Accessibility | `tests/e2e/a11y.js`: axe on 9 screen states, one keyboard-only trace | No violations; focus never lost or hidden in 23 steps |
-| AI review (simulated) | Nine AI reviewers: five used the live site, four read the files and screenshots | Found a wrong follow-up question, double taps counting twice and layout faults, since fixed |
+| Large text and wrong taps | `tests/e2e/answer-panel.js`: 200% text at 320 and 375px, an undone line choice, empty answers | Nothing cut off in the answer panel |
+| AI review (simulated) | Ten AI reviewers: six used the live site, four read the files and screenshots | Found a wrong follow-up question, double taps counting twice, false "Retest passed" messages and layout faults, since fixed |
 | Does it work on a phone and offline? | `tests/e2e/` at 375px; `pnpm test:live` on the live site at phone and desktop sizes | No sideways scroll or console errors; loads with the network off |
 | How big is it? | Live site, measured 22 Dec 2026 | About 140 KB to download with every offline file, 326 KB stored |
 
@@ -28,8 +29,10 @@ The five slips that still lead to a follow-up question (listed in [evaluation-sl
 - Two typing slips in "Adding digits", at steps 7 and 8, look like DIV and MOD swapped. The belief is
   normally caught earlier, at step 4.
 
-A retest passes at the first step that could catch the belief. If the belief shows up again later in the same
-trace, it is queued again and no longer counted as passed.
+A retest passes at the first step that could catch the belief and is answered correctly first time. If the
+learner gives that belief's answer twice, before or after that step, it stays queued for another snippet. One
+gap: after a pass and then a reload or a change of snippet, it is queued again only if they also answer the
+follow-up question the believer's way.
 
 The student sees a belief's name only if they then answer its follow-up question the believer's way. No
 test measures how students answer it. A mistake we did not model gets "not sure why".

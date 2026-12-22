@@ -15,6 +15,11 @@ export function passStep(queue: Retest[], step: Step, snippetId: string): Retest
   return queue.filter((r) => r.from === snippetId || !(r.belief in step.predictions))
 }
 
+/** Call when a belief's answer was given twice. A queued retest then has to be passed on another snippet. */
+export function failRetest(queue: Retest[], belief: string, snippetId: string): Retest[] {
+  return queue.some((r) => r.belief === belief) ? addRetest(queue, belief, snippetId) : queue
+}
+
 /** The next snippet after `current` that can retest something queued, if any. */
 export function retestSnippet(snippets: Snippet[], queue: Retest[], current: number): number | null {
   for (let offset = 1; offset < snippets.length; offset++) {

@@ -10,7 +10,8 @@ async page => {
   const beliefs = await page.evaluate(() => fetch('/src/data/beliefs.json').then(r => r.json()));
 
   const answer = async (snippet, entry) => {
-    if (entry.next === 'end') return page.getByRole('button', { name: 'Program ends' }).click();
+    // A tap straight after "Check" in the same place counts as a double tap, so wait as a person would.
+    if (entry.next === 'end') { await page.waitForTimeout(450); return page.getByRole('button', { name: 'Program ends' }).click(); }
     await page.locator(`button[data-line="${entry.next}"]`).click();
     const column = snippet.columns.find(c => c.id === snippet.lineColumn[entry.next]);
     if (column.kind === 'boolean') return page.getByRole('button', { name: entry.value, exact: true }).click();
