@@ -6,8 +6,9 @@ Trace practice for South African matric IT learners that works out *why* a Delph
 mistake fits one wrong idea, it checks that idea with a short question, then runs that idea beside Delphi,
 one step at a time, to the line where the two split.
 
-**[Open the app](https://trace-trainer.vercel.app)** and press **Try an example mistake**. It takes two
-taps and needs no Delphi.
+**[Open the app](https://trace-trainer.vercel.app)** and press **Try an example mistake**. Two taps
+name the idea and a third starts the two runs. You don't need to know Delphi. Or
+**[watch the video](https://youtu.be/q7rWVLgSZMQ)**, under two minutes, with a voice and captions.
 
 ![Two runs of one program. At line 4 Delphi skips the loop body, and the learner's idea runs it](docs/devpost-images/4-two-runs.png)
 

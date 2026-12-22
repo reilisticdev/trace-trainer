@@ -5,8 +5,7 @@ import { createServer } from 'node:http'
 import { fileURLToPath } from 'node:url'
 const repo = fileURLToPath(new URL('../', import.meta.url)).replaceAll('\\', '/'), gh = 'https://github.com/reilisticdev/trace-trainer', app = 'https://trace-trainer.vercel.app'
 // The demo video on YouTube.
-const video = 'VIDEO_URL'
-if (!video.startsWith('https://')) throw new Error('Set the video link first')
+const video = 'https://youtu.be/q7rWVLgSZMQ'
 const b64 = (p) => readFileSync(p).toString('base64')
 const font = (w) => b64(`${repo}node_modules/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-${w}-normal.woff2`)
 const shots = Object.fromEntries(['1-trace-table', '2-not-sure', '3-follow-up', '4-named', '5-retest-passed', '6-two-runs'].map((n) => [n[0], `data:image/png;base64,${b64(`${repo}docs/screenshots/${n}.png`)}`]))
@@ -28,7 +27,7 @@ const html = [
 page(`<h1>Trace trainer</h1><p class="tag">Find out <b>why</b> your Delphi trace went wrong. Then watch your idea run.</p>
 <div class="cover"><div class="side">
 <p>A trace practice app for South African matric (Grade 12) IT learners. When a wrong answer is repeated and fits one wrong idea, it asks a short question. If that fits too, it runs the idea beside Delphi. If not, it says it is not sure.</p>
-<ul class="links"><li><b>Try it</b>${a(app, 'trace-trainer.vercel.app')}<span>Press "Try an example mistake".</span></li><li><b>Watch it</b>${a(video, video.replace('https://', ''))}<span>1:50, voice and captions</span></li><li><b>Read the code</b>${a(gh, 'github.com/reilisticdev/<wbr>trace-trainer')}</li></ul>
+<ul class="links"><li><b>Try it</b>${a(app, 'trace-trainer.vercel.app')}<span>Press "Try an example mistake".</span></li><li><b>Watch it</b>${a(video, video.replace('https://', ''))}<span>With voice and captions</span></li><li><b>Read the code</b>${a(gh, 'github.com/reilisticdev/<wbr>trace-trainer')}</li></ul>
 <h3>Where to look</h3><table class="map"><tr><th>Judged on</th><th>Page</th></tr><tr><td>Problem</td><td>${a('#problem', '3')}</td></tr><tr><td>Originality</td><td>${a('#new', '4')} and ${a('#ideas', '5')}</td></tr><tr><td>Prototype</td><td>${a('#walk', '2')} and ${a('#built', '7')}</td></tr><tr><td>Evaluation and planning</td><td>${a('#check', '6')} and ${a('#plan', '7')}</td></tr></table>
 <p class="honest"><b>No learner has tested the app yet.</b> Every result here is automated or simulated, and says so.</p></div>
 <div class="phone">${part(6, 0, 740, 87.6, 'Two runs of one program. At line 4 Delphi skips the loop body, and the wrong idea runs line 5')}</div></div>`, 'front'),

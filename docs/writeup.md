@@ -7,7 +7,7 @@ where the two runs split, and why. If nothing fits, it says it is not sure.
 
 - **Try it:** https://trace-trainer.vercel.app. Press **Try an example mistake**. Two taps name
   the idea and a third starts the two runs. You don't need to know Delphi.
-- **Watch it:** the 1:50 video above has a voice and captions.
+- **Watch it:** https://youtu.be/q7rWVLgSZMQ, under two minutes, with a voice and captions.
 - **Code:** https://github.com/reilisticdev/trace-trainer
 
 ![Two runs of one program. At line 4 Delphi skips the loop body, and the learner's idea runs it](devpost-images/4-two-runs.png)
