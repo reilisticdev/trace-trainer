@@ -8,11 +8,12 @@
 | Can each belief be told apart? | Unit tests: unique among beliefs and slips where it first shows | All 5 beliefs, on 2 or 3 snippets each |
 | Is "your idea, run" right? | `tests/beliefs.test.ts`: each belief written again as ordinary code | All 12 snippet and belief pairs match, and all differ from the real output |
 | Are slips mistaken for beliefs? | [Slip stress test](evaluation-slips.md), simulated | At steps where a belief is possible, 5 of 439 slips (1.1%) led to its follow-up question |
-| Do written traces lead to sensible names? | [Persona replay](evaluation-personas.md), 4 AI personas, 24 traces | 6 named as described, 0 others, 10 "not sure", 8 with no mistake |
+| Do written traces lead to sensible names? | [Persona replay](evaluation-personas.md), 4 AI personas, 24 traces | Asked the follow-up for the described belief 6 times, for another 0 times, 10 "not sure", 8 with no mistake |
 | Does the screen agree with the engine? | `tests/e2e/persona-flow.js` plays the persona traces in the browser | Same verdict at all 16 stops |
 | Accessibility | `tests/e2e/a11y.js`: axe on 9 screen states, one keyboard-only trace | No violations; focus never lost or hidden in 23 steps |
 | AI review (simulated) | Nine AI reviewers: five used the live site, four read the files and screenshots | Found a wrong follow-up question, double taps counting twice and layout faults, since fixed |
-| Does it work on a phone and offline? | `tests/e2e/`, 375px browser | No sideways scroll or console errors; loads with the network off |
+| Does it work on a phone and offline? | `tests/e2e/` at 375px; `pnpm test:live` on the live site at phone and desktop sizes | No sideways scroll or console errors; loads with the network off |
+| How big is it? | Live site, measured 22 Dec 2026 | About 140 KB to download with every offline file, 326 KB stored |
 
 Automated checks find only part of the accessibility problems. Not yet done: a screen reader, a real
 low-end Android phone, and any evidence of learning.
@@ -21,10 +22,14 @@ low-end Android phone, and any evidence of learning.
 
 The five slips that still lead to a follow-up question (listed in [evaluation-slips.md](evaluation-slips.md)):
 
-- Tapping "Program ends" early twice looks like "the for loop stops early" (3 of them). We kept it:
+- Tapping "Program ends" early twice looks like "the for loop stops early" (3 of them: every step where that
+  belief predicts the tap). We kept it:
   ignoring that tap would leave the belief impossible to detect in the current snippets.
 - Two typing slips in "Adding digits", at steps 7 and 8, look like DIV and MOD swapped. The belief is
   normally caught earlier, at step 4.
+
+A retest passes at the first step that could catch the belief. If the belief shows up again later in the same
+trace, it is queued again and no longer counted as passed.
 
 The student sees a belief's name only if they then answer its follow-up question the believer's way. No
 test measures how students answer it. A mistake we did not model gets "not sure why".

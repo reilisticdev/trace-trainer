@@ -20,7 +20,7 @@ No learner has tested it yet. See the [evaluation](docs/evaluation.md) for what 
 Each snippet is a small hand-written TypeScript program in `scripts/snippets.ts`, not a Delphi interpreter.
 Ahead of time, a generator works out for every step the right answer, the answer each wrong idea would
 give, and the ordinary slips that could look like one. It also runs each program from start to finish under
-each wrong idea. The app only compares against the resulting JSON, so it works offline with no server,
+each wrong idea. The app only compares against the resulting JSON, so it works offline with no back end,
 account or AI model, and the same answer always gets the same diagnosis.
 
 It says "I'm not sure why" when the evidence is weak: a lone True or False, a value one out, a value copied

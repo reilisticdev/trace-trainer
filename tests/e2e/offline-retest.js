@@ -38,6 +38,18 @@ async page => {
   await line(7); await page.getByRole('button', { name: 'False', exact: true }).click();
   const passedMessage = await page.getByText('Retest passed.').count();
   const afterCatch = await page.getByText('To check again').count();
+
+  // The same idea shows up again straight after: it is queued again, and no longer called passed.
+  await line(8); await num('0'); await line(8); await num('0');
+  await page.getByRole('button', { name: '15', exact: true }).click();
+  const queuedAgain = await page.getByText('To check again').count();
+  await page.waitForTimeout(450);
+  await page.getByRole('button', { name: /continue/ }).click();
+  await page.waitForTimeout(450);
+  const after = await page.locator('[data-panel]').innerText();
+  if (!after.includes('Trace complete')) await page.getByRole('button', { name: 'Program ends' }).click({ timeout: 3000 }).catch(() => errors.push(after));
+  await page.getByText('Trace complete').waitFor();
+  const falsePass = await page.getByText('Retest passed.').count();
   await page.context().setOffline(false);
-  return { ok: loadedOffline && fontOffline && rowsAfterReload === 4 && answerKept === 1 && stillQueued === 1 && beforeCatch === 1 && afterCatch === 0 && passedMessage === 1 && errors.length === 0, passedMessage, answerKept, loadedOffline, fontOffline, queuedAfterReload, rowsAfterReload, stillQueued, beforeCatch, afterCatch, errors };
+  return { ok: queuedAgain === 1 && falsePass === 0 && loadedOffline && fontOffline && rowsAfterReload === 4 && answerKept === 1 && stillQueued === 1 && beforeCatch === 1 && afterCatch === 0 && passedMessage === 1 && errors.length === 0, queuedAgain, falsePass, passedMessage, answerKept, loadedOffline, fontOffline, queuedAfterReload, rowsAfterReload, stillQueued, beforeCatch, afterCatch, errors };
 }

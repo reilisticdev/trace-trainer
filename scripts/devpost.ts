@@ -5,8 +5,8 @@ import { readFileSync, writeFileSync } from 'node:fs'
 const repo = 'https://github.com/reilisticdev/trace-trainer'
 const raw = 'https://raw.githubusercontent.com/reilisticdev/trace-trainer/main/docs/'
 const sheets: Record<string, string> = {
-  '1-trace-table.png': '1-trace-table.png',
-  '3-follow-up.png': '2-follow-up-and-named.png',
+  '1-trace-table.png': '1-trace-and-question.png',
+  '4-named.png': '2-named-and-retest.png',
   '2-not-sure.png': '3-not-sure.png',
 }
 const source = readFileSync(new URL('../docs/writeup.md', import.meta.url), 'utf8').replaceAll('\r\n', '\n')
@@ -15,7 +15,10 @@ const refs = Object.fromEntries([...source.matchAll(/^\[([a-z0-9]+)\]: (\S+)$/gm
 
 const text = source
   .replace(/^\[[a-z0-9]+\]: \S+\n?/gm, '')
-  .replace(/\[([^\]]+)\]\[([a-z0-9]+)\]/g, (all, label, id) => (refs[id] ? `[${label}](${refs[id]})` : all))
+  .replace(/\[([^\]]+)\]\[([a-z0-9]+)\]/g, (all, label, id) => {
+    if (!refs[id]) throw new Error(`No link for ${all}`)
+    return `[${label}](${refs[id]})`
+  })
   .replace(/(?:!\[[^\]]*\]\(screenshots\/[^)]+\)\n)+/g, (images) => {
     // Devpost shows images at full column width, so phone screenshots go on landscape sheets.
     const alts = [...images.matchAll(/!\[([^\]]*)\]/g)].map((m) => m[1]).join('. ')
@@ -29,7 +32,7 @@ const text = source
     const rows = table.trim().split('\n').slice(2)
     const items = rows.map((row) => {
       const [first, ...rest] = row.split('|').slice(1, -1).map((cell) => cell.trim())
-      return `- **${first}**: ${rest.join(' ')}`
+      return `- **${first}${first.endsWith('?') ? '' : ':'}** ${rest.join(' ')}`
     })
     return `${items.join('\n')}\n`
   })

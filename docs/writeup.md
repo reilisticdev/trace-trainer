@@ -1,14 +1,15 @@
 # Trace trainer: find out why your Delphi trace went wrong
 
-A trace practice app for South African matric IT learners. When a trace goes wrong it stops at that entry,
-asks one short question, and names the wrong idea behind the mistake, or says it is not sure. Then it runs
-the whole program *as if that idea were true*, beside what Delphi really prints.
+A trace practice app for South African matric (Grade 12) IT learners. When a trace goes wrong it stops at
+that entry, asks one short question, and names the wrong idea that would explain it, or says it is not sure.
+Then it runs the whole program *as if that idea were true*, beside what Delphi really prints.
 
 - **Try it:** https://trace-trainer.vercel.app. Press **Try an example mistake** to see the whole idea in
   two taps, with no Delphi needed.
 - **Code:** https://github.com/reilisticdev/trace-trainer
 
-![The trace table filling in on a phone](screenshots/1-trace-table.png)
+![The program and its trace table, filling in on a phone](screenshots/1-trace-table.png)
+![A wrong entry circled, with the follow-up question](screenshots/3-follow-up.png)
 
 ## The problem
 
@@ -20,14 +21,14 @@ A learner who holds that idea can keep getting such questions wrong, and a cross
 not tell them why. The same is true of a trace table: it can show *where* you went wrong, not *which
 belief* took you there.
 
-I started with a plain trace table trainer, but explicit trace tables appeared in only three of the eight
-DBE IT Paper 2s I checked (2022 to 2026), two of them from flowcharts ([my notes](research.md)). Smaller
-code-tracing questions like the one above were in most of the others. So the table became the way in, and
-finding the misunderstanding became the point.
+Tracing is examined. I checked eight IT Paper 2s from the Department of Basic Education (DBE), which sets
+the national exams, from 2022 to 2026. The newest, May/June 2026, has a six-mark trace table in Delphi. Two
+from 2023 have trace tables drawn from flowcharts. Four of the other five have smaller code-reading questions
+([my notes](research.md)).
 
-That novices struggle to read code is documented. In a study of students from seven countries, many were
-weak at predicting what short code does and at completing it; of 556 students given all twelve questions,
-23% scored 4 or less ([Lister et al., 2004][lister]). Those were university students, the questions mixed
+That novices struggle to read code is documented. In a seven-country study, many students were
+weak at predicting what short code does and at completing it; 23% of the 556 given all twelve questions
+scored 4 or less ([Lister et al., 2004][lister]). Those were university students, the questions mixed
 both tasks, and completion was the weaker one, so this does not show how matric learners trace Delphi.
 
 I found no official figures on Grade 12 IT enrolment or pass rates, and the DBE diagnostic reports do not
@@ -36,7 +37,7 @@ cover IT, so I make no claim about how many learners this affects.
 ## What it does
 
 1. The learner taps the line that runs next, then answers what it changes. The table fills in row by row,
-   with one value per executed line, like the DBE's own memo.
+   with one value per executed line, like the DBE's May/June 2026 memo.
 2. A wrong entry gets one chance to try the step again, without saying which part is wrong.
 3. If the same answer comes back and it fits exactly one belief, a three-line question tests that belief.
 4. The app names the idea only if the learner also answers that question the believer's way.
@@ -44,12 +45,14 @@ cover IT, so I make no claim about how many learners this affects.
    checks sees that the program would print 11, 13, 19, when it really prints 10, 12, 18. Mixing up `DIV` and
    `MOD` in another snippet gives a program that would never finish.
 6. A confirmed belief is tested again on a different snippet. Get it right there and the app says so.
-7. Every correction shows the working, such as "iTotal is 15 (12 + 3)", even when the app is not sure why.
+7. Every correction gives the right row, even when the app is not sure why. Where there is a calculation or a
+   check, it shows the working, such as "iTotal is 15 (12 + 3)".
 
-![A wrong entry circled, with the follow-up question](screenshots/3-follow-up.png)
-![The named belief and why](screenshots/4-named.png)
+![The named belief and why, with the idea run beside the real output](screenshots/4-named.png)
+![Retest passed, on a different snippet](screenshots/5-retest-passed.png)
 
-Five beliefs, across six snippets. For the first, an exam paper shows that examiners expect the mistake. The
+Five beliefs, across six snippets. For the first, an exam paper offers the mistake as a wrong option,
+which makes it plausible, not common. The
 rest are hypotheses, and a classroom study would have to confirm them all ([evidence](evidence.md)):
 
 | Belief | Support |
@@ -73,7 +76,7 @@ called cognitive conflict. Combined with visualisation, it helped novices build 
 assignment in an [initial study][conflict]. That study was not about tracing, Delphi or this app.
 
 The rest of what is new is the setting: Delphi tracing as South African learners are examined on it, on a
-phone, with no server.
+phone, offline.
 
 I tried three free trace table tools ([notes](research.md)). One, [TraceTablePractice][ttp], marks every
 cell and shows expected against actual; in my test it said "Well done!" with a wrong final output. The
@@ -88,7 +91,7 @@ in the table, or anything two explanations fit.
 
 ## How it is built
 
-- **Phone first, like an answer book:** your entries in blue, corrections circled in red.
+- **Phone first, like an answer book:** your entries in blue, mistakes circled in red.
 - **Offline:** an installable web app, about 140 KB to download and 330 KB stored, for learners who cannot
   count on data. No account, and a trace in progress survives a reload.
 - **No interpreter and no AI model at runtime:** each snippet is a small hand-written program that
@@ -96,10 +99,15 @@ in the table, or anything two explanations fit.
   compares. The same input always gets the same diagnosis.
 - **Checked against a compiler:** every step of all six snippets matches Free Pascal 3.2.2 in Delphi mode
   ([evidence](../tests/pascal/README.md)). This is not Embarcadero Delphi.
-- **Accessible:** automated checks found no violations on nine screen states, and a full trace works by
-  keyboard alone.
+- **Accessible:** automated checks found no violations on nine screen states, and a mistake-free trace works
+  by keyboard alone.
 
-Reviews during the build found the app could call a simple slip a belief: skipping a row, being one out,
+## What was hard
+
+I started with a plain trace table trainer. Then I found trace tables in only three of the eight papers. So
+the table became the way in, and finding the misunderstanding became the point.
+
+Simulated AI reviews during the build found the app could call a simple slip a belief: skipping a row, being one out,
 or copying the wrong value. Each is now blocked and has a test.
 
 ## Evaluation
@@ -108,14 +116,15 @@ or copying the wrong value. Each is now blocked and has a test.
 
 | Question | Result |
 |---|---|
-| Could one belief be mistaken for another? | Not at the first step where it shows up, for any of the five (unit tests) |
+| Could one belief be mistaken for another? | No. At the step where a belief first shows up, no other belief gives the same answer (unit tests) |
 | Do ordinary slips look like beliefs? | Of 439 simulated slips at steps where a belief is possible, 5 (1.1%) brought up its follow-up question. Three of them are an early "Program ends" |
-| What happens with traces written by AI "students"? | In 24 traces, 8 had no mistake. The app picked out the belief the AI had been told to hold 6 times, never a different one, and said "not sure" 10 times |
+| What happens with traces written by AI "students"? | In 24 traces, 8 had no mistake. In 6, the app asked the follow-up question for the belief the AI had been told to hold, and never for a different one. In 10 it said "not sure" |
 | Is "your idea, run" right? | Yes, for all 12 snippet and belief pairs, against versions written separately by hand |
 | Does the live site work offline? | Yes, on phone and desktop sizes, with the network cut |
 
 Read these carefully. The slips are ones I thought of. Tapping "Program ends" too early brings up the
-for-loop question in 3 of the 25 cases where it could, far more often than other slips. The persona traces
+for-loop question at all three steps where that belief predicts it. The app cannot tell the two apart there
+without asking. The persona traces
 exercised only three of the five beliefs. Two of the four AI personas were described in words
 close to the beliefs, so their matches show the wiring works, not that the diagnosis is accurate. A screen
 reader and a real low-end Android phone have not been tried. I have **no evidence yet that anyone learns
@@ -123,14 +132,17 @@ more** by using it.
 
 ## Plan to evaluate with learners
 
-With a school's permission and guardians' consent for anyone under 18:
+With one or two Grade 11 or 12 classes, ideally 20 to 40 learners, a school's permission and guardians'
+consent for anyone under 18:
 
 1. **Before:** a 15-minute paper trace test covering all five beliefs, marked by a teacher who has not seen
    the app.
 2. **Is the diagnosis right?** 8 to 10 learners use it while thinking aloud. Two people judge, for each
-   stop, whether the learner really held the named belief.
+   stop, whether the learner really held the named belief. If they disagree with the app more often than they
+   agree, I fix the diagnosis before testing anything else.
 3. **Does it help?** Half a class uses the app for two sessions while half traces on paper, then they swap,
-   with matched tests between and two weeks later.
+   with matched tests between and two weeks later. By then both halves have used the app, so the last test
+   checks what lasts, not app against paper.
 4. **Teacher review** of the snippets and wording for exam accuracy, and testing on low-end Android phones.
 5. Report group sizes and null results. A class this size can expose problems but cannot prove a gain.
 

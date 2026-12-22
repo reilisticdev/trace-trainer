@@ -164,7 +164,11 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onConfirm, hasExa
               onPick={(option) => {
                 if (example) return setExamplePicked(option)
                 setPicked(option)
-                if (belief && option === belief.probe.believer) onConfirm(belief.id)
+                if (belief && option === belief.probe.believer) {
+                  // It has come back, so it can no longer count as a passed retest.
+                  setPassed({ ...passed, ideas: passed.ideas.filter((idea) => idea !== belief.name) })
+                  onConfirm(belief.id)
+                }
               }}
               continueLabel={!example ? 'Fill in the right row and continue' : trace.index > 0 ? 'Back to my trace' : 'Start my own trace'}
               onContinue={() => {
