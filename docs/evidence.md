@@ -46,10 +46,45 @@ evidence about IT learners or tracing.** They cannot be used for that.
 | Belief | Status |
 |---|---|
 | The third number in copy is where to stop | A DBE paper offers it as a wrong option (see above) |
-| A while loop runs before it checks | Hypothesis. Research names while loops as a problem area only |
-| The total starts again on every pass | Hypothesis. Research names variables as a problem area only |
-| The for loop stops before its last value | Hypothesis. No support found |
-| DIV and MOD are swapped | Hypothesis. No support found that learners swap them |
+| A while loop always runs at least once | Recorded in 4 of 67 first-year university students. No rate for school learners |
+| The total starts again on every pass | Near match for Scratch, and one school study that looked for it found none |
+| The for loop stops before its last value | Hypothesis. No support found for this exact belief |
+| DIV and MOD are swapped | Weak support, one direction only: MOD used for DIV |
+
+## How common are they? (searched 22 Dec 2026)
+
+**No source found gives a rate among school learners for any of the five.** What was found:
+
+- **While runs first.** Sychev and Denisov (2023), *Computers* 12(10), 192,
+  [doi:10.3390/computers12100192](https://doi.org/10.3390/computers12100192), web full text read. Of 67 first-year
+  students in Russia, 4 started the first pass of a precondition loop without testing it. The loop questions had
+  63 and 47 respondents, so do not turn this into a percentage.
+- **Reset on every pass.** progmiscon.org,
+  [ResetStateEachLoopIteration](https://progmiscon.org/misconceptions/Scratch/ResetStateEachLoopIteration/) (Scratch),
+  entry read, originals not. Each pass is thought to start from the state before the loop. It cites Hartmann et al.
+  (2022), where 0 of 57 pupils made the error, and Grover and Basu (2017), whose "more than 96%" looks like an
+  overall wrong-answer rate. Do not quote that figure.
+- **Third number in copy.** Cambridge 9618 examiner report, June 2023, Paper 22 Q8(a)
+  ([mirror copy](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_er.pdf)):
+  candidates often gave the whole string's length as the third parameter of `MID`. That fits an end-position
+  reading, but the examiner gives no cause, so it is our inference. Not used in the write-up.
+- **DIV and MOD.** [Cambridge 9618 examiner report, June 2024](https://www.cambridgeinternational.org/Images/673617-june-2024-examiner-report.pdf),
+  Paper 23 Q6(a): MOD instead of DIV is listed as a common error. No numbers, and not the reverse swap.
+- **For stops early.** Nothing on this exact belief. Nearby:
+  [Scapin and Mirolo (2020)](https://ceur-ws.org/Vol-2755/paper4.pdf), 164 Italian high-school students counting a
+  while loop's passes, 15.2% said 2 where 3 was right. The authors suggest some were computing slips.
+
+## Why a page for teachers
+
+Sadler, P. M. and Sonnert, G. (2016). Understanding misconceptions. *American Educator*, Spring 2016,
+[read in full](https://www.aft.org/node/11050). From 9,556 students of 181 middle school physical science teachers:
+
+- Teachers identified the most common wrong answer on 42.7% of the items that had one (about 5 of 12).
+- On those items, students made medium gains when the teacher had both high subject knowledge and high knowledge
+  of the common wrong answers. Otherwise gains were low.
+- Limits the authors state: volunteers, correlational, and no gain for the 27% of students weak in reading and
+  mathematics. It is not about programming, Delphi or South Africa. It motivates the page. It is not evidence that
+  the page works.
 
 ## Research on tracing misconceptions
 
@@ -61,16 +96,17 @@ Reported there, originals not read by us:
 - Samurçay (1989): variable initialisation is hard for beginners.
 - Sleeman et al. (1986): errors with variables and control flow in code comprehension tests.
 
+This table covers Sorva and the DBE papers only. Newer findings are above.
+
 | Our belief | Support found |
 |---|---|
 | A while loop runs before it checks | Area only (while loops) |
 | The total starts again on every pass | Area only (variables, initialisation) |
 | The for loop stops before its last value | None found. Keep only as a stated hypothesis |
-| DIV and MOD are swapped | The DBE papers show MOD is examined. No evidence found that learners swap the two |
+| DIV and MOD are swapped | The DBE papers show MOD is examined |
 | The third number in copy is where to stop | DBE Nov 2024 Paper 2 Q5.1.1 offers `copy(sDate,4,5)` as the wrong option for extracting the month, which is this reading. It shows examiners anticipate it, not how common it is |
 
-The appendix catalogue, which may name these precisely, was not available. The Chiodini et al. (2021)
-misconception inventory had no match that we found.
+The appendix catalogue, which may name these precisely, was not available.
 
 ## One opinion, not data
 

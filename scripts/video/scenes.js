@@ -149,18 +149,18 @@ async outer => {
       await watching('desk');
       for (let i = 0; i < 2; i++) await app.getByRole('button', { name: 'Back' }).click();
       await settle();
-      await page.evaluate(() => { document.documentElement.style.setProperty('--ox', '6%'); document.documentElement.style.setProperty('--oy', '58%'); });
+      await page.evaluate(() => { document.documentElement.style.setProperty('--ox', '0%'); document.documentElement.style.setProperty('--oy', '43%'); });
       await open();
-      await say(1); await hold(0.9);
+      // Push in until the code and the two runs fill the picture, so it reads in a small player.
+      await say(1); await hold(0.5); await tween(0.9, { '--ds': 1.595 });
       await button('Next step', 0.5);
       await say(2); await hold(1.2);
       await button('Next step', 0.3); await away();
       await hush(0.1);
-      await say(3); await tween(0.7, { '--ds': 1.16 });
+      await say(3); await hold(0.5);
       sound('split');
       await button('Next step', 0.35); await away();
-      await hush(0.9);
-      await tween(0.6, { '--ds': 1 });
+      await hush(1.2);
       await say(4);
       for (let i = 0; i < 3; i++) { await button('Next step', 0.12); sound('row'); await hold(0.2); }
       await hold(0.3);
@@ -175,10 +175,10 @@ async outer => {
     },
     async exam() {
       await draw(`<div class="abs" style="left:170px;top:130px;width:1600px">
-        <p style="font-size:40px;opacity:var(--a,0)">Grade 12 IT Paper 2, November 2024. Which code takes the month out of 15/10/2024?</p>
+        <p style="font-size:40px;opacity:var(--a,0)">Grade 12 IT Paper 2, November 2024. Which code takes the month out of a date?</p>
         <p style="margin-top:50px;font-size:108px;line-height:1.2;opacity:var(--b,0)"><code>copy(sDate,4,<span style="position:relative">5<i style="position:absolute;inset:2px -11px 4px;border:7px solid #b3121d;border-radius:50%;opacity:var(--c,0);transform:scale(calc(1.5 - var(--c,0) * .5))"></i></span>)</code></p>
-        <p style="margin-top:56px;font-size:60px;line-height:1.3;opacity:var(--d,0)">As <b class="red">where to stop</b>, it looks right: <code>10</code></p>
-        <p style="font-size:60px;line-height:1.3;opacity:var(--e,0)">As <b class="pen">how many to take</b>, it gives <code>10/20</code></p></div>`);
+        <p style="margin-top:56px;font-size:60px;line-height:1.3;opacity:var(--d,0)">If 5 is <b class="red">where to stop</b>, 15/10/2024 gives <code>10</code></p>
+        <p style="font-size:60px;line-height:1.3;opacity:var(--e,0)">But 5 is <b class="pen">how many to take</b>, so it gives <code>10/20</code></p></div>`);
       await open();
       await say(1); await tween(0.4, { '--a': 1 }); await hold(3); await tween(0.4, { '--b': 1 });
       await say(2, 0.4); await hold(0.9); await tween(0.35, { '--c': 1 }); await tween(0.35, { '--d': 1 });
@@ -240,13 +240,23 @@ async outer => {
       await line(5, 0.4); await type('47', 0.25); await away();
       await hush(0.6); await close();
     },
+    async teachers() {
+      await draw(`<div id="desk" class="abs"><iframe id="app" src="${url}#teachers"></iframe></div>`);
+      await app.getByRole('heading', { level: 1, name: /^Five wrong ideas/ }).waitFor();
+      await ready();
+      await page.evaluate(() => { document.documentElement.style.setProperty('--ox', '50%'); document.documentElement.style.setProperty('--oy', '8%'); });
+      await set({ '--ds': 1 });
+      await open();
+      await say(1); await hold(0.8); await tween(1, { '--ds': 1.17 });
+      await hush(0.8); await close();
+    },
     // Still pictures: the Devpost thumbnail and the preview for shared links.
     async cover() {
       for (const [file, w, h, k] of [['docs/cover.png', 1500, 1000, 1], ['public/share.png', 1200, 630, 0.72]]) {
         await page.setViewportSize({ width: w, height: h });
         await phone({ open: 'running-total', traces: { 'running-total': { stops: 1, picked: 1, session: { index: 3, recheck: { next: 5, value: '11' }, stopped: { entry: { next: 5, value: '11' } } } } } });
-        await app.getByRole('button', { name: /^Watch your idea/ }).click();
-        await app.getByRole('button', { name: 'Next step' }).click();
+        await app.getByRole('button', { name: /^Watch your idea/ }).dispatchEvent('click');
+        await app.getByRole('button', { name: 'Next step' }).dispatchEvent('click');
         await settle();
         await page.addStyleTag({ content: `body{width:${w}px;height:${h}px} body::after{left:${60 * k}px} #cap{left:${100 * k}px;width:${680 * k}px;height:${h}px;gap:${26 * k}px} #cap h2{font-size:${112 * k}px} #cap p{font-size:${46 * k}px} #phone{left:${w - 660 * k}px;top:${-330 * k}px}` });
         await page.evaluate(() => { document.querySelector('#cap h2').innerHTML = 'Trace trainer'; document.querySelector('#cap p').innerHTML = 'Find out <b class="pen">why</b> your Delphi trace went wrong. Then watch your idea run.'; });
@@ -257,7 +267,7 @@ async outer => {
     async checked() {
       await draw(`<div class="abs" style="left:170px;top:110px;width:1600px"><h2 style="opacity:var(--a,0)">What has been checked</h2>
         <p style="margin-top:40px;font-size:48px;opacity:var(--b,0)">All six programs match <b class="pen">compiled Free Pascal</b>, step for step.</p>
-        <p style="margin-top:18px;font-size:48px;opacity:var(--c,0)">Of 439 simulated slips that could look like a wrong idea, <b class="pen">5</b> did.</p>
+        <p style="margin-top:18px;font-size:48px;opacity:var(--c,0)">Of 439 simulated slips, <b class="pen">5</b> set off a follow-up question by mistake.</p>
         <h2 style="margin-top:72px;opacity:var(--d,0)">What has not</h2>
         <p style="margin-top:30px;font-size:48px;opacity:var(--d,0)"><b class="red">No learner has tested it yet.</b> A classroom study is planned.</p></div>`);
       await open();

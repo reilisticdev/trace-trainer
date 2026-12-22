@@ -3,15 +3,19 @@
 [![Checks](https://github.com/reilisticdev/trace-trainer/actions/workflows/checks.yml/badge.svg)](https://github.com/reilisticdev/trace-trainer/actions/workflows/checks.yml)
 
 Trace practice for South African matric IT learners that works out *why* a Delphi trace went wrong. When a
-mistake fits one wrong idea, it checks that idea with a short question, then runs the whole program as if
-the idea were true, beside what Delphi really prints.
+mistake fits one wrong idea, it checks that idea with a short question, then runs that idea beside Delphi,
+one step at a time, to the line where the two split.
 
 **[Open the app](https://trace-trainer.vercel.app)** and press **Try an example mistake**. It takes two
 taps and needs no Delphi.
 
-| Trace | Follow-up question | Your idea, run |
+![Two runs of one program. At line 4 Delphi skips the loop body, and the learner's idea runs it](docs/devpost-images/4-two-runs.png)
+
+| Follow-up question | The idea, named | Retest passed |
 |---|---|---|
-| ![Trace table filling in](docs/screenshots/1-trace-table.png) | ![Wrong entry circled, with a short question](docs/screenshots/3-follow-up.png) | ![The named mix-up, with what it would print beside what Delphi prints](docs/screenshots/4-named.png) |
+| ![Wrong entry circled, with a short question](docs/screenshots/3-follow-up.png) | ![The named idea and why it is wrong](docs/screenshots/4-named.png) | ![Retest passed, on a different snippet](docs/screenshots/5-retest-passed.png) |
+
+**Teachers:** [one page to print](https://trace-trainer.vercel.app/#teachers), with a question for each of the five ideas.
 
 No learner has tested it yet. See the [evaluation](docs/evaluation.md) for what has and has not been checked.
 
@@ -54,10 +58,12 @@ pnpm test:browser   # phone, laptop, keyboard, accessibility and offline checks
 pnpm test:live      # the same flow against the deployed site
 pnpm evaluate       # simulated slips, writes docs/evaluation-slips.md
 pnpm replay         # AI persona traces, writes docs/evaluation-personas.md
-pnpm video          # films the demo from the live app, frame by frame
+pnpm video          # films the demo from the app, frame by frame, with a voice and captions
+pnpm pdf            # the version for judges, docs/trace-trainer-entry.pdf
 ```
 
-The two browser commands and the video need `playwright-cli`, and the video also needs `ffmpeg`. After changing a snippet, run `pnpm traces`.
+The two browser commands, the video and the PDF need `playwright-cli`. The video also needs
+`ffmpeg` and an offline voice model (see `scripts/video/make.ts`). After changing a snippet, run `pnpm traces`.
 
 **Free Pascal.** Each `tests/pascal/*.pas` prints the line number and value after every step, and
 `pnpm test` compares the saved output with the app's steps. To repeat it:

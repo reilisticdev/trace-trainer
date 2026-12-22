@@ -26,6 +26,7 @@ const text = source
     if (!sheet) throw new Error(`No Devpost sheet for ${images}`)
     return `![${alts}](${raw}devpost-images/${sheets[sheet]})\n`
   })
+  .replaceAll('](devpost-images/', `](${raw}devpost-images/`)
   .replace(/\]\(\.\.\/([^)]+)\)/g, `](${repo}/blob/main/$1)`)
   .replace(/\]\((?!https?:)([a-z-]+\.md)\)/g, `](${repo}/blob/main/docs/$1)`)
   .replace(/(?:^\|.*\|\n)+/gm, (table) => {

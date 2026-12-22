@@ -3,6 +3,7 @@
 async outer => {
   const errors = [];
   const hidden = [];
+  const apart = []; // steps where the two lines cannot both fit above the panel
   const wrong = [];
   let runs = 0;
   let steps = 0;
@@ -30,11 +31,12 @@ async outer => {
           const spots = all.map(x => x.closest('li').getBoundingClientRect());
           const panel = document.querySelector('[data-panel]');
           const room = getComputedStyle(panel).position === 'fixed' ? panel.getBoundingClientRect().top - 16 : innerHeight;
-          if (Math.max(...spots.map(s => s.bottom)) - Math.min(...spots.map(s => s.top)) > room) return false;
+          if (Math.max(...spots.map(s => s.bottom)) - Math.min(...spots.map(s => s.top)) > room) { window.apart = true; return false; }
           const r = m.getBoundingClientRect();
           return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) !== m;
         }).map(m => m.textContent));
         const wide = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+        if (await page.evaluate(() => { const a = window.apart; window.apart = false; return a; })) apart.push(`${width} ${snippet.id} ${id}`);
         if (out.length || wide > 0) hidden.push(`${width} ${snippet.id} ${id} step ${steps}: ${out} ${wide}`);
       };
       await look();
@@ -72,5 +74,5 @@ async outer => {
     }
   await context.close();
   }));
-  return { ok: runs === 36 && hidden.length + wrong.length + errors.length === 0, runs, steps, hidden, wrong, errors };
+  return { ok: runs === 36 && hidden.length + wrong.length + errors.length === 0, runs, steps, apart, hidden, wrong, errors };
 }

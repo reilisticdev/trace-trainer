@@ -2,11 +2,15 @@
 
 A trace practice app for South African matric (Grade 12) IT learners. When a trace goes wrong it stops at
 that entry, asks one short question, and names the wrong idea that would explain it, or says it is not sure.
-Then it runs the whole program *as if that idea were true*, beside what Delphi really prints.
+Then it runs the program twice, side by side: once *as if that idea were true*, and once as Delphi runs it.
+You see the exact line where the two runs split, and why.
 
 - **Try it:** https://trace-trainer.vercel.app. Press **Try an example mistake** to see the whole idea in
-  two taps, with no Delphi needed.
+  two taps, with no Delphi needed. Then watch the two runs.
+- **Watch it:** the 1:50 video above has a voice and captions.
 - **Code:** https://github.com/reilisticdev/trace-trainer
+
+![Two runs of one program. At line 4 Delphi skips the loop body, and the learner's idea runs it](devpost-images/4-two-runs.png)
 
 ![The program and its trace table, filling in on a phone](screenshots/1-trace-table.png)
 ![A wrong entry circled, with the follow-up question](screenshots/3-follow-up.png)
@@ -36,32 +40,38 @@ diagnostic reports do not cover IT, so I make no claim about how many learners t
 
 ## What it does
 
-1. The learner taps the line that runs next, then answers what it changes. The table fills in row by row,
+1. The learner taps the line that runs next, then gives its result. The table fills in row by row,
    with one value per executed line, like the DBE's May/June 2026 memo.
 2. A wrong entry gets one chance to try the step again, without saying which part is wrong.
 3. If the same answer comes back and it fits exactly one belief, a three-line question tests that belief.
 4. The app names the idea only if the learner also answers that question the believer's way.
-5. It then runs their idea on the whole program. A learner who thinks a `while` loop runs once before it
-   checks sees that the program would print 11, 13, 19, when it really prints 10, 12, 18. Mixing up `DIV` and
-   `MOD` in another snippet gives a program that would never finish.
+5. **It then runs their idea beside Delphi.** Two markers move through the same code, one step at a time. For a
+   learner who thinks a `while` loop always runs at least once, the markers split at line 4: Delphi checks the
+   condition first and skips the body, and their idea goes in. One run prints 11, 13, 19. The other prints
+   10, 12, 18. Mixing up `DIV` and `MOD` in another snippet gives a run that never finishes.
 6. A confirmed belief is tested again on a different snippet. Get it right there and the app says so.
-7. Every correction gives the right row, even when the app is not sure why. Where there is a calculation or a
-   check, it shows the working, such as "iTotal is 15 (12 + 3)".
+7. After every stop the right row is filled in, even when the app is not sure why. When it is not sure, it also
+   says the right row in words, with any working, such as "iTotal is 15 (12 + 3)".
+8. **For teachers**, one printable page has all five ideas, each with a question to put on the board and the answer
+   that points to the idea. It needs no devices. A learner can also copy a short summary to share. They see every
+   word first, it has no name or mark, and the app sends nothing.
 
-![The named belief and why, with the idea run beside the real output](screenshots/4-named.png)
+![The page for teachers: five ideas, a question for each, and which answer points to the idea](devpost-images/5-for-teachers.png)
+
+![The named belief and why, with a button to watch it run](screenshots/4-named.png)
 ![Retest passed, on a different snippet](screenshots/5-retest-passed.png)
 
-Five beliefs, across six snippets. For the first, an exam paper offers the mistake as a wrong option,
-which makes it plausible, not common. The
-rest are hypotheses, and a classroom study would have to confirm them all ([evidence](evidence.md)):
+Five beliefs, across six snippets. Published work records one of them in a few university students, and mistakes
+close to three of the others. I found no measured rate among school learners for any of the five, so a classroom study would
+have to confirm them all ([evidence](evidence.md)):
 
 | Belief | Support |
 |---|---|
 | The third number in `copy` is where to stop | A DBE paper offers it as a wrong option |
-| A `while` loop runs once before it checks | Hypothesis; research names while loops as a problem area |
-| The total starts again on every pass | Hypothesis; research names variables as a problem area |
-| The `for` loop stops before its last value | Hypothesis |
-| `DIV` and `MOD` are the other way round | Hypothesis |
+| A `while` loop always runs at least once | [4 of 67 first-year students][sychev] in one study in Russia started a loop without checking it |
+| The total starts again on every pass | A [close match][reset] is listed for Scratch. One school study it cites looked for it and found none |
+| `DIV` and `MOD` are the other way round | A [2024 Cambridge examiner report][cie] lists `MOD` used for `DIV` as a common error |
+| The `for` loop stops before its last value | Hypothesis. I found no direct support |
 
 ## What is new, and what is not
 
@@ -71,10 +81,15 @@ identify misconceptions in 2013, and [Lu and Krishnamurthi][smol] (2024) built "
 code under a misconception, to classify university students' answers. Their tutor also
 corrects students with short texts that state the wrong idea and explain why it is wrong.
 
-This project puts that kind of engine in the learner's hands, and shows the learner their own idea running
-to the end. Setting a wrong idea against what really happens is
+This project puts that kind of engine in the learner's hands. The learner steps through their own idea and Delphi
+together, to the line where they part. Setting a wrong idea against what really happens is
 called cognitive conflict. Combined with visualisation, it helped novices build better mental models of
 assignment in an [initial study][conflict]. That study was not about tracing, Delphi or this app.
+
+The teacher page has a reason too. In a study of [181 science teachers][sadler], they picked out the most common
+wrong answer on 42.7% of the questions that had one, on average. Classes learned more on those questions when the
+teacher knew both the subject and the common wrong answer. That was volunteers teaching school science, not
+programming, and it shows a link, not a cause.
 
 The rest of what is new is the setting: Delphi tracing as South African learners are examined on it, on a
 phone, offline.
@@ -93,15 +108,15 @@ in the table, or anything two explanations fit.
 ## How it is built
 
 - **Phone first, like an answer book:** your entries in blue, mistakes circled in red.
-- **Offline:** an installable web app, about 140 KB to download and 330 KB stored, for learners who cannot
+- **Offline:** an installable web app, about 130 KB to download and 350 KB stored, for learners who cannot
   count on data. No account, and a trace in progress survives a reload.
 - **No interpreter and no AI model at runtime:** each snippet is a small hand-written program that
   generates the right answer, each believer's answer and the likely slips ahead of time. The app only
   compares. The same input always gets the same diagnosis.
 - **Checked against a compiler:** every step of all six snippets matches Free Pascal 3.2.2 in Delphi mode
   ([evidence](../tests/pascal/README.md)). This is not Embarcadero Delphi.
-- **Accessible:** automated checks found no violations on nine screen states, and a mistake-free trace works
-  by keyboard alone.
+- **Accessible:** automated checks found no violations on 13 screen states, and a mistake-free trace works
+  by keyboard alone. Motion can be turned off, and text can be doubled in size.
 
 ## What was hard
 
@@ -120,7 +135,8 @@ or copying the wrong value. Each is now blocked and has a test.
 | Could one belief be mistaken for another? | No. At the step where a belief first shows up, no other belief gives the same answer (unit tests) |
 | Is a slip (a typo, a wrong tap, a skipped row) mistaken for a belief? | Of 439 simulated slips at steps where a belief is possible, 5 (1.1%) brought up its follow-up question. Three of them are an early "Program ends" |
 | What happens with traces written by AI "students"? | In 24 traces, 8 had no mistake. In 6, the app asked the follow-up question for the belief the AI had been told to hold, and never for a different one. In 10 it said "not sure" |
-| Is "your idea, run" right? | Yes, for all 12 snippet and belief pairs, against versions written separately by hand |
+| Are the two runs right? | Yes, for all 12 snippet and belief pairs, line by line, against versions written separately by hand |
+| Can the learner see both runs at once? | At 323 of 330 steps, over 36 runs on three screen sizes. The other 7 are on a phone 320 pixels wide, where the two lines are too far apart, and the panel still names both |
 | Does the live site work offline? | Yes, on phone and desktop sizes, with the network cut |
 
 Read these carefully. The slips are ones I thought of. Tapping "Program ends" too early brings up the
@@ -150,14 +166,14 @@ where needed, the provincial education department, and guardians' consent for an
 
 ## What is next
 
-More snippets and beliefs, grounded in what learners actually write; a way for a teacher to see which
-ideas a class shares; and the classroom study above.
+The classroom study above, then more snippets and beliefs, grounded in what learners actually write.
 
 ## How AI was used
 
 I am a university IT student. I set the problem and constraints and made the go and no-go decisions. An AI
 coding assistant (Claude Code) did much of the work under that direction: research, code, tests, the
-simulated evaluation, the demo video and drafts of this text. "Council" reviews and "students" mentioned in the repository
+simulated evaluation, the demo video and drafts of this text. The video's voice is a computer voice
+(Kokoro). "Council" reviews and "students" mentioned in the repository
 are AI simulations, never people. The app itself uses no AI.
 
 [nov24]: https://www.education.gov.za/LinkClick.aspx?fileticket=sRNTjUv9-6E%3d&tabid=5193&portalid=0&mid=13720
@@ -167,3 +183,7 @@ are AI simulations, never people. The app itself uses no AI.
 [sekiya]: https://doi.org/10.1145/2526968.2526978
 [smol]: https://doi.org/10.1145/3649823
 [conflict]: https://doi.org/10.1145/1352135.1352253
+[sadler]: https://www.aft.org/node/11050
+[sychev]: https://doi.org/10.3390/computers12100192
+[reset]: https://progmiscon.org/misconceptions/Scratch/ResetStateEachLoopIteration/
+[cie]: https://www.cambridgeinternational.org/Images/673617-june-2024-examiner-report.pdf

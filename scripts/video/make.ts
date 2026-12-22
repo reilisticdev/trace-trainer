@@ -1,11 +1,12 @@
 // Makes the demo video from the real app: `pnpm video [scene ...]`. Needs playwright-cli, ffmpeg and a voice.
 // Each scene is drawn frame by frame and timed to its spoken lines, so the result does not depend on computer speed.
-// VOICE_HOME is a folder with venv/, models/, sfx/ and respell.json for scripts/video/say.py (Kokoro, runs offline).
+// VOICE_HOME is a folder with venv/ (requirements.txt) and models/ for say.py (Kokoro, runs offline).
+// APP_URL is the app to film, for example a local `pnpm preview`.
 import { execFileSync, spawn } from 'node:child_process'
 import { existsSync, linkSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const order = ['split', 'title', 'exam', 'trace', 'watch', 'retest', 'honest', 'offline', 'checked', 'end']
+const order = ['split', 'title', 'exam', 'trace', 'watch', 'retest', 'honest', 'offline', 'teachers', 'checked', 'end']
 // `pnpm video join` only joins what has been filmed already.
 const wanted = process.argv.length > 2 ? process.argv.slice(2).filter((s) => s !== 'join') : order
 const url = process.env.APP_URL ?? 'https://trace-trainer.vercel.app/'
@@ -20,7 +21,7 @@ mkdirSync(join(root, '.playwright-cli'), { recursive: true })
 
 // Unchanged lines are not spoken again.
 if (home)
-  console.log(String(run(join(home, 'venv/Scripts/python.exe'), [join(home, 'say.py'), 'scripts/video/lines.json', 'demo/voice', '--respell', join(home, 'respell.json')])).trim())
+  console.log(String(run(join(home, 'venv/Scripts/python.exe'), ['scripts/video/say.py', 'scripts/video/lines.json', 'demo/voice', '--respell', 'scripts/video/respell.json'])).trim())
 const spoken = JSON.parse(readFileSync(join(root, 'demo/voice/durations.json'), 'utf8')) as { id: string; file: string; text: string; total_s: number }[]
 const voice = Object.fromEntries(spoken.map((l) => [l.id, { text: l.text, seconds: l.total_s }]))
 
@@ -85,7 +86,7 @@ if (order.every((scene) => existsSync(filmFile(scene)))) {
   const clip = (id: string) => {
     if (!clips.has(id)) {
       const line = spoken.find((l) => l.id === id)
-      const raw = run('ffmpeg', ['-loglevel', 'error', '-i', line ? `demo/voice/${line.file}` : join(home, `sfx/${id}.wav`), '-f', 'f32le', '-ac', '1', '-ar', String(rate), '-'])
+      const raw = run('ffmpeg', ['-loglevel', 'error', '-i', line ? `demo/voice/${line.file}` : `scripts/video/sounds/${id}.wav`, '-f', 'f32le', '-ac', '1', '-ar', String(rate), '-'])
       clips.set(id, new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength)))
     }
     return clips.get(id)!

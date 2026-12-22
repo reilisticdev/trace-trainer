@@ -23,7 +23,8 @@
     "evaluate": "node scripts/evaluate.ts",
     "replay": "node scripts/replay.ts",
     "devpost": "node scripts/devpost.ts",
-    "video": "node scripts/video/make.ts"
+    "video": "node scripts/video/make.ts",
+    "pdf": "node scripts/pdf.mjs"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
