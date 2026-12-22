@@ -8,7 +8,7 @@ the whole program *as if that idea were true*, beside what Delphi really prints.
   two taps, with no Delphi needed.
 - **Code:** https://github.com/reilisticdev/trace-trainer
 
-![The trace table filling in on a phone](https://raw.githubusercontent.com/reilisticdev/trace-trainer/main/docs/screenshots/1-trace-table.png)
+![The trace table filling in on a phone](https://raw.githubusercontent.com/reilisticdev/trace-trainer/main/docs/devpost-images/1-trace-table.png)
 
 ## The problem
 
@@ -46,8 +46,7 @@ cover IT, so I make no claim about how many learners this affects.
 6. A confirmed belief is tested again on a different snippet. Get it right there and the app says so.
 7. Every correction shows the working, such as "iTotal is 15 (12 + 3)", even when the app is not sure why.
 
-![A wrong entry circled, with the follow-up question](https://raw.githubusercontent.com/reilisticdev/trace-trainer/main/docs/screenshots/3-follow-up.png)
-![The named belief and why](https://raw.githubusercontent.com/reilisticdev/trace-trainer/main/docs/screenshots/4-named.png)
+![A wrong entry circled, with the follow-up question. The named belief and why](https://raw.githubusercontent.com/reilisticdev/trace-trainer/main/docs/devpost-images/2-follow-up-and-named.png)
 
 Five beliefs, across six snippets. For the first, an exam paper shows that examiners expect the mistake. The
 rest are hypotheses, and a classroom study would have to confirm them all ([evidence](https://github.com/reilisticdev/trace-trainer/blob/main/docs/evidence.md)):
@@ -82,7 +81,7 @@ The part I care most about is restraint. A diagnosis that is wrong teaches the w
 names nothing when the evidence is a single True or False, a value one out, a value copied from elsewhere
 in the table, or anything two explanations fit.
 
-![An unexplained mistake: the app says it is not sure](https://raw.githubusercontent.com/reilisticdev/trace-trainer/main/docs/screenshots/2-not-sure.png)
+![An unexplained mistake: the app says it is not sure](https://raw.githubusercontent.com/reilisticdev/trace-trainer/main/docs/devpost-images/3-not-sure.png)
 
 ## How it is built
 
