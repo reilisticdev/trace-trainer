@@ -50,6 +50,8 @@ export interface Belief {
   id: string
   name: string
   explanation: string
+  /** Why the two runs split, shown on the row where they do. True on every snippet that has this belief. */
+  why: string
   probe: {
     code: string[]
     question: string

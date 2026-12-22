@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Icon } from './Icon.tsx'
 import { reveal } from './TraceTable.tsx'
 import type { Belief, Snippet, Step } from '../engine/types.ts'
 
@@ -56,7 +57,6 @@ export function Feedback({ snippet, step, belief, skippedCondition, example, pic
   }
 
   const { probe } = belief
-  const { shown, ends } = snippet.wouldPrint[belief.id]
   return (
     <div>
       <p id="verdict" className="font-bold text-marker">
@@ -77,10 +77,21 @@ export function Feedback({ snippet, step, belief, skippedCondition, example, pic
             type="button"
             disabled={picked !== null}
             aria-pressed={picked === i}
-            className="min-h-11 rounded border-2 border-pen font-bold text-pen enabled:hover:bg-shade aria-pressed:bg-pen aria-pressed:text-white disabled:cursor-default"
+            className={`flex min-h-11 min-w-0 flex-wrap items-center justify-center gap-x-1.5 rounded border-2 font-bold disabled:cursor-default ${
+              picked === null
+                ? 'border-pen text-pen hover:bg-shade'
+                : i === probe.correct
+                  ? 'border-pass bg-pass-shade text-pass'
+                  : i === picked
+                    ? 'border-marker text-marker'
+                    : 'border-rule text-control'
+            }`}
             onClick={() => onPick(i)}
           >
             {option}
+            {picked !== null && i === probe.correct && <Icon name="tick" />}
+            {picked === i && i !== probe.correct && <Icon name="cross" />}
+            {picked !== null && i === probe.correct && <span className="sr-only">, right answer</span>}
           </button>
         ))}
       </div>
@@ -93,19 +104,13 @@ export function Feedback({ snippet, step, belief, skippedCondition, example, pic
                 ? 'Correct here, so it may have been a slip.'
                 : 'Not that either.'}
           </p>
-          <p>{belief.explanation} The answer is {probe.options[probe.correct]}.</p>
+          <p>{belief.explanation}</p>
           {named && (
-            <div className="border-l-4 border-marker bg-shade p-3">
-              <p>
-                If Delphi worked that way, this whole program would {ends ? `print ${shown.join(', ')}` : `go round for ever${shown.length ? '' : ' and print nothing'}`}.
-                It really prints {snippet.prints.join(', ')}.
-              </p>
-              <button type="button" className="mt-2 min-h-11 w-full rounded bg-pen px-3 py-2 leading-tight font-bold text-white hover:bg-ink" onClick={onWatch}>
-                {example ? 'Watch that idea run beside Delphi' : 'Watch your idea run beside Delphi'}
-              </button>
-            </div>
+            <button type="button" className="mt-2 min-h-11 w-full rounded bg-pen px-3 py-2 leading-tight font-bold text-white hover:bg-ink" onClick={onWatch}>
+              {example ? 'Watch that idea run beside Delphi' : 'Watch your idea run beside Delphi'}
+            </button>
           )}
-          <p>The right row: {describe(snippet, step)}</p>
+          {!named && <p>The right row: {describe(snippet, step)}</p>}
           {next}
         </div>
       )}

@@ -23,7 +23,7 @@ export function SnippetNav({ snippets, open, done, retest, onOpen }: Props) {
                 type="button"
                 data-snippet={i}
                 aria-current={i === open ? 'true' : undefined}
-                className={`flex min-h-11 w-full items-center justify-center gap-1 rounded border-2 font-bold hover:border-pen aria-[current]:border-ink aria-[current]:bg-ink aria-[current]:text-white ${state === 'done' ? 'border-pass bg-pass-shade text-pass' : state === 'retest' ? 'border-ink bg-highlight' : 'border-control'}`}
+                className={`flex min-h-11 w-full items-center justify-center gap-1 rounded border-2 font-bold hover:border-pen aria-[current]:border-ink aria-[current]:bg-ink aria-[current]:text-white ${state === 'done' ? 'border-pass bg-pass-shade text-pass' : state === 'retest' ? 'border-pen bg-shade text-pen' : 'border-control'}`}
                 onClick={() => onOpen(i)}
               >
                 <span className="sr-only">Snippet </span>

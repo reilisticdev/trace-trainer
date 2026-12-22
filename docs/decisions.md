@@ -74,3 +74,16 @@ Counted as the day 1 council. Next: end of day 4.
 - Tips show for the first five rows and after a wrong try, then make way for the code. After line 1, no tip says which line
   runs, or what the answer is, since that would hide the mistake the app is looking for.
 - Research found no measured rate for these five ideas among school learners. The write-up says so.
+- Gaps considered with a researcher (22 Dec), and what was done:
+
+  | Gap | Decision |
+  |---|---|
+  | Teachers cannot see which wrong ideas to expect | Built: a one-page guide at `#teachers`, printable, made from the app's own data |
+  | A teacher cannot see what the app found | Built: a summary the learner can copy. No name, mark or date, and the app sends nothing |
+  | "Not sure" gives no reason | Not built. A reason could sound like a diagnosis |
+  | The learner never explains the correction | On the teacher page, as a question to ask. The app cannot check free text |
+  | Tracing with no device | Partly: the teacher page works on paper. Printed snippets would lose the diagnosis |
+
+- Simulated council on the new screens, scoring before these fixes: engineer 82, teacher 70, student 70 out of 100. Fixed: a double
+  tap that skipped the ending, lost keyboard focus, long announcements, ticks that vanished, no reason given
+  for a split, a tip that could hide the reset idea, and too much text once an idea was named.

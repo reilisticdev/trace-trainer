@@ -26,7 +26,7 @@ export function CodeBlock({ code, current, chosen, marks = [], onChoose }: Props
             <span className="w-6 shrink-0 text-right tabular-nums">{n}</span>
             {n !== null && <span className="sr-only">: </span>}
             {/* Narrow screens wrap after a dot or bracket, not in the middle of a name. */}
-            <span className={`min-w-0 [overflow-wrap:anywhere] ${here.length ? 'grow basis-[12ch]' : ''}`} style={{ paddingLeft: `${(text.length - text.trimStart().length) * 0.75 + 2}ch`, textIndent: '-2ch' }} translate="no">
+            <span className={`min-w-0 [overflow-wrap:anywhere] ${marks.length ? 'grow' : ''}`} style={{ paddingLeft: `min(${(text.length - text.trimStart().length) * 0.75 + 2}ch, 28vw)`, textIndent: '-2ch' }} translate="no">
               {text.trimStart().split(/(?<=[.(])/).map((part, j) => (
                 <Fragment key={j}>
                   {part.split(reserved).map((word, k) => (k % 2 ? <strong key={k}>{word}</strong> : word))}
@@ -35,10 +35,11 @@ export function CodeBlock({ code, current, chosen, marks = [], onChoose }: Props
               ))}
             </span>
             {n !== null && n === current && <span className="sr-only"> (ran last)</span>}
-            {here.length > 0 && (
-              <span className="ml-auto flex shrink-0 flex-col gap-0.5 self-center py-0.5 font-sans text-xs leading-4 font-bold text-white">
+            {/* The same space on every line that can have one, so the code does not move as the markers do. */}
+            {marks.length > 0 && (n !== null || i === code.length - 1) && (
+              <span className="flex w-[min(3.875rem,19vw)] shrink-0 flex-col gap-0.5 self-center py-0.5 font-sans text-xs leading-4 font-bold text-white">
                 {here.map(({ name, idea }) => (
-                  <span key={name} data-mark={idea ? 'idea' : 'delphi'} className={`rounded-sm px-1.5 text-center ${idea ? 'bg-marker' : 'bg-pen'}`}>{name}</span>
+                  <span key={name} data-mark={idea ? 'idea' : 'delphi'} className={`rounded-sm px-0.5 text-center [overflow-wrap:anywhere] ${idea ? 'bg-marker' : 'bg-pen'}`}>{name}</span>
                 ))}
               </span>
             )}
@@ -47,7 +48,7 @@ export function CodeBlock({ code, current, chosen, marks = [], onChoose }: Props
         return (
           <li key={i}>
             {n === null || !onChoose ? (
-              <div className={`flex gap-x-2 px-1 ${here.length ? 'flex-wrap' : ''} ${n === null ? '' : `items-center ${marks.length ? 'min-h-7' : 'min-h-9'}`} ${tone}`}>{row}</div>
+              <div className={`flex gap-x-2 px-1 ${n === null ? '' : `items-center ${marks.length ? 'min-h-7' : 'min-h-9'}`} ${tone}`}>{row}</div>
             ) : (
               <button
                 type="button"

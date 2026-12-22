@@ -18,9 +18,9 @@ interface Props {
 const tips = {
   start: 'Skip var and begin. The first line with a number runs first.',
   next: 'The yellow line ran last. Where does the computer go after it?',
-  boolean: 'Put in the latest values from your table. Is it true right now?',
-  number: 'Use the latest value of each variable in your table.',
-  text: 'Count characters from 1, and use the latest values in your table.',
+  boolean: 'Put the values in. Is it true right now?',
+  number: 'Write the value once this line has run.',
+  text: 'Write the text once this line has run. The first character is number 1.',
   out: 'Write exactly what appears on the screen.',
 }
 
@@ -49,7 +49,7 @@ export function AnswerBar({ line, first, tips: showTips, column, onSubmit, onEnd
       <div>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="grow basis-32 text-lg leading-snug font-bold">{first ? 'Start here: tap the line that runs first.' : 'Which line runs next? Tap it.'}</p>
-          <button type="button" className={secondary} onClick={onEnd}>Program ends</button>
+          {!first && <button type="button" className={secondary} onClick={onEnd}>Program ends</button>}
         </div>
         {showTips && <Tip id={first ? 'start' : 'next'} />}
       </div>

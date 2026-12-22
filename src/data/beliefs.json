@@ -3,6 +3,7 @@
     "id": "for-stops-early",
     "name": "the for loop stops before its last value",
     "explanation": "A for loop from 1 to 3 runs with i = 1, 2 and 3. The last value is included.",
+    "why": "A for loop includes its last value, so Delphi does one more pass.",
     "probe": {
       "code": [
         "iSum := 0;",
@@ -23,6 +24,7 @@
     "id": "reset-each-pass",
     "name": "the value being built up starts again on every pass of the for loop",
     "explanation": "A variable keeps its value until a line changes it. Starting a new pass does not clear it.",
+    "why": "Delphi keeps the value from the pass before. The idea starts it again.",
     "probe": {
       "code": [
         "iSum := 10;",
@@ -41,8 +43,9 @@
   },
   {
     "id": "while-runs-first",
-    "name": "a while loop runs once before it checks",
+    "name": "a while loop always runs at least once",
     "explanation": "A while loop tests its condition first. If that is False at the start, the body never runs. A repeat … until loop is the one that always runs at least once.",
+    "why": "Delphi checks the condition first. It is False, so the loop body is skipped.",
     "probe": {
       "code": [
         "iSum := 10;",
@@ -63,6 +66,7 @@
     "id": "div-mod-swapped",
     "name": "DIV and MOD are the other way round",
     "explanation": "DIV counts the whole times a number fits and MOD is what is left over. 17 DIV 5 is 3, and 17 MOD 5 is 2.",
+    "why": "The idea swaps the two. DIV is how many whole times it goes in, and MOD is what is left over.",
     "probe": {
       "code": [
         "iA := 17 DIV 5;",
@@ -83,6 +87,7 @@
     "id": "copy-end-position",
     "name": "the third number in copy is where to stop",
     "explanation": "In copy(s, start, count), the third number is how many characters to take, beginning at start. Positions begin at 1.",
+    "why": "The idea stops at that position. Delphi takes that many characters.",
     "probe": {
       "code": [
         "sWord := 'ORANGE';",

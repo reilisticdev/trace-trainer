@@ -5,6 +5,7 @@ import { Feedback } from './Feedback.tsx'
 import { Icon } from './Icon.tsx'
 import { RunTable } from './RunTable.tsx'
 import { SplitRun } from './SplitRun.tsx'
+import { Summary } from './Summary.tsx'
 import { TraceTable } from './TraceTable.tsx'
 import beliefsJson from '../data/beliefs.json'
 import { carryOn, exampleMistake, start, submit, type Session } from '../engine/session.ts'
@@ -22,6 +23,8 @@ interface Props {
   /** A belief's answer was given twice, whatever the follow-up question then shows. */
   onMissed: (belief: string) => void
   onConfirm: (belief: string) => void
+  /** What the learner can choose to show a teacher, once an idea has been named. */
+  summary: string | null
   /** Offer a ready-made mistake, for someone who does not know Delphi. */
   hasExample: boolean
   /** Progress on this snippet from earlier. */
@@ -40,7 +43,7 @@ export interface Progress {
 // component so that it still counts when the snippet changes under the finger.
 let lastTap = { time: -1000, x: 0, y: 0 }
 
-export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfirm, hasExample, saved, onSave }: Props) {
+export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfirm, summary, hasExample, saved, onSave }: Props) {
   const [trace, setSession] = useState(saved?.session ?? start)
   // The example is shown in place of the trace, which stays as it was underneath.
   const [example, setExample] = useState(false)
@@ -79,6 +82,11 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
     if (session.stopped || !step) dock.current?.focus({ preventScroll: true })
     else document.querySelector<HTMLElement>(`[data-line="${current ?? 1}"]`)?.focus()
   }, [attempt, session])
+
+  const watching = watched !== null
+  useEffect(() => {
+    if (watching) dock.current?.focus({ preventScroll: true })
+  }, [watching])
 
   function showExample(on: boolean) {
     setExample(on)
@@ -119,13 +127,13 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
       onKeyDownCapture={(e) => {
         if (e.key === 'Enter' && e.repeat) e.preventDefault()
       }}
-      className="pb-[80vh] md:grid md:grid-cols-2 md:grid-rows-[auto_1fr] md:items-start md:gap-x-8 md:pb-12 xl:grid-cols-[1.25fr_1fr_1.05fr] xl:grid-rows-none">
+      className="pb-8 md:grid md:grid-cols-2 md:grid-rows-[auto_1fr] md:items-start md:gap-x-8 md:pb-12 xl:grid-cols-[1.25fr_1fr_1.05fr] xl:grid-rows-none">
       <section className="md:row-span-2 xl:row-span-1">
         {/* Only needed before the first row, so the code gets the space after that. */}
         {trace.index === 0 && !trace.recheck && !example && (
           <div className="pb-3">
-            <p className="font-bold">Be the computer. Tap the line that runs next, then say what it changes.</p>
-            <p className="text-pretty">Give the same wrong answer twice and the app looks for the idea behind it. Then you can watch that idea run beside Delphi.</p>
+            <p className="font-bold">Be the computer. Tap the line that runs next, then give its result.</p>
+            <p className="text-pretty">Stuck? The app looks for the idea behind the mistake, then runs that idea beside Delphi.</p>
             {hasExample && (
               <button type="button" className="mt-2 min-h-11 rounded border-2 border-pen px-4 font-bold text-pen hover:bg-shade" onClick={() => showExample(true)}>
                 Try an example mistake
@@ -182,6 +190,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
                   {nextLabel}
                 </button>
               </div>
+              {summary && <Summary text={summary} />}
             </div>
           ) : runs && watched !== null ? (
             <SplitRun
@@ -189,6 +198,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
               rows={runs.rows}
               at={runs.at}
               row={watched}
+              why={belief!.why}
               owner={owner}
               stoppedAt={session.index}
               onRow={setWatched}
@@ -210,7 +220,6 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
               }}
               onWatch={() => {
                 if (belief) setWatched(split(snippet, belief.id).at - 1)
-                dock.current?.focus({ preventScroll: true })
               }}
               continueLabel={example ? 'Start my own trace' : 'Fill in the right row and continue'}
               onContinue={() => {

@@ -1,20 +1,21 @@
 // Steps through every wrong idea beside Delphi: both markers stay in view, and the end shows what each run prints.
 // Run with `pnpm test:browser split-run`.
-async page => {
+async outer => {
   const errors = [];
-  page.on('console', m => m.type() === 'error' && errors.push(m.text()));
-  page.on('pageerror', e => errors.push(String(e)));
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('http://localhost:5173/');
-  const snippets = await page.evaluate(() => fetch('/src/data/snippets.json').then(r => r.json()));
-  const beliefs = await page.evaluate(() => fetch('/src/data/beliefs.json').then(r => r.json()));
-  const button = name => page.getByRole('button', { name, exact: true });
   const hidden = [];
   const wrong = [];
   let runs = 0;
   let steps = 0;
-  for (const [width, height] of [[320, 568], [375, 740], [1366, 768]]) {
-    await page.setViewportSize({ width, height });
+  // One window for each screen size, side by side.
+  await Promise.all([[320, 568], [375, 740], [1366, 768]].map(async ([width, height]) => {
+  const context = await outer.context().browser().newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+  page.on('pageerror', e => errors.push(String(e)));
+  await page.goto('http://localhost:5173/');
+  const snippets = await page.evaluate(() => fetch('/src/data/snippets.json').then(r => r.json()));
+  const beliefs = await page.evaluate(() => fetch('/src/data/beliefs.json').then(r => r.json()));
+  const button = name => page.getByRole('button', { name, exact: true });
     for (const snippet of snippets) for (const id of snippet.beliefs) {
       const { probe } = beliefs.find(b => b.id === id);
       const index = snippet.steps.findIndex(s => s.predictions[id]);
@@ -44,13 +45,25 @@ async page => {
       const want = [idea.join(', ') || 'nothing yet', snippet.prints.join(', ')].map(t => `Printed: ${t}`);
       if (shown.map(t => t.replace(/\s+/g, ' ').trim()).join('|') !== want.join('|')) wrong.push(`${snippet.id} ${id}: ${shown} not ${want}`);
       if (!ends && !(await page.getByText('The idea never does.').count())) wrong.push(`${snippet.id} ${id}: does not say it never ends`);
+      // A double tap on the last step must not skip the ending, and focus must never be lost.
+      await button('Back').click();
+      await page.waitForTimeout(450);
+      await button('Next step').dblclick();
+      if (!(await button('Finish watching').count())) wrong.push(`${snippet.id} ${id}: a double tap skipped the ending`);
+      await page.waitForTimeout(450);
+      while (await button('Back').isEnabled()) await button('Back').click();
+      const atStart = await page.evaluate(() => document.activeElement?.textContent);
+      await button('To the end').click();
+      const atEnd = await page.evaluate(() => document.activeElement?.textContent);
+      if (atStart !== 'Next step' || atEnd !== 'Finish watching') wrong.push(`${snippet.id} ${id}: focus on ${atStart}, then ${atEnd}`);
       await button('Back').click();
       await button('Next step').click();
       await page.waitForTimeout(450);
-      await button('Done').click();
-      if (!(await page.getByText('You may be thinking').count())) wrong.push(`${snippet.id} ${id}: Done did not go back`);
+      await button('Finish watching').click();
+      if (!(await page.getByText('You may be thinking').count())) wrong.push(`${snippet.id} ${id}: it did not go back`);
       runs++;
     }
-  }
+  await context.close();
+  }));
   return { ok: runs === 36 && hidden.length + wrong.length + errors.length === 0, runs, steps, hidden, wrong, errors };
 }

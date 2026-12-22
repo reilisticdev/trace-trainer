@@ -36,7 +36,7 @@ async page => {
   };
 
   // A wrong tap: "Program ends" comes back, by the button or by tapping the line again.
-  await start(375, 740, false);
+  await start(375, 740, false, { open: 'running-total', traces: { 'running-total': { stops: 0, session: { index: 2 } } } });
   await line(3); await settle();
   await button('Change line').click(); await settle();
   result.undoneByButton = await button('Program ends').count();
@@ -44,6 +44,7 @@ async page => {
   await line(3); await settle(); await line(3); await settle();
   result.undoneByLine = await button('Program ends').count();
 
+  await start(375, 740, false);
   // An empty answer, or only spaces, is refused with the browser's own message.
   await line(1);
   const refused = async v => {
@@ -79,6 +80,7 @@ async page => {
     await page.reload();
     await page.addStyleTag({ content: 'html { font-size: 32px }' });
     await look(`${size} complete`);
+    await button('Show a summary for my teacher').click(); await look(`${size} summary`);
   }
   const ok = result.undoneByButton === 1 && result.undoneByLine === 1 && result.focusKept === '3' && result.emptyRefused && result.spacesRefused && result.cutOff.length === 0;
   return { ok, ...result };

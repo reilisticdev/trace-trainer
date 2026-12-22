@@ -1,16 +1,20 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SnippetNav } from './components/SnippetNav.tsx'
+import { Teachers } from './components/Teachers.tsx'
 import { Tracer, type Progress } from './components/Tracer.tsx'
 import snippetsJson from './data/snippets.json'
 import beliefsJson from './data/beliefs.json'
 import { restore } from './engine/session.ts'
 import { addRetest, failRetest, passStep, retestSnippet } from './engine/queue.ts'
-import type { Snippet } from './engine/types.ts'
+import { summary } from './engine/summary.ts'
+import type { Belief, Snippet } from './engine/types.ts'
 import { read, write } from './storage.ts'
-import { useRetests } from './useRetests.ts'
+import { useNamed, useRetests } from './useRetests.ts'
 
 const snippets = snippetsJson as unknown as Snippet[]
+const beliefs = beliefsJson as Belief[]
 const progressKey = 'trace-trainer.progress'
+const finishedKey = 'trace-trainer.finished'
 
 /** Saved traces by snippet id, and the snippet that was open. */
 function loadProgress(): { open: number; traces: Record<string, Progress> } {
@@ -25,18 +29,34 @@ function loadProgress(): { open: number; traces: Record<string, Progress> } {
   return { open: Math.max(0, snippets.findIndex((s) => s.id === saved.open)), traces }
 }
 
+/** The app, or the page for teachers at #teachers. */
 export function App() {
+  const [hash, setHash] = useState(location.hash)
+  useEffect(() => {
+    const update = () => setHash(location.hash)
+    addEventListener('hashchange', update)
+    return () => removeEventListener('hashchange', update)
+  }, [])
+  return hash === '#teachers' ? <Teachers snippets={snippets} beliefs={beliefs} /> : <Trainer />
+}
+
+function Trainer() {
   const [saved] = useState(loadProgress)
   const [index, setIndex] = useState(saved.open)
   const snippet = snippets[index]
   const [retests, setRetests] = useRetests()
+  const [named, addNamed] = useNamed(retests)
   const retest = retestSnippet(snippets, retests, index)
-  const waiting = beliefsJson.filter((b) => retests.some((r) => r.belief === b.id))
+  const waiting = beliefs.filter((b) => retests.some((r) => r.belief === b.id)).length
 
   // Kept across snippets and reloads, so a wrong tap or a refresh loses nothing.
   const progress = useRef(saved.traces)
-  const finished = () => snippets.filter((s) => progress.current[s.id]?.session.index === s.steps.length).map((s) => s.id)
-  const [done, setDone] = useState(finished)
+  // Ticks stay once earned, even while a snippet is being traced again.
+  const [done, setDone] = useState(() => {
+    const before = read(finishedKey)
+    return snippets.filter((s) => (Array.isArray(before) && before.includes(s.id)) || saved.traces[s.id]?.session.index === s.steps.length).map((s) => s.id)
+  })
+  useEffect(() => write(finishedKey, done), [done])
 
   function open(i: number) {
     setIndex(i)
@@ -62,9 +82,9 @@ export function App() {
         </div>
       </header>
       <h2 id="snippet" tabIndex={-1} className="pt-3 pb-1 text-2xl font-bold">{snippet.title}</h2>
-      {waiting.length > 0 && (
+      {waiting > 0 && (
         <p className="pb-2 text-sm">
-          To check again: {waiting.length} {waiting.length === 1 ? 'idea' : 'ideas'} from earlier, on another snippet.
+          To check again: {waiting} {waiting === 1 ? 'idea' : 'ideas'}{retest !== null && `, next on snippet ${retest + 1}`}.
         </p>
       )}
       <Tracer
@@ -75,18 +95,25 @@ export function App() {
         saved={progress.current[snippet.id]}
         onSave={(p) => {
           progress.current[snippet.id] = p
-          setDone((old) => (old.join() === finished().join() ? old : finished()))
+          if (p.session.index === snippet.steps.length) setDone((old) => (old.includes(snippet.id) ? old : [...old, snippet.id]))
           write(progressKey, { open: snippet.id, traces: progress.current })
         }}
         hasExample={index === 0}
         onPassed={(step) => {
           const left = passStep(retests, step, snippet.id)
           setRetests(left)
-          return beliefsJson.filter((b) => retests.some((r) => r.belief === b.id) && !left.some((r) => r.belief === b.id)).map((b) => b.name)
+          return beliefs.filter((b) => retests.some((r) => r.belief === b.id) && !left.some((r) => r.belief === b.id)).map((b) => b.name)
         }}
         onMissed={(belief) => setRetests((q) => failRetest(q, belief, snippet.id))}
-        onConfirm={(belief) => setRetests((q) => addRetest(q, belief, snippet.id))}
+        summary={named.length ? summary(beliefs, named, retests, done.length, snippets.length) : null}
+        onConfirm={(belief) => {
+          addNamed(belief)
+          setRetests((q) => addRetest(q, belief, snippet.id))
+        }}
       />
+      <footer className="border-t border-rule pt-2 pb-[80vh] text-sm md:pb-4">
+        <a href="#teachers" className="inline-flex min-h-11 items-center font-bold text-pen underline">For teachers: the five ideas on one page</a>
+      </footer>
     </main>
   )
 }

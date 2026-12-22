@@ -56,6 +56,13 @@ async page => {
   }
   await page.getByText('Trace complete').waitFor();
   await axe('complete');
+  await page.goto('http://localhost:5173/#teachers');
+  await page.getByRole('heading', { level: 1, name: /^Five wrong ideas/ }).waitFor();
+  await axe('teachers');
+  const teachersFocus = await page.evaluate(() => document.activeElement?.tagName);
+  if (teachersFocus !== 'H1') lostFocus++;
+  await page.getByRole('link', { name: 'Back to the app' }).click();
+  await page.locator('#snippet').waitFor();
 
   await page.evaluate(() => localStorage.clear());
   await page.reload();
@@ -67,7 +74,7 @@ async page => {
   await page.getByRole('button', { name: 'Next step' }).click(); await axe('runs split');
   await page.getByRole('button', { name: 'To the end' }).click(); await axe('runs over');
   await page.waitForTimeout(450);
-  await page.getByRole('button', { name: 'Done' }).click();
+  await page.getByRole('button', { name: 'Finish watching' }).click();
   await page.waitForTimeout(450);
   await page.getByRole('button', { name: 'Start my own trace' }).click();
   const click = n => page.locator(`button[data-line="${n}"]`).click();

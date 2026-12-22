@@ -1,0 +1,14 @@
+import type { Retest } from './queue.ts'
+import type { Belief } from './types.ts'
+
+/** What a learner can choose to show a teacher. Plain text, with no name, mark or date. */
+export function summary(beliefs: Belief[], named: string[], queue: Retest[], finished: number, total: number): string {
+  const lines = beliefs
+    .filter((b) => named.includes(b.id))
+    .map((b) =>
+      queue.some((r) => r.belief === b.id)
+        ? `- May think: ${b.name}. Not checked again yet.`
+        : `- Earlier seemed to think: ${b.name}. Got it right once since, on another snippet.`,
+    )
+  return ['Trace trainer summary', `Snippets finished: ${finished} of ${total}`, ...lines, 'This is not a mark, and the app can be wrong.'].join('\n')
+}
