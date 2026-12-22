@@ -55,6 +55,14 @@ async page => {
   result.emptyRefused = await refused('');
   result.spacesRefused = await refused('   ');
 
+  // The example goes on to the two runs even when the right answer is tried.
+  await start(375, 740, false);
+  await button('Try an example mistake').click(); await settle();
+  await button('10').click(); await settle();
+  await button('Watch that idea run beside Delphi').click(); await settle();
+  await button('Next step').click();
+  result.exampleRuns = await page.getByText('The runs split here').count();
+
   for (const [width, height] of [[320, 568], [375, 740]]) {
     const size = `${width}`;
     await start(width, height, false);
@@ -83,6 +91,6 @@ async page => {
     await button('Show a summary for my teacher').click(); await look(`${size} summary`);
     if (await page.evaluate(() => document.activeElement?.id) !== 'summary') result.cutOff.push(`${size} summary: focus lost`);
   }
-  const ok = result.undoneByButton === 1 && result.undoneByLine === 1 && result.focusKept === '3' && result.emptyRefused && result.spacesRefused && result.cutOff.length === 0;
+  const ok = result.undoneByButton === 1 && result.undoneByLine === 1 && result.focusKept === '3' && result.emptyRefused && result.spacesRefused && result.exampleRuns === 1 && result.cutOff.length === 0;
   return { ok, ...result };
 }

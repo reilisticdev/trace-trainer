@@ -9,7 +9,8 @@ import { join } from 'node:path'
 const order = ['split', 'title', 'exam', 'trace', 'watch', 'retest', 'honest', 'offline', 'teachers', 'checked', 'end']
 // `pnpm video join` only joins what has been filmed already.
 const wanted = process.argv.length > 2 ? process.argv.slice(2).filter((s) => s !== 'join') : order
-const url = process.env.APP_URL ?? 'https://trace-trainer.vercel.app/'
+const url = process.env.APP_URL ?? ''
+if (!url) throw new Error('Set APP_URL, so that every scene shows the same version of the app')
 const root = join(import.meta.dirname, '..', '..')
 const home = process.env.VOICE_HOME ?? ''
 const rate = 48000

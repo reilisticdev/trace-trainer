@@ -16,7 +16,7 @@ export function RunTable({ rows, owner }: Props) {
   return (
     <table className="w-full table-fixed border-collapse text-center text-sm tabular-nums xl:text-base">
       <caption className="pb-1 text-left text-lg font-bold">Both runs so far</caption>
-      <thead className="text-sm">
+      <thead className="text-sm xl:sticky xl:top-0">
         <tr>
           <th scope="colgroup" colSpan={2} className={`${cell} ${middle} bg-marker text-white`}>{owner}</th>
           <th scope="colgroup" colSpan={2} className={`${cell} bg-pen text-white`}>Delphi</th>

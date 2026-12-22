@@ -1,12 +1,12 @@
 # Trace trainer: find out why your Delphi trace went wrong
 
-A trace practice app for South African matric (Grade 12) IT learners. When a trace goes wrong it stops at
-that entry, asks one short question, and names the wrong idea that would explain it, or says it is not sure.
-Then it runs the program twice, side by side: once *as if that idea were true*, and once as Delphi runs it.
-You see the exact line where the two runs split, and why.
+A trace practice app for South African matric (Grade 12) IT learners. If you give the same wrong answer twice and
+it fits one wrong idea, the app asks a short question. If your answer fits that idea too, it names the idea and runs
+the program twice, side by side: once *as if that idea were true*, and once as Delphi runs it. You see the exact line
+where the two runs split, and why. If nothing fits, it says it is not sure.
 
-- **Try it:** https://trace-trainer.vercel.app. Press **Try an example mistake** to see the whole idea in
-  two taps, with no Delphi needed. Then watch the two runs.
+- **Try it:** https://trace-trainer.vercel.app. Press **Try an example mistake**. Two taps name
+  the idea and a third starts the two runs. You don't need to know Delphi.
 - **Watch it:** the 1:50 video above has a voice and captions.
 - **Code:** https://github.com/reilisticdev/trace-trainer
 
@@ -26,7 +26,7 @@ not tell them why. The same is true of a trace table: it can show *where* you we
 belief* took you there.
 
 Tracing is examined. I checked eight IT Paper 2s from the Department of Basic Education (DBE), which sets
-the national exams, from 2022 to 2026. The newest, May/June 2026, has a six-mark trace table in Delphi. Two
+the national exams, from 2022 to 2026. The newest I found published, May/June 2026, has a six-mark trace table in Delphi. Two
 from 2023 have trace tables drawn from flowcharts. Four of the other five have smaller code-reading questions
 ([my notes](research.md)).
 
@@ -62,14 +62,14 @@ diagnostic reports do not cover IT, so I make no claim about how many learners t
 ![Retest passed, on a different snippet](screenshots/5-retest-passed.png)
 
 Five beliefs, across six snippets. Published work records one of them in a few university students, and mistakes
-close to three of the others. I found no measured rate among school learners for any of the five, so a classroom study would
-have to confirm them all ([evidence](evidence.md)):
+close to two of the others. I found no rate I could rely on among school learners for any of the five, so a classroom
+study would have to confirm them all ([evidence](evidence.md)):
 
 | Belief | Support |
 |---|---|
 | The third number in `copy` is where to stop | A DBE paper offers it as a wrong option |
-| A `while` loop always runs at least once | [4 of 67 first-year students][sychev] in one study in Russia started a loop without checking it |
-| The total starts again on every pass | A [close match][reset] is listed for Scratch. One school study it cites looked for it and found none |
+| A `while` loop always runs at least once | [4 students in a study of 67 first-years][sychev] in Russia did this. Its loop questions had 63 and 47 answers |
+| The total starts again on every pass | A [close match][reset] is listed for Scratch. Of the two school studies it cites, one found it in 0 of 57 learners. The other is listed at over 96%, which I could not check |
 | `DIV` and `MOD` are the other way round | A [2024 Cambridge examiner report][cie] lists `MOD` used for `DIV` as a common error |
 | The `for` loop stops before its last value | Hypothesis. I found no direct support |
 
@@ -86,10 +86,8 @@ together, to the line where they part. Setting a wrong idea against what really 
 called cognitive conflict. Combined with visualisation, it helped novices build better mental models of
 assignment in an [initial study][conflict]. That study was not about tracing, Delphi or this app.
 
-The teacher page has a reason too. In a study of [181 science teachers][sadler], they picked out the most common
-wrong answer on 42.7% of the questions that had one, on average. Classes learned more on those questions when the
-teacher knew both the subject and the common wrong answer. That was volunteers teaching school science, not
-programming, and it shows a link, not a cause.
+The teacher page has a reason too: in a study of [181 science teachers][sadler], classes learned more where the
+teacher knew both the subject and the common wrong answer. It shows a link, not a cause, and is not about programming.
 
 The rest of what is new is the setting: Delphi tracing as South African learners are examined on it, on a
 phone, offline.
@@ -110,13 +108,14 @@ in the table, or anything two explanations fit.
 - **Phone first, like an answer book:** your entries in blue, mistakes circled in red.
 - **Offline:** an installable web app, about 130 KB to download and 350 KB stored, for learners who cannot
   count on data. No account, and a trace in progress survives a reload.
-- **No interpreter and no AI model at runtime:** each snippet is a small hand-written program that
+- **No interpreter and no AI model at runtime:** each snippet is a small program that
   generates the right answer, each believer's answer and the likely slips ahead of time. The app only
   compares. The same input always gets the same diagnosis.
 - **Checked against a compiler:** every step of all six snippets matches Free Pascal 3.2.2 in Delphi mode
   ([evidence](../tests/pascal/README.md)). This is not Embarcadero Delphi.
 - **Accessible:** automated checks found no violations on 13 screen states, and a mistake-free trace works
-  by keyboard alone. Motion can be turned off, and text can be doubled in size.
+  by keyboard alone. It follows the device's reduced-motion setting, and nothing in the answer panel is cut off at
+  200% text.
 
 ## What was hard
 
@@ -132,11 +131,10 @@ or copying the wrong value. Each is now blocked and has a test.
 
 | Question | Result |
 |---|---|
-| Could one belief be mistaken for another? | No. At the step where a belief first shows up, no other belief gives the same answer (unit tests) |
+| Could one belief be mistaken for another? | Not among these five. At the step where each first shows up, no other gives the same answer (unit tests) |
 | Is a slip (a typo, a wrong tap, a skipped row) mistaken for a belief? | Of 439 simulated slips at steps where a belief is possible, 5 (1.1%) brought up its follow-up question. Three of them are an early "Program ends" |
 | What happens with traces written by AI "students"? | In 24 traces, 8 had no mistake. In 6, the app asked the follow-up question for the belief the AI had been told to hold, and never for a different one. In 10 it said "not sure" |
-| Are the two runs right? | Yes, for all 12 snippet and belief pairs, line by line, against versions written separately by hand |
-| Can the learner see both runs at once? | At 323 of 330 steps, over 36 runs on three screen sizes. The other 7 are on a phone 320 pixels wide, where the two lines are too far apart, and the panel still names both |
+| Are the two runs right? | Yes, for all 12 snippet and belief pairs, line by line, against a second, separately written version |
 | Does the live site work offline? | Yes, on phone and desktop sizes, with the network cut |
 
 Read these carefully. The slips are ones I thought of. Tapping "Program ends" too early brings up the
@@ -149,24 +147,29 @@ more** by using it.
 
 ## Plan to evaluate with learners
 
+The [study kit](study-kit.md) is ready: two matched tests with a marking key, a coding sheet for the raters, a
+week-by-week timeline, and the one main result, decided in advance. No school has agreed to it yet.
+
 With one or two Grade 11 or 12 classes, ideally 20 to 40 learners, with approval from the school and,
-where needed, the provincial education department, and guardians' consent for anyone under 18:
+where needed, the provincial education department, and guardians' consent for anyone under 18. Learners must agree
+too, may stop at any time, and results never count for marks:
 
 1. **Before:** a 15-minute paper trace test covering all five beliefs, marked by a teacher who has not seen
    the app.
-2. **Is the diagnosis right?** 8 to 10 learners use it while thinking aloud. Two people judge, for each
-   stop, whether the learner really held the named belief. If they agree with the app on fewer than 8 in 10
-   named beliefs, I fix the diagnosis before testing anything else.
-3. **Does it help?** Half a class uses the app for two sessions while half traces on paper. A matched test
+2. **Is the diagnosis right?** 8 to 10 learners use it while thinking aloud. For each stop, two people judge what
+   the learner believed before they see what the app named, including stops where it was not sure, so missed ideas
+   are counted too. These learners do not join step 3. If the two agree with the app on fewer than 8 in 10 named
+   beliefs, I fix the diagnosis before testing anything else.
+3. **Does it help?** Learners are split at random. Half use the app for two sessions. Half trace the same programs
+   on paper, with a teacher marking and explaining, so both halves get feedback. A matched test on new programs
    compares the halves, then they swap.
 4. **Did it last?** Another matched test two weeks later. By then both halves have used the app, so it checks
    what lasts, not app against paper.
 5. **Teacher review** of the snippets and wording for exam accuracy, and testing on low-end Android phones.
 6. **Honest reporting** of group sizes and null results. A class this size can expose problems but cannot prove a gain.
 
-## What is next
+After that come more snippets and beliefs, grounded in what learners actually write.
 
-The classroom study above, then more snippets and beliefs, grounded in what learners actually write.
 
 ## How AI was used
 

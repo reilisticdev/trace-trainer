@@ -11,7 +11,8 @@ interface Props {
 /** Scrolls the wrong row into view. On a phone it sits just above the answer panel, whatever its height. */
 export function reveal(row: Element | null) {
   const panel = document.querySelector('[data-panel]')
-  if (!row || !panel) return
+  // Behind the page for teachers nothing has a size, so there is nothing to scroll.
+  if (!row || !panel?.getClientRects().length) return
   if (getComputedStyle(panel).position !== 'fixed') return row.scrollIntoView({ block: 'nearest' })
   window.scrollBy(0, row.getBoundingClientRect().bottom + 12 - panel.getBoundingClientRect().top)
 }
@@ -21,7 +22,7 @@ export function TraceTable({ snippet, title, rows, wrong }: Props) {
   return (
     <table className="w-full table-fixed border-collapse text-center text-sm tabular-nums xl:text-base">
       <caption className="pb-1 text-left text-lg font-bold">{title}</caption>
-      <thead>
+      <thead className="xl:sticky xl:top-0">
         <tr>
           {['Line', ...snippet.columns.map((c) => c.label)].map((label) => (
             <th key={label} scope="col" className="border border-rule bg-shade px-0.5 py-1 align-bottom text-xs break-words xl:text-sm">{label.replace(' ?', '\u00a0?')}</th>

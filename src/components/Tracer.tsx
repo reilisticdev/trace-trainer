@@ -3,6 +3,7 @@ import { AnswerBar } from './AnswerBar.tsx'
 import { CodeBlock } from './CodeBlock.tsx'
 import { Feedback } from './Feedback.tsx'
 import { Icon } from './Icon.tsx'
+import { FollowTable } from './FollowTable.tsx'
 import { RunTable } from './RunTable.tsx'
 import { SplitRun } from './SplitRun.tsx'
 import { Summary } from './Summary.tsx'
@@ -156,7 +157,15 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
       </section>
 
       <section className="pt-4 md:col-start-2 md:row-start-2 xl:col-start-3 xl:row-start-1 xl:pt-0">
-        {runs && watched !== null ? <RunTable rows={runs.rows.slice(0, watched + 1)} owner={owner} /> : <TraceTable snippet={snippet} title={example ? 'Example trace table' : 'Your trace table'} rows={shown} wrong={session.stopped?.entry} />}
+        {runs && watched !== null ? (
+          <FollowTable key="runs" label="Both runs so far" rows={watched}>
+            <RunTable rows={runs.rows.slice(0, watched + 1)} owner={owner} />
+          </FollowTable>
+        ) : (
+          <FollowTable key="trace" label="Trace table" rows={shown.length + (session.stopped ? 1 : 0)}>
+            <TraceTable snippet={snippet} title={example ? 'Example trace table' : 'Your trace table'} rows={shown} wrong={session.stopped?.entry} />
+          </FollowTable>
+        )}
       </section>
 
       <div

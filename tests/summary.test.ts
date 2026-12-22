@@ -9,7 +9,7 @@ it('separates ideas still waiting from ideas passed since, and leaves out the re
   const text = summary(beliefs, ['while-runs-first', 'div-mod-swapped'], [{ belief: 'while-runs-first', from: 'running-total' }], 3, 6)
   expect(text).toBe(
     [
-      'Trace trainer summary',
+      'Trace trainer summary for my teacher',
       'Snippets finished: 3 of 6',
       '- May think: a while loop always runs at least once. Still to be retested on another snippet.',
       '- Earlier seemed to think: DIV and MOD are the other way round. Got it right once since, on another snippet.',

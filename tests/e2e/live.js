@@ -61,8 +61,21 @@ async page => {
     await page.getByRole('button', { name: '15', exact: true }).click();
     const example = await page.getByText('You may be thinking').textContent();
     await page.waitForTimeout(450);
+    await page.getByRole('button', { name: 'Watch that idea run beside Delphi' }).click();
+    await page.getByRole('button', { name: 'Next step' }).click();
+    const split = await page.getByText('The runs split here').count();
+    await page.getByRole('button', { name: 'To the end' }).click();
+    const prints = (await page.locator('[data-panel] dd').filter({ hasText: 'Printed:' }).allInnerTexts()).join(' | ');
+    await page.waitForTimeout(450);
+    await page.getByRole('button', { name: 'Finish watching' }).click();
+    await page.waitForTimeout(450);
     await page.getByRole('button', { name: 'Start my own trace' }).click();
     const exampleLeftNothing = (await page.getByText('To check again').count()) === 0 && (await page.getByText('Your first row will appear here').count()) === 1;
+
+    // The page for teachers, still offline.
+    await page.getByRole('link', { name: /^For teachers/ }).click();
+    const teachers = await page.getByRole('heading', { level: 2 }).count();
+    await page.getByRole('link', { name: 'Back to the app' }).click();
 
     // A reload keeps the open snippet and its rows.
     await page.locator('[data-snippet="1"]').click();
@@ -98,13 +111,13 @@ async page => {
     for (const step of second.steps.slice(0, catches + 1)) await answer(second, step.answer);
     const cleared = (await page.getByText('To check again').count()) === 0;
 
-    report[name] = { worker, manifest, offline, font, completed, overflow, lostFocus, example, exampleLeftNothing, kept, survivesDamage, named, offered, cleared };
+    report[name] = { worker, manifest, offline, font, completed, overflow, lostFocus, example, split, prints, teachers, exampleLeftNothing, kept, survivesDamage, named, offered, cleared };
   }
   await setOffline(false);
   // Chrome drops its own spare request for the icons when the page reloads. They are checked above.
   const unexpected = failed.filter(f => !/^icon-\d+\.png net::ERR_ABORTED/.test(f));
   const ok = errors.length === 0 && unexpected.length === 0 && Object.values(report).every(r =>
     r.manifest.icons.every(s => s === 200) && r.offline && r.font && r.completed === snippets.length && r.overflow === 0 && r.lostFocus === 0 &&
-    r.example && r.exampleLeftNothing && r.kept === '1:5' && r.survivesDamage && r.named && r.offered && r.cleared);
+    r.example && r.split === 1 && r.prints === 'Printed: 11, 13, 19 | Printed: 10, 12, 18' && r.teachers === 6 && r.exampleLeftNothing && r.kept === '1:5' && r.survivesDamage && r.named && r.offered && r.cleared);
   return { ok, ...report, errors, unexpected };
 }

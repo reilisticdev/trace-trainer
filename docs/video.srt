@@ -15,57 +15,57 @@ At the while loop, they split.
 One run prints 11, 13 and 19. Delphi prints 10, 12 and 18. A cross on paper never shows you that.
 
 5
-00:00:18,433 --> 00:00:22,733
-Trace trainer finds the idea behind a mistake, then lets you watch it run.
+00:00:18,433 --> 00:00:23,613
+Trace trainer looks for the idea behind a mistake. If it can name one, you can watch it run.
 
 6
-00:00:23,400 --> 00:00:34,280
-In South Africa, the final school IT exam asks learners to read code by hand. In November 2024, one question asked which code takes the month out of a date.
+00:00:24,267 --> 00:00:33,317
+In South Africa, the final school IT exam asks learners to read code by hand. This 2024 question wants the month out of a date.
 
 7
-00:00:34,367 --> 00:00:40,687
-This option looks right, if you think the last number says where to stop. It really says how many characters to take.
+00:00:33,433 --> 00:00:39,133
+This option looks right, if you think 5 says where to stop. It really says how many characters to take.
 
 8
-00:00:41,700 --> 00:00:46,400
+00:00:40,133 --> 00:00:44,833
 In the app, you are the computer. Tap the line that runs next, then give its result.
 
 9
-00:00:46,400 --> 00:00:50,567
-Now a mistake. The condition is false, but this learner runs the loop anyway.
+00:00:44,833 --> 00:00:49,653
+Now a mistake. The condition is false, but this example learner runs the loop anyway.
 
 10
-00:00:50,567 --> 00:00:54,597
+00:00:49,667 --> 00:00:53,697
 The same wrong answer, twice. So the app asks one short question.
 
 11
-00:00:55,633 --> 00:00:59,873
+00:00:54,733 --> 00:00:58,973
 Now it can name the idea: that a while loop always runs at least once.
 
 12
-00:01:00,667 --> 00:01:05,537
+00:00:59,767 --> 00:01:04,637
 The learner steps through both runs, and sees the exact line where the idea goes wrong.
 
 13
-00:01:09,900 --> 00:01:15,840
+00:01:09,000 --> 00:01:14,940
 Later, the same idea is tested in a different program. This time the learner checks first, and passes.
 
 14
-00:01:17,033 --> 00:01:21,553
+00:01:16,133 --> 00:01:20,653
 When a mistake fits no idea, the app says it is not sure. It does not guess.
 
 15
-00:01:22,567 --> 00:01:27,397
+00:01:21,667 --> 00:01:26,497
 Once it has loaded, it needs no data. With the network off, your trace is still there.
 
 16
-00:01:28,200 --> 00:01:33,770
+00:01:27,300 --> 00:01:32,870
 Teachers get one page to print: five wrong ideas, and a question to ask the class about each.
 
 17
-00:01:34,767 --> 00:01:42,827
-All six programs match compiled Pascal, step for step. No learner has tested the app yet. That comes next, and the study is planned.
+00:01:33,867 --> 00:01:42,557
+Every step of all six programs matches compiled Pascal. No learner has tested the app yet. A classroom study is planned, and still needs approval.
 
 18
-00:01:44,033 --> 00:01:48,613
+00:01:43,767 --> 00:01:48,347
 It is free, on a phone or a laptop. Open it, and try the example mistake.

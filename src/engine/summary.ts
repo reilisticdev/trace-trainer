@@ -10,5 +10,5 @@ export function summary(beliefs: Belief[], named: string[], queue: Retest[], fin
         ? `- May think: ${b.name}. Still to be retested on another snippet.`
         : `- Earlier seemed to think: ${b.name}. Got it right once since, on another snippet.`,
     )
-  return ['Trace trainer summary', `Snippets finished: ${finished} of ${total}`, ...lines, 'Only ideas the app could name are listed. This is not a mark, and the app can be wrong.'].join('\n')
+  return ['Trace trainer summary for my teacher', `Snippets finished: ${finished} of ${total}`, ...lines, 'Only ideas the app could name are listed. This is not a mark, and the app can be wrong.'].join('\n')
 }

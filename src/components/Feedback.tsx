@@ -34,10 +34,12 @@ export function Feedback({ snippet, step, belief, skippedCondition, example, pic
     reveal(document.querySelector('[data-wrong]'))
   }, [picked])
   const named = belief && picked === belief.probe.believer
+  // The example always goes on to the two runs, whichever answer is tried.
+  const watch = named || (belief && example && picked !== null)
   const next = (
     <button
       type="button"
-      className={`mt-3 min-h-11 w-full rounded px-5 font-bold ${named ? 'border-2 border-pen text-pen hover:bg-shade' : 'bg-pen text-white hover:bg-ink'}`}
+      className={`mt-3 min-h-11 w-full rounded px-5 font-bold ${watch ? 'border-2 border-pen text-pen hover:bg-shade' : 'bg-pen text-white hover:bg-ink'}`}
       onClick={onContinue}
     >
       {continueLabel}
@@ -98,19 +100,21 @@ export function Feedback({ snippet, step, belief, skippedCondition, example, pic
       {picked !== null && (
         <div className="space-y-2 pt-3" role="status" tabIndex={-1} ref={result}>
           <p className="font-bold">
-            {picked === probe.believer
+            {example && !named
+              ? `${picked === probe.correct ? 'That is right.' : 'Not that one.'} The learner chose ${probe.options[probe.believer]}, so they may think that ${belief.name}.`
+              : picked === probe.believer
               ? `You may be thinking that ${belief.name}.`
               : picked === probe.correct
                 ? 'Correct here, so it may have been a slip.'
                 : 'Not that either.'}
           </p>
           <p>{belief.explanation}</p>
-          {named && (
+          {watch && (
             <button type="button" className="mt-2 min-h-11 w-full rounded bg-pen px-3 py-2 leading-tight font-bold text-white hover:bg-ink" onClick={onWatch}>
               {example ? 'Watch that idea run beside Delphi' : 'Watch your idea run beside Delphi'}
             </button>
           )}
-          {!named && <p>The right row: {describe(snippet, step)}</p>}
+          {!watch && <p>The right row: {describe(snippet, step)}</p>}
           {next}
         </div>
       )}

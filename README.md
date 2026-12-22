@@ -21,7 +21,7 @@ No learner has tested it yet. See the [evaluation](docs/evaluation.md) for what 
 
 ## How it works
 
-Each snippet is a small hand-written TypeScript program in `scripts/snippets.ts`, not a Delphi interpreter.
+Each snippet is a small TypeScript program in `scripts/snippets.ts`, not a Delphi interpreter.
 Ahead of time, a generator works out for every step the right answer, the answer each wrong idea would
 give, and the ordinary slips that could look like one. It also runs each program from start to finish under
 each wrong idea. The app only compares against the resulting JSON, so it works offline with no back end,
@@ -58,7 +58,7 @@ pnpm test:browser   # phone, laptop, keyboard, accessibility and offline checks
 pnpm test:live      # the same flow against the deployed site
 pnpm evaluate       # simulated slips, writes docs/evaluation-slips.md
 pnpm replay         # AI persona traces, writes docs/evaluation-personas.md
-pnpm video          # films the demo from the app, frame by frame, with a voice and captions
+pnpm video          # films the demo from the app, frame by frame, with a voice and captions. Set APP_URL to the app to film
 pnpm pdf            # the version for judges, docs/trace-trainer-entry.pdf
 ```
 

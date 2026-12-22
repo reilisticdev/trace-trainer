@@ -1,6 +1,6 @@
 # Evidence for the write-up (checked 22 Dec 2026)
 
-## Lead with this: the DBE's own distractor
+## The main example: the DBE's own distractor
 
 In [November 2024 IT Paper 2](https://www.education.gov.za/LinkClick.aspx?fileticket=sRNTjUv9-6E%3d&tabid=5193&portalid=0&mid=13720),
 question 5.1.1 asks which code extracts the month from a `dd/mm/yyyy` string:
@@ -27,7 +27,7 @@ application of the idea to Delphi tracing, not the invention.
   engine. Their tutor also uses refutation texts. University students, not Delphi.
 - Sekiya, T. and Yamaguchi, K. (2013). Tracing quiz set to identify novices' programming misconceptions.
   Koli Calling, 87-95. [doi:10.1145/2526968.2526978](https://doi.org/10.1145/2526968.2526978). Bibliographic
-  record only, so cite it only for what its title says.
+  record only, so it is cited only for what its title says.
 - Ma, L. et al. (2008). Using cognitive conflict and visualisation to improve mental models held by novice
   programmers. SIGCSE, 342-346. [doi:10.1145/1352135.1352253](https://doi.org/10.1145/1352135.1352253).
   [Abstract read](https://strathprints.strath.ac.uk/id/eprint/32524): visualisation, alone or with cognitive
@@ -38,8 +38,8 @@ application of the idea to Delphi tracing, not the invention.
 ## DBE NSC diagnostic reports: no IT coverage
 
 The [DBE reports page](https://www.education.gov.za/Resources/Reports.aspx) lists three books each for
-2024 and 2025. None of the six contains the words "Information Technology". **Do not cite them as
-evidence about IT learners or tracing.** They cannot be used for that.
+2024 and 2025. None of the six contains the words "Information Technology". They say nothing about IT learners
+or tracing, so the write-up does not use them for that.
 
 ## Status of each belief
 
@@ -58,12 +58,12 @@ evidence about IT learners or tracing.** They cannot be used for that.
 - **While runs first.** Sychev and Denisov (2023), *Computers* 12(10), 192,
   [doi:10.3390/computers12100192](https://doi.org/10.3390/computers12100192), web full text read. Of 67 first-year
   students in Russia, 4 started the first pass of a precondition loop without testing it. The loop questions had
-  63 and 47 respondents, so do not turn this into a percentage.
+  63 and 47 respondents, so the write-up gives no percentage.
 - **Reset on every pass.** progmiscon.org,
   [ResetStateEachLoopIteration](https://progmiscon.org/misconceptions/Scratch/ResetStateEachLoopIteration/) (Scratch),
   entry read, originals not. Each pass is thought to start from the state before the loop. It cites Hartmann et al.
   (2022), where 0 of 57 pupils made the error, and Grover and Basu (2017), whose "more than 96%" looks like an
-  overall wrong-answer rate. Do not quote that figure.
+  overall wrong-answer rate. The write-up says it could not be checked.
 - **Third number in copy.** Cambridge 9618 examiner report, June 2023, Paper 22 Q8(a)
   ([mirror copy](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_er.pdf)):
   candidates often gave the whole string's length as the third parameter of `MID`. That fits an end-position
@@ -102,7 +102,7 @@ This table covers Sorva and the DBE papers only. Newer findings are above.
 |---|---|
 | A while loop runs before it checks | Area only (while loops) |
 | The total starts again on every pass | Area only (variables, initialisation) |
-| The for loop stops before its last value | None found. Keep only as a stated hypothesis |
+| The for loop stops before its last value | None found. Stated only as a hypothesis |
 | DIV and MOD are swapped | The DBE papers show MOD is examined |
 | The third number in copy is where to stop | DBE Nov 2024 Paper 2 Q5.1.1 offers `copy(sDate,4,5)` as the wrong option for extracting the month, which is this reading. It shows examiners anticipate it, not how common it is |
 
@@ -112,8 +112,8 @@ The appendix catalogue, which may name these precisely, was not available.
 
 [ITWeb, 13 Jan 2026](https://www.itweb.co.za/article/sas-matric-it-learners-passing-but-not-mastering-subjects/lwrKx73YLr5qmg1o):
 researcher Jacqui Muller says learners "are not yet mastering their ability to identify, dissect and
-solve problems to the level that is required". Cite only as one researcher's view. Do not use the
-article's candidate figures; they look garbled.
+solve problems to the level that is required". It is one researcher's view, and is not used in
+the write-up. The article's candidate figures look garbled.
 
 ## Lister et al. (2004): novices are weak at reading and tracing code
 
@@ -124,7 +124,7 @@ Lister, R. et al. (2004). A multi-national study of reading and tracing skills i
 From the abstract: students from seven countries predicted the outcome of short code and completed
 near-complete code. "Many students were weak at these tasks, especially the latter task" (completion).
 
-Do not overstate it. These were university novices, not South African matric or Delphi students, and
+Its limits: these were university novices, not South African matric or Delphi students, and
 the weaker task was completion, not tracing.
 
 Figures from the full text, for the 556 students given all twelve multiple-choice questions. The
@@ -142,7 +142,7 @@ Their subject tables cover selected subjects, and Information Technology is not 
 Also checked the
 [2024 School Subject Report](https://www.education.gov.za/LinkClick.aspx?fileticket=HIXM2qYfTPQ%3d&tabid=92&portalid=0&mid=4359)
 (741 pages, read on 22 Dec 2026, then deleted). It never mentions Information Technology.
-**We have no official IT enrolment or pass-rate figure. The write-up must not state one.**
+**No official IT enrolment or pass-rate figure was found, so the write-up states none.**
 
 ## Strongest evidence so far
 

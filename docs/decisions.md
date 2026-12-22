@@ -68,7 +68,7 @@ Counted as the day 1 council. Next: end of day 4.
   version stays as it is until the new one is approved.
 - "Your idea, run" is now something to watch. Two markers step through the same code, one for the idea and one
   for Delphi, from the row where they split. Rows that run the same line are lined up, so an extra or missing
-  pass shows as one run waiting. The runs are generated, and written out again by hand in `tests/runs.test.ts`.
+  pass shows as one run waiting. The runs are generated, and written a second time, separately, in `tests/runs.test.ts`.
 - Three columns on a laptop, so a circled mistake sits beside its explanation. Numbered snippets replace the
   menu and show what is finished and what is due for a retest.
 - Tips show for the first five rows and after a wrong try, then make way for the code. After line 1, no tip says which line
@@ -87,3 +87,8 @@ Counted as the day 1 council. Next: end of day 4.
 - Simulated council on the new screens, scoring before these fixes: engineer 82, teacher 70, student 70 out of 100. Fixed: a double
   tap that skipped the ending, lost keyboard focus, long announcements, ticks that vanished, no reason given
   for a split, a tip that could hide the reset idea, and too much text once an idea was named.
+- Third simulated round, with a new judge who had not seen the entry: engineer 93, student 90, teacher 86, judge 68. A
+  fact-checker went through about 120 claims. The judge took most marks off because no learner has used the app, which
+  no more building can fix. Done since: a study kit with matched tests, a marking key and a coding sheet; a fairer
+  comparison (the paper half now gets feedback too); the example reaches the two runs whichever answer is tried; long
+  tables stay on a laptop screen; and nine claims reworded to say less.

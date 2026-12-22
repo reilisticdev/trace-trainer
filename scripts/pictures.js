@@ -57,7 +57,9 @@ async outer => {
   await laptop.goto(`${url}#teachers`);
   await laptop.setViewportSize({ width: 1024, height: 1160 });
   await laptop.getByRole('heading', { level: 1, name: /^Five wrong ideas/ }).waitFor();
-  await laptop.screenshot({ path: 'docs/devpost-images/5-for-teachers.png', clip: { x: 0, y: 72, width: 1024, height: 1060 } });
+  // The whole page, down to the last card.
+  const end = await laptop.evaluate(() => Math.ceil(Math.max(...[...document.querySelectorAll('main h2')].map(h => h.closest('section, article, li, div').getBoundingClientRect().bottom)) + scrollY));
+  await laptop.screenshot({ path: 'docs/devpost-images/5-for-teachers.png', fullPage: true, clip: { x: 0, y: 72, width: 1024, height: end - 60 } });
   await wide.close();
 
   // Devpost shows pictures at full column width, so phone pictures go two to a sheet.

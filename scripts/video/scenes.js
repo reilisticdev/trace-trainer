@@ -174,14 +174,18 @@ async outer => {
       await close();
     },
     async exam() {
-      await draw(`<div class="abs" style="left:170px;top:130px;width:1600px">
+      // The date, one numbered box per character. Red marks what the learner expects, blue what Delphi takes.
+      const boxes = [...'15/10/2024'].map((c, i) => `<span style="position:relative;display:inline-block;width:112px;height:128px;margin-right:-4px;border:4px solid #9aa7ba;background:#fff;text-align:center;font:700 66px/84px Consolas,monospace">${c}<small style="display:block;font:26px/26px sans-serif;color:#52607a">${i + 1}</small>${i > 2 && i < 8 ? '<i style="position:absolute;left:0;right:0;bottom:-22px;height:12px;background:#1d4ed8;opacity:var(--e,0)"></i>' : ''}${i > 2 && i < 5 ? '<i style="position:absolute;inset:0;background:#b3121d;opacity:calc(var(--d,0) * .2)"></i>' : ''}</span>`).join('');
+      await draw(`<div class="abs" style="left:170px;top:90px;width:1600px">
         <p style="font-size:40px;opacity:var(--a,0)">Grade 12 IT Paper 2, November 2024. Which code takes the month out of a date?</p>
-        <p style="margin-top:50px;font-size:108px;line-height:1.2;opacity:var(--b,0)"><code>copy(sDate,4,<span style="position:relative">5<i style="position:absolute;inset:2px -11px 4px;border:7px solid #b3121d;border-radius:50%;opacity:var(--c,0);transform:scale(calc(1.5 - var(--c,0) * .5))"></i></span>)</code></p>
-        <p style="margin-top:56px;font-size:60px;line-height:1.3;opacity:var(--d,0)">If 5 is <b class="red">where to stop</b>, 15/10/2024 gives <code>10</code></p>
-        <p style="font-size:60px;line-height:1.3;opacity:var(--e,0)">But 5 is <b class="pen">how many to take</b>, so it gives <code>10/20</code></p></div>`);
+        <p style="margin-top:36px;white-space:nowrap;opacity:var(--a,0)">${boxes}</p>
+        <p style="margin-top:44px;font-size:96px;line-height:1.2;opacity:var(--b,0)"><code>copy(sDate,4,<span style="position:relative">5<i style="position:absolute;inset:2px -11px 4px;border:7px solid #b3121d;border-radius:50%;opacity:var(--c,0);transform:scale(calc(1.5 - var(--c,0) * .5))"></i></span>)</code></p>
+        <p style="margin-top:30px;font-size:56px;line-height:1.3;opacity:var(--d,0)">If 5 is <b class="red">where to stop</b>, it gives <code>10</code></p>
+        <p style="font-size:56px;line-height:1.3;opacity:var(--e,0)">But 5 is <b class="pen">how many to take</b>, so it gives <code>10/20</code></p>
+        <p style="margin-top:20px;font-size:42px;opacity:var(--e,0)">The right code is <code>copy(sDate,4,2)</code></p></div>`);
       await open();
-      await say(1); await tween(0.4, { '--a': 1 }); await hold(3); await tween(0.4, { '--b': 1 });
-      await say(2, 0.4); await hold(0.9); await tween(0.35, { '--c': 1 }); await tween(0.35, { '--d': 1 });
+      await say(1); await tween(0.4, { '--a': 1 });
+      await say(2, 0.4); await tween(0.4, { '--b': 1 }); await hold(1.2); await tween(0.35, { '--c': 1 }); await tween(0.35, { '--d': 1 });
       await hold(Math.max(0.2, quiet - now - 2.6)); await tween(0.35, { '--e': 1 });
       await hush(0.8); await close();
     },
@@ -214,7 +218,7 @@ async outer => {
       await phone({ open: 'halving', traces: { halving: { stops: 0, session: { index: 10 } } } }, [{ belief: 'while-runs-first', from: 'running-total' }]);
       await app.locator('button[data-line="6"]').scrollIntoViewIfNeeded();
       await open();
-      await say(1); await caption('It comes back', 'A new program that needs the same idea.');
+      await say(1); await caption('It comes back', 'A new program that checks for the same idea.');
       await hold(2);
       await line(7, 0.4); await hold(0.4);
       await button('False', 0.35); sound('row'); await away();
@@ -269,7 +273,7 @@ async outer => {
         <p style="margin-top:40px;font-size:48px;opacity:var(--b,0)">All six programs match <b class="pen">compiled Free Pascal</b>, step for step.</p>
         <p style="margin-top:18px;font-size:48px;opacity:var(--c,0)">Of 439 simulated slips, <b class="pen">5</b> set off a follow-up question by mistake.</p>
         <h2 style="margin-top:72px;opacity:var(--d,0)">What has not</h2>
-        <p style="margin-top:30px;font-size:48px;opacity:var(--d,0)"><b class="red">No learner has tested it yet.</b> A classroom study is planned.</p></div>`);
+        <p style="margin-top:30px;font-size:48px;opacity:var(--d,0)"><b class="red">No learner has tested it yet.</b> A classroom study is planned, and still needs approval.</p></div>`);
       await open();
       await say(1); await tween(0.35, { '--a': 1 }); await tween(0.35, { '--b': 1 }); await hold(1.7); await tween(0.35, { '--c': 1 });
       await hold(1.4); await tween(0.35, { '--d': 1 });

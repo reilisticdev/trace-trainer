@@ -28,7 +28,7 @@ export function Teachers({ snippets, beliefs }: { snippets: Snippet[]; beliefs: 
       </div>
       <h1 ref={title} tabIndex={-1} className="pt-4 text-2xl font-bold text-balance print:pt-0 print:text-[15pt]">Five wrong ideas about tracing Delphi, and a question for each</h1>
       <p className="max-w-prose pt-1 print:max-w-none">
-        Write a question and its three answers on the board. Keep this page to yourself: it shows which is right. Learners hold up one, two or three fingers for the first, second or third answer. Then ask: “Why might someone choose that?” No devices needed.
+        Keep this page to yourself. Write a question and its answers on the board. Learners hold up one, two or three fingers. Then ask: “Why might someone choose that?”
       </p>
       <ol className="grid gap-4 pt-4 md:grid-cols-2 print:grid-cols-2 print:gap-2 print:pt-2">
         {beliefs.map(({ id, name, explanation, probe }) => {
