@@ -65,7 +65,7 @@ Diagnosing the faulty rule behind a wrong answer is an old idea: Brown and Burto
 arithmetic in [1978](https://doi.org/10.1207/s15516709cog0202_4). In programming, Sekiya and Yamaguchi published a [tracing quiz set](https://doi.org/10.1145/2526968.2526978) to
 identify misconceptions in 2013, and [Lu and Krishnamurthi](https://doi.org/10.1145/3649823) (2024) built "misinterpreters", which run
 code under a misconception, to classify university students' answers. Their tutor also
-corrects students with refutation texts.
+corrects students with short texts that state the wrong idea and explain why it is wrong.
 
 This project puts that kind of engine in the learner's hands, and shows the learner their own idea running
 to the end. Setting a wrong idea against what really happens is
