@@ -74,6 +74,7 @@ async page => {
 
     // The page for teachers, still offline.
     await page.getByRole('link', { name: /^For teachers/ }).click();
+    await page.getByRole('heading', { level: 1, name: /^Five wrong ideas/ }).waitFor();
     const teachers = await page.getByRole('heading', { level: 2 }).count();
     await page.getByRole('link', { name: 'Back to the app' }).click();
 

@@ -16,7 +16,7 @@
 | Large text and wrong taps | `tests/e2e/answer-panel.js`: 200% text at 320 and 375px, an undone line choice, empty answers | Nothing cut off in the answer panel |
 | AI review (simulated) | Several rounds of AI reviewers, on the live site and on the files ([decisions](decisions.md)) | Found a wrong follow-up question, double taps counting twice, false "Retest passed" messages and layout faults, since fixed. Retests are checked by `tests/e2e/offline-retest.js` |
 | Does it work on a phone and offline? | `tests/e2e/` at 375px; `pnpm test:live` on the live site at phone and desktop sizes | No sideways scroll or console errors; loads with the network off |
-| How big is it? | Live site, measured 22 Dec 2026 | About 130 KB to download with every offline file, 353 KB stored |
+| How big is it? | Live site, measured 22 Dec 2026 | About 136 KB to download with every offline file, 354 KB stored |
 
 Automated checks find only part of the accessibility problems. Not yet done: a screen reader, a real
 low-end Android phone, and any evidence of learning.

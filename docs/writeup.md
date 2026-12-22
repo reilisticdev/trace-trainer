@@ -106,7 +106,7 @@ in the table, or anything two explanations fit.
 ## How it is built
 
 - **Phone first, like an answer book:** your entries in blue, mistakes circled in red.
-- **Offline:** an installable web app, about 130 KB to download and 350 KB stored, for learners who cannot
+- **Offline:** an installable web app, about 136 KB to download and 354 KB stored, for learners who cannot
   count on data. No account, and a trace in progress survives a reload.
 - **No interpreter and no AI model at runtime:** each snippet is a small program that
   generates the right answer, each believer's answer and the likely slips ahead of time. The app only
