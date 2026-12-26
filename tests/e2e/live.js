@@ -108,17 +108,26 @@ async page => {
     await page.waitForTimeout(450);
     await page.getByRole('button', { name: /^Retest:/ }).click();
     const second = snippets[Number(await page.locator('[data-snippet][aria-current]').getAttribute('data-snippet'))];
-    const catches = second.steps.findIndex(s => s.predictions['while-runs-first']);
-    for (const step of second.steps.slice(0, catches + 1)) await answer(second, step.answer);
-    const cleared = (await page.getByText('To check again').count()) === 0;
+    // A pass comes only at the last step that could show the idea.
+    const catches = second.steps.findLastIndex(s => s.predictions['while-runs-first']);
+    for (const step of second.steps.slice(0, catches)) await answer(second, step.answer);
+    const early = await page.getByText('Retest passed.').count();
+    await answer(second, second.steps[catches].answer);
+    const cleared = early === 0 && (await page.getByText('To check again').count()) === 0;
 
-    report[name] = { worker, manifest, offline, font, completed, overflow, lostFocus, example, split, prints, teachers, exampleLeftNothing, kept, survivesDamage, named, offered, cleared };
+    // The link in the story opens the exam's mistake as an example.
+    await page.evaluate(() => { location.hash = '#idea-copy-end-position'; });
+    const linked = await page.getByText('The learner wrote ET.').waitFor({ timeout: 5000 }).then(() => 1, () => 0);
+    await page.evaluate(() => { location.hash = ''; });
+    await page.locator('[data-snippet][aria-current]').waitFor();
+
+    report[name] = { worker, manifest, offline, font, completed, overflow, lostFocus, example, split, prints, teachers, exampleLeftNothing, kept, survivesDamage, named, offered, cleared, linked };
   }
   await setOffline(false);
   // Chrome drops its own spare request for the icons when the page reloads. They are checked above.
   const unexpected = failed.filter(f => !/^icon-\d+\.png net::ERR_ABORTED/.test(f));
   const ok = errors.length === 0 && unexpected.length === 0 && Object.values(report).every(r =>
     r.manifest.icons.every(s => s === 200) && r.offline && r.font && r.completed === snippets.length && r.overflow === 0 && r.lostFocus === 0 &&
-    r.example && r.split === 1 && r.prints === 'Printed: 11, 13, 19 | Printed: 10, 12, 18' && r.teachers === 6 && r.exampleLeftNothing && r.kept === '1:5' && r.survivesDamage && r.named && r.offered && r.cleared);
+    r.example && r.split === 1 && r.prints === 'Printed: 11, 13, 19 | Printed: 10, 12, 18' && r.teachers === 6 && r.exampleLeftNothing && r.kept === '1:5' && r.survivesDamage && r.named && r.offered && r.cleared && r.linked);
   return { ok, ...report, errors, unexpected };
 }
