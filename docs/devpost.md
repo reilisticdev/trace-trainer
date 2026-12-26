@@ -98,7 +98,7 @@ idea, so there only the follow-up question decides.
 
 ## How it is built
 
-- **Offline and small:** an installable web app, about 136 KB to download and 354 KB stored, for learners who cannot
+- **Offline and small:** an installable web app, about 137 KB to download and 358 KB stored, for learners who cannot
   count on data. No account, and a trace in progress survives a reload.
 - **No interpreter and no AI model at runtime:** each snippet is a small program that generates the right answer, each
   believer's answer and the likely slips ahead of time. The app only compares, so the same input always gets the same
