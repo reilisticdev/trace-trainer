@@ -221,7 +221,8 @@ async outer => {
       await say(1); await caption('It comes back', 'A new program that checks for the same idea.');
       await hold(2);
       await line(7, 0.4); await hold(0.4);
-      await button('False', 0.35); sound('row'); await away();
+      await button('False', 0.35); sound('row');
+      await line(9, 0.25); await type('2', 0.2); sound('row'); await away();
       await hush(1); await close();
     },
     async honest() {

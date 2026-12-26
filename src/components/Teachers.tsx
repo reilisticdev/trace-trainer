@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react'
+import { firstShows } from '../engine/session.ts'
 import type { Belief, Entry, Snippet } from '../engine/types.ts'
 
 /** The clearest wrong answer for an idea: the first step in the app where only that idea gives it. */
 function telltale(snippets: Snippet[], belief: string) {
-  const snippet = snippets.find((s) => s.steps.some((x) => x.predictions[belief]))!
-  const step = snippet.steps.find((x) => x.predictions[belief])!
+  const { snippet, index } = firstShows(snippets, belief)
+  const step = snippet.steps[index]
   const say = (e: Entry) => {
     if (e.next === 'end') return 'the program ends'
     const column = snippet.columns.find((c) => c.id === snippet.lineColumn[e.next])!
@@ -21,7 +22,7 @@ export function Teachers({ snippets, beliefs }: { snippets: Snippet[]; beliefs: 
     title.current?.focus()
   }, [])
   return (
-    <main className="mx-auto max-w-5xl px-4 py-4 print:max-w-none print:p-0 print:text-[9.5pt] print:leading-snug">
+    <main className="mx-auto max-w-5xl px-4 py-4 print:max-w-none print:p-px print:text-[9.5pt] print:leading-snug">
       <div className="flex flex-wrap justify-between gap-3 border-b-2 border-ink pb-3 print:hidden">
         <a href="#" className="flex min-h-11 items-center font-bold text-pen underline">Back to the app</a>
         <button type="button" className="min-h-11 rounded bg-pen px-5 font-bold text-white hover:bg-ink" onClick={() => window.print()}>Print this page</button>
@@ -45,6 +46,7 @@ export function Teachers({ snippets, beliefs }: { snippets: Snippet[]; beliefs: 
               </ol>
               <p className="mt-2 border-t border-rule pt-2 print:mt-1 print:pt-1"><strong>Right: {probe.correct + 1}. This idea: {probe.believer + 1}.</strong> {explanation}</p>
               <p className="pt-1 text-sm print:text-[8.5pt]"><strong>In the app, “{sign.title}”:</strong> says {sign.wrong}. Right: {sign.right}.</p>
+              <a href={`#idea-${id}`} className="inline-flex min-h-11 items-center font-bold text-pen underline print:hidden">Watch this idea run beside Delphi</a>
             </li>
           )
         })}
@@ -58,6 +60,7 @@ export function Teachers({ snippets, beliefs }: { snippets: Snippet[]; beliefs: 
           </ul>
         </li>
       </ol>
+      <p className="hidden pt-2 print:block">Trace trainer: trace-trainer.vercel.app</p>
     </main>
   )
 }

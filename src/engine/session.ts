@@ -32,10 +32,16 @@ export function carryOn(s: Session): Session {
   return { index: s.index + 1, recheck: null, stopped: null }
 }
 
+/** The first step in the app where a belief shows. */
+export function firstShows(snippets: Snippet[], belief: string): { snippet: Snippet; index: number } {
+  const snippet = snippets.find((s) => s.steps.some((x) => belief in x.predictions))!
+  return { snippet, index: snippet.steps.findIndex((x) => belief in x.predictions) }
+}
+
 /** A ready-made mistake: the first step where a belief shows, answered that way twice. */
-export function exampleMistake(snippet: Snippet): Session {
-  const index = snippet.steps.findIndex((s) => Object.keys(s.predictions).length === 1)
-  const [wrong] = Object.values(snippet.steps[index].predictions)
+export function exampleMistake(snippet: Snippet, belief: string): Session {
+  const { index } = firstShows([snippet], belief)
+  const wrong = snippet.steps[index].predictions[belief]
   return submit(snippet, submit(snippet, { ...start, index }, wrong), wrong)
 }
 

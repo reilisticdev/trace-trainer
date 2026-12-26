@@ -1,4 +1,4 @@
-# Evidence for the write-up (checked 22 Dec 2026)
+# Evidence for the write-up (checked 22 Dec 2026, corrected 26 Dec)
 
 ## The main example: the DBE's own distractor
 
@@ -24,7 +24,23 @@ application of the idea to Delphi tracing, not the invention.
 - Lu, K.-C. and Krishnamurthi, S. (2024). Identifying and correcting programming language behavior
   misconceptions. OOPSLA. [doi:10.1145/3649823](https://doi.org/10.1145/3649823). Section 7.1 read: they built
   "misinterpreters", interpreters for a misconception, to classify answers. The closest relative of our
-  engine. Their tutor also uses refutation texts. University students, not Delphi.
+  engine. Their tutor also uses refutation texts. University students, not Delphi. Section 12 (p. 24) suggests
+  showing students a program stepping through a misinterpreter and having them find where it diverges, which is
+  close to our "your idea, run".
+- Lu, K.-C. (2025). *Identifying and Correcting Programming Language Behavior Misconceptions*. PhD, Brown University.
+  [Relevant pages read](https://lukuangchen.github.io/dissertation.pdf) on 26 Dec. Printed p. 19: some of the tutor's explanations link
+  to a version of its tracer "that contrasts the correct trace with an incorrect one". Section 6.3.2 suggests asking
+  students to compare two traces. We have not seen that view running. So running a wrong idea beside the real program
+  is **not** claimed as new, only doing so for the learner's own diagnosed idea in school-level Delphi.
+- Pozzan, G. et al. (2025). On the use of tracing to diagnose misconceptions about iteration. ISSEP 2025, 139-152.
+  [doi:10.1007/978-3-032-01222-7_11](https://doi.org/10.1007/978-3-032-01222-7_11). The page would not load, so it is cited
+  only for what its title says. A search summary mentions 35 fifth-graders. Read it before the classroom study.
+- Swidan, A., Hermans, F. and Smit, M. (2018). Programming misconceptions for school students. ICER.
+  [doi:10.1145/3230977.3230995](https://doi.org/10.1145/3230977.3230995). Abstract read: 145 participants aged 7 to 17, Scratch, 11 known
+  misconceptions. The three most common were about the order of statements, a variable holding one value, and
+  waiting for input. None is one of our five.
+- Johnson, W. L. and Soloway, E. (1985). PROUST: knowledge-based program understanding.
+  [doi:10.1109/tse.1985.232210](https://doi.org/10.1109/tse.1985.232210). Abstract read: it analyses Pascal written by novices.
 - Sekiya, T. and Yamaguchi, K. (2013). Tracing quiz set to identify novices' programming misconceptions.
   Koli Calling, 87-95. [doi:10.1145/2526968.2526978](https://doi.org/10.1145/2526968.2526978). Bibliographic
   record only, so it is cited only for what its title says.
@@ -63,7 +79,7 @@ or tracing, so the write-up does not use them for that.
   [ResetStateEachLoopIteration](https://progmiscon.org/misconceptions/Scratch/ResetStateEachLoopIteration/) (Scratch),
   entry read, originals not. Each pass is thought to start from the state before the loop. It cites Hartmann et al.
   (2022), where 0 of 57 pupils made the error, and Grover and Basu (2017), whose "more than 96%" looks like an
-  overall wrong-answer rate. The write-up says it could not be checked.
+  overall wrong-answer rate. The write-up says so and does not use it.
 - **Third number in copy.** Cambridge 9618 examiner report, June 2023, Paper 22 Q8(a)
   ([mirror copy](https://pastpapers.papacambridge.com/directories/CAIE/CAIE-pastpapers/upload/9618_s23_er.pdf)):
   candidates often gave the whole string's length as the third parameter of `MID`. That fits an end-position

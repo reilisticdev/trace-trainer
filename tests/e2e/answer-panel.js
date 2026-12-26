@@ -54,6 +54,9 @@ async page => {
   };
   result.emptyRefused = await refused('');
   result.spacesRefused = await refused('   ');
+  result.wordRefused = await refused('ten');
+  // A decimal is a real wrong idea about DIV, so it is taken as an answer.
+  result.decimalTaken = !(await refused('47.2'));
 
   // The example goes on to the two runs even when the right answer is tried.
   await start(375, 740, false);
@@ -63,6 +66,18 @@ async page => {
   await button('Next step').click();
   result.exampleRuns = await page.getByText('The runs split here').count();
 
+  // Very large text on a small phone: the comparison keeps its words whole and opens at the top.
+  await start(360, 740, true, { open: 'running-total', traces: { 'running-total': { stops: 1, picked: 1, session: { index: 3, recheck: { next: 5, value: '11' }, stopped: { entry: { next: 5, value: '11' } } } } } });
+  await button('Watch your idea run beside Delphi').click(); await settle();
+  await look('360 comparison');
+  result.tallestLine = await page.evaluate(() => Math.round(Math.max(...[...document.querySelectorAll('.margin-line li')].map(l => l.offsetHeight / parseFloat(getComputedStyle(l).lineHeight)))));
+  result.panelAtTop = await page.evaluate(() => document.querySelector('[data-panel]').scrollTop === 0);
+  await button('Next step').click();
+  // Stopped on this very row, so it must not say "a later row".
+  result.laterRow = await page.getByText('stopped on a later row').count();
+  await button('To the end').click(); await settle(); await button('Finish watching').click(); await settle();
+  result.mainAfterWatching = await page.evaluate(() => [...document.querySelectorAll('[data-panel] button')].filter(b => getComputedStyle(b).backgroundColor === 'rgb(29, 78, 216)').map(b => b.textContent).join('|'));
+
   for (const [width, height] of [[320, 568], [375, 740]]) {
     const size = `${width}`;
     await start(width, height, false);
@@ -70,7 +85,7 @@ async page => {
     await start(width, height, true);
     await look(`${size} start`);
     await line(1); await look(`${size} typing`);
-    await page.locator('#value').fill('W'.repeat(24)); await button('Check').click(); await settle();
+    await page.locator('#value').fill('9'.repeat(24)); await button('Check').click(); await settle();
     await look(`${size} long answer`);
     await line(1); await page.locator('#value').fill('10'); await button('Check').click(); await settle();
     await look(`${size} next line`);
@@ -91,6 +106,6 @@ async page => {
     await button('Show a summary for my teacher').click(); await look(`${size} summary`);
     if (await page.evaluate(() => document.activeElement?.id) !== 'summary') result.cutOff.push(`${size} summary: focus lost`);
   }
-  const ok = result.undoneByButton === 1 && result.undoneByLine === 1 && result.focusKept === '3' && result.emptyRefused && result.spacesRefused && result.exampleRuns === 1 && result.cutOff.length === 0;
+  const ok = result.tallestLine <= 6 && result.panelAtTop && result.laterRow === 0 && result.mainAfterWatching === 'Fill in the right row and continue' && result.undoneByButton === 1 && result.undoneByLine === 1 && result.focusKept === '3' && result.emptyRefused && result.spacesRefused && result.wordRefused && result.decimalTaken && result.exampleRuns === 1 && result.cutOff.length === 0;
   return { ok, ...result };
 }

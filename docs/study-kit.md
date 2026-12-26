@@ -30,8 +30,8 @@ never count for marks.
 
 ## The two test forms
 
-Half the class gets form A first and half gets form B first. Learners write the output of each program and one sentence on
-how they got it. No computer.
+Half the class gets form A first and half gets form B first. Learners write the final value of each variable asked for,
+and one sentence on how they got it. No computer.
 
 | Item | Form A | Form B |
 |---|---|---|
@@ -39,11 +39,12 @@ how they got it. No computer.
 | 2 | `iSum := 0;`<br>`for i := 2 to 4 do`<br>`  iSum := iSum + i;`<br>What is `iSum`? | `iSum := 0;`<br>`for i := 3 to 5 do`<br>`  iSum := iSum + i;`<br>What is `iSum`? |
 | 3 | `iTotal := 4;`<br>`for i := 1 to 3 do`<br>`  iTotal := iTotal + 2;`<br>What is `iTotal`? | `iTotal := 5;`<br>`for i := 1 to 4 do`<br>`  iTotal := iTotal + 3;`<br>What is `iTotal`? |
 | 4 | `iA := 23 DIV 7;`<br>`iB := 23 MOD 7;`<br>What are `iA` and `iB`? | `iA := 38 DIV 6;`<br>`iB := 38 MOD 6;`<br>What are `iA` and `iB`? |
-| 5 | `sWord := 'PLANET';`<br>`sPart := copy(sWord, 2, 3);`<br>What is `sPart`? | `sWord := 'GARDEN';`<br>`sPart := copy(sWord, 3, 4);`<br>What is `sPart`? |
+| 5 | `sWord := 'PLANET';`<br>`sPart := copy(sWord, 2, 3);`<br>What is `sPart`? | `sWord := 'GARDENS';`<br>`sPart := copy(sWord, 3, 4);`<br>What is `sPart`? |
 
 ## Marking key
 
-One mark for a right answer. Write B next to a believer's answer. The marker does not know which half a learner was in.
+One mark for a right answer. Write B next to a believer's answer. For item 4 both values must be right.
+The marker does not know which half a learner was in.
 The right answers were [compiled in Free Pascal](../tests/pascal/study_kit.pas), and
 [a test](../tests/study-kit.test.ts) checks both answer columns.
 

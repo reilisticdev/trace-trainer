@@ -34,6 +34,6 @@ begin
   iA := 38 DIV 6;
   iB := 38 MOD 6;
   write('B4 ', iA, ' ', iB, ';');
-  sWord := 'GARDEN';
+  sWord := 'GARDENS';
   write('B5 ', copy(sWord, 3, 4), ';');
 end.

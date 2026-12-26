@@ -29,11 +29,11 @@ async outer => {
   await button('Next step').click();
   await shot('6-two-runs');
 
-  // The app offers the retest on "Dividing down", where line 7 needs the same idea.
+  // The app offers the retest on "Dividing down", where lines 7 to 9 test the same idea.
   await page.locator('[data-snippet="5"]').click();
   await line(1); await num('20'); await line(2); await num('0');
   for (const [value, steps] of [['6', '1'], ['2', '2']]) { await line(3); await button('True').click(); await line(4); await num(value); await line(5); await num(steps); }
-  await line(3); await button('False').click(); await line(6); await num('2'); await line(7); await button('False').click();
+  await line(3); await button('False').click(); await line(6); await num('2'); await line(7); await button('False').click(); await line(9); await num('2');
   await page.getByText('Retest passed').waitFor();
   await shot('5-retest-passed');
 

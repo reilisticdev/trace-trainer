@@ -36,8 +36,8 @@ async page => {
   await line(6); await num('2');
   const beforeCatch = await page.getByText('To check again').count();
   await line(7); await page.getByRole('button', { name: 'False', exact: true }).click();
-  const passedMessage = await page.getByText('Retest passed.').count();
-  const afterCatch = await page.getByText('To check again').count();
+  // Too early to call it passed: the next line can still show the idea.
+  const tooEarly = await page.getByText('Retest passed.').count();
 
   // The same idea shows up again straight after: it is queued again, and no longer called passed.
   await line(8); await num('0'); await line(8); await num('0');
@@ -67,6 +67,41 @@ async page => {
   const passedAfterMiss = await page.getByText('Retest passed.').count();
   const keptAfterMiss = await page.getByText('To check again').count();
   const goesElsewhere = await page.evaluate(() => JSON.parse(localStorage.getItem('trace-trainer.retests'))[0]?.from);
+
+  // Right all the way past the last line that can show it: now it is a pass.
+  await page.waitForTimeout(450);
+  await page.evaluate(() => {
+    localStorage.setItem('trace-trainer.progress', JSON.stringify({ open: 'halving', traces: { halving: { stops: 0, session: { index: 10 } } } }));
+    localStorage.setItem('trace-trainer.retests', JSON.stringify([{ belief: 'while-runs-first', from: 'running-total' }]));
+  });
+  await page.reload();
+  await line(7); await page.getByRole('button', { name: 'False', exact: true }).click();
+  await line(9); await num('2');
+  const passedMessage = await page.getByText('Retest passed.').count();
+  const afterPass = await page.getByText('To check again').count();
+
+  // Giving it once and then correcting it is not.
+  await page.waitForTimeout(450);
+  await page.evaluate(() => {
+    localStorage.setItem('trace-trainer.progress', JSON.stringify({ open: 'halving', traces: { halving: { stops: 0, session: { index: 10 } } } }));
+    localStorage.setItem('trace-trainer.retests', JSON.stringify([{ belief: 'while-runs-first', from: 'running-total' }]));
+  });
+  await page.reload();
+  await line(8); await num('0');
+  await line(7); await page.getByRole('button', { name: 'False', exact: true }).click();
+  await line(9); await num('2');
+  const passedAfterFix = await page.getByText('Retest passed.').count();
+  const keptAfterFix = await page.getByText('To check again').count();
+
+  // The retest badge starts a finished snippet again, instead of showing its old ending.
+  await page.evaluate(() => {
+    localStorage.setItem('trace-trainer.progress', JSON.stringify({ open: 'running-total', traces: { halving: { stops: 0, session: { index: 13 } } } }));
+    localStorage.setItem('trace-trainer.retests', JSON.stringify([{ belief: 'while-runs-first', from: 'running-total' }]));
+  });
+  await page.reload();
+  const finishedBefore = await page.locator('[data-snippet="5"]').innerText();
+  await page.locator('[data-snippet="5"]').click();
+  const startsAgain = await page.getByText('Start here').count();
   await page.context().setOffline(false);
-  return { ok: passedAfterMiss === 0 && keptAfterMiss === 1 && goesElsewhere === 'halving' && queuedAgain === 1 && falsePass === 0 && loadedOffline && fontOffline && rowsAfterReload === 4 && answerKept === 1 && stillQueued === 1 && beforeCatch === 1 && afterCatch === 0 && passedMessage === 1 && errors.length === 0, passedAfterMiss, keptAfterMiss, goesElsewhere, queuedAgain, falsePass, passedMessage, answerKept, loadedOffline, fontOffline, queuedAfterReload, rowsAfterReload, stillQueued, beforeCatch, afterCatch, errors };
+  return { ok: passedAfterFix === 0 && keptAfterFix === 1 && startsAgain === 1 && passedAfterMiss === 0 && keptAfterMiss === 1 && goesElsewhere === 'halving' && queuedAgain === 1 && falsePass === 0 && loadedOffline && fontOffline && rowsAfterReload === 4 && answerKept === 1 && stillQueued === 1 && beforeCatch === 1 && tooEarly === 0 && afterPass === 0 && passedMessage === 1 && errors.length === 0, passedAfterFix, keptAfterFix, startsAgain, finishedBefore, passedAfterMiss, keptAfterMiss, goesElsewhere, queuedAgain, falsePass, passedMessage, answerKept, loadedOffline, fontOffline, queuedAfterReload, rowsAfterReload, stillQueued, beforeCatch, tooEarly, afterPass, errors };
 }

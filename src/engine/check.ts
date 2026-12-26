@@ -1,8 +1,8 @@
 import type { Entry, Step } from './types.ts'
 
-// Phones add quotes and capitals. Neither is what is being tested.
+// Phones add quotes, capitals and wide digits, and 010 is 10. None of these is what is being tested.
 const norm = (v: string | undefined) =>
-  (v ?? '').trim().replace(/^['"‘’“”]+|['"‘’“”]+$/g, '').toLowerCase()
+  (v ?? '').normalize('NFKC').trim().replace(/^['"‘’“”]+|['"‘’“”]+$/g, '').toLowerCase().replace(/^(-?)0+(?=\d+$)/, '$1')
 
 export function sameEntry(a: Entry, b: Entry): boolean {
   if (a.next !== b.next) return false

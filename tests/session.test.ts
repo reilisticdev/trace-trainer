@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { exampleMistake, restore, start, submit, type Session } from '../src/engine/session.ts'
+import { exampleMistake, firstShows, restore, start, submit, type Session } from '../src/engine/session.ts'
 import type { Snippet } from '../src/engine/types.ts'
+import beliefsJson from '../src/data/beliefs.json'
 import snippetsJson from '../src/data/snippets.json'
 
 const snippets = snippetsJson as unknown as Snippet[]
@@ -31,7 +32,14 @@ it('drops saved answers that no longer fit the snippet', () => {
 })
 
 it('has an example mistake that the wording on screen describes', () => {
-  const { index, stopped } = exampleMistake(snippets[0])
+  const { index, stopped } = exampleMistake(snippets[0], 'while-runs-first')
   expect(snippets[0].steps[index].answer.next).toBe(4)
   expect(stopped).toMatchObject({ entry: { next: 5 }, belief: 'while-runs-first' })
+})
+
+it.each(beliefsJson.map((b) => b.id))('can show %s as an example', (id) => {
+  const { snippet, index } = firstShows(snippets, id)
+  const example = exampleMistake(snippet, id)
+  expect(example.index).toBe(index)
+  expect(example.stopped?.belief).toBe(id)
 })

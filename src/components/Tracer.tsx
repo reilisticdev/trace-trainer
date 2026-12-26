@@ -9,9 +9,10 @@ import { SplitRun } from './SplitRun.tsx'
 import { Summary } from './Summary.tsx'
 import { TraceTable } from './TraceTable.tsx'
 import beliefsJson from '../data/beliefs.json'
+import { sameEntry } from '../engine/check.ts'
 import { carryOn, exampleMistake, start, submit, type Session } from '../engine/session.ts'
 import { split } from '../engine/split.ts'
-import type { Belief, Entry, Line, Snippet, Step } from '../engine/types.ts'
+import type { Belief, Entry, Line, Snippet } from '../engine/types.ts'
 
 const beliefs = beliefsJson as Belief[]
 
@@ -19,15 +20,17 @@ interface Props {
   snippet: Snippet
   onNext: () => void
   nextLabel: string
-  /** Returns the ideas this right answer clears from the retest queue. */
-  onPassed: (step: Step) => string[]
-  /** A belief's answer was given twice, whatever the follow-up question then shows. */
+  /** The step at this index was right first time. Returns the ideas that clears from the retest queue. */
+  onPassed: (index: number) => string[]
+  /** A belief's answer was given, even once and then corrected, whatever the follow-up question shows. */
   onMissed: (belief: string) => void
   onConfirm: (belief: string) => void
   /** What the learner can choose to show a teacher, once an idea has been named. */
   summary: string | null
-  /** Offer a ready-made mistake, for someone who does not know Delphi. */
-  hasExample: boolean
+  /** The belief to show as a ready-made mistake, for someone who does not know Delphi. */
+  example?: string
+  /** This page only shows the example. Called to leave it. */
+  onLeaveExample?: () => void
   /** Progress on this snippet from earlier. */
   saved: Progress | undefined
   onSave: (progress: Progress) => void
@@ -44,11 +47,11 @@ export interface Progress {
 // component so that it still counts when the snippet changes under the finger.
 let lastTap = { time: -1000, x: 0, y: 0 }
 
-export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfirm, summary, hasExample, saved, onSave }: Props) {
+export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfirm, summary, example: ready, onLeaveExample, saved, onSave }: Props) {
   const [trace, setSession] = useState(saved?.session ?? start)
   // The example is shown in place of the trace, which stays as it was underneath.
-  const [example, setExample] = useState(false)
-  const session = useMemo(() => (example ? exampleMistake(snippet) : trace), [example, snippet, trace])
+  const [example, setExample] = useState(onLeaveExample !== undefined)
+  const session = useMemo(() => (example && ready ? exampleMistake(snippet, ready) : trace), [example, ready, snippet, trace])
   const [line, setLine] = useState<Line | null>(null)
   const [attempt, setAttempt] = useState(0)
   const [stops, setStops] = useState(saved?.stops ?? 0)
@@ -56,6 +59,8 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
   const [examplePicked, setExamplePicked] = useState<number | null>(null)
   // The row being watched while the idea runs beside Delphi.
   const [watched, setWatched] = useState<number | null>(null)
+  // The step whose runs have been watched to the end or closed, so going on becomes the main button.
+  const [seen, setSeen] = useState<number | null>(null)
   useEffect(() => {
     onSave({ session: trace, stops, picked })
   }, [trace, stops, picked])
@@ -91,9 +96,11 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
   }, [watching])
 
   function showExample(on: boolean) {
+    if (!on && onLeaveExample) return onLeaveExample()
     setExample(on)
     setExamplePicked(null)
     setWatched(null)
+    setSeen(null)
     setLine(null)
     setAttempt(attempt + 1)
   }
@@ -101,15 +108,11 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
   function send(entry: Entry) {
     const next = submit(snippet, session, entry)
     if (next.stopped && !session.stopped) setStops(stops + 1)
-    const cleared = step && next.index > session.index && !session.recheck ? onPassed(step) : []
+    const cleared = step && next.index > session.index && !session.recheck ? onPassed(session.index) : []
     if (cleared.length) setPassed({ ideas: [...passed.ideas, ...cleared], attempt: attempt + 1 })
-    const missed = beliefs.find((b) => b.id === next.stopped?.belief)
-    if (missed) {
-      // It has come back, so it can no longer count as a passed retest.
-      if (passed.ideas.includes(missed.name)) onConfirm(missed.id)
-      else onMissed(missed.id)
-      setPassed({ ...passed, ideas: passed.ideas.filter((idea) => idea !== missed.name) })
-    }
+    // Judge a first wrong answer as if it were repeated: a corrected mistake is not a passed retest.
+    const missed = beliefs.find((b) => b.id === (next.recheck && !next.stopped ? submit(snippet, next, entry) : next).stopped?.belief)
+    if (missed) onMissed(missed.id)
     setSession(next)
     setLine(null)
     setAttempt(attempt + 1)
@@ -137,7 +140,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
           <div className="pb-3">
             <p className="font-bold">Be the computer. Tap the line that runs next, then give its result.</p>
             <p className="text-pretty">If the app can name the idea behind a mistake, you can watch it run beside Delphi.</p>
-            {hasExample && (
+            {ready && (
               <button type="button" className="mt-2 min-h-11 rounded border-2 border-pen px-4 font-bold text-pen hover:bg-shade" onClick={() => showExample(true)}>
                 Try an example mistake
               </button>
@@ -178,13 +181,16 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
         className="fixed inset-x-0 bottom-0 max-h-[75vh] overflow-y-auto overscroll-contain border-t-2 border-ink bg-page px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:static md:col-start-2 md:row-start-1 md:max-h-none md:rounded md:border-2 md:pb-4 xl:sticky xl:top-4 xl:max-h-[calc(100vh-2rem)] xl:overflow-y-auto">
         <div className="mx-auto max-w-xl wrap-break-word">
           <p role="status" className="font-bold text-marker">
-            {session.recheck && !session.stopped && `Not right yet: you said ${said(session.recheck)}. Try that step again.`}
+            {session.recheck && !session.stopped && `Not right yet: you said ${said(session.recheck)}. Try that step again: which line runs next, and what does it give?`}
           </p>
-          {passed.ideas.length > 0 && (passed.attempt === attempt || !step) && (
-            <p role="status" className="mb-2 rounded border-l-4 border-pass bg-pass-shade px-3 py-2">
-              <strong className="text-pass"><Icon name="tick" /> Retest passed.</strong> Earlier it looked as if you thought {passed.ideas.join(', and ')}. This time you didn’t.
-            </p>
-          )}
+          {/* Always here, so a screen reader notices when it fills. */}
+          <div role="status">
+            {passed.ideas.length > 0 && (passed.attempt === attempt || !step) && (
+              <p className="mb-2 rounded border-l-4 border-pass bg-pass-shade px-3 py-2">
+                <strong className="text-pass"><Icon name="tick" /> Retest passed.</strong> Earlier it looked as if you thought {passed.ideas.join(', and ')}. This time you didn’t.
+              </p>
+            )}
+          </div>
           {/* On a phone the table is below the code, so repeat the latest value in each column. */}
           {step && !session.stopped && values.length > 0 && (
             <p className="pb-1 text-sm md:hidden">
@@ -198,6 +204,9 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
             <div>
               <p id="verdict" className="pb-2 text-lg font-bold"><Icon name="tick" className="text-pass" /> Trace complete. {stops === 0 ? 'No mistakes stopped you.' : `You were stopped ${stops} ${stops === 1 ? 'time' : 'times'}.`}</p>
               {session.optional && <p className="pb-2">Your last for row is fine. Delphi leaves that value undefined, so it is optional.</p>}
+              {snippet.code.some((l) => l.text.includes('for ')) && (
+                <p className="pb-3 text-sm">On paper: the DBE’s May/June 2026 memo writes each condition out, such as 2 &lt;= 1 False, and adds one last for row. The app needs neither.</p>
+              )}
               <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-3">
                 <button type="button" className="min-h-11 rounded border-2 border-pen px-3 py-2 leading-tight font-bold text-pen hover:bg-shade" onClick={() => { setSession(start); setStops(0); setPassed({ ideas: [], attempt: -1 }); setAttempt(attempt + 1) }}>
                   Trace it again
@@ -216,9 +225,12 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
               row={watched}
               why={belief!.why}
               owner={owner}
-              stoppedAt={session.index}
+              later={session.index > runs.at && !sameEntry(session.stopped!.entry, runs.rows[runs.at].idea.entry ?? { next: 'end' })}
               onRow={setWatched}
-              onClose={() => setWatched(null)}
+              onClose={() => {
+                setSeen(session.index)
+                setWatched(null)
+              }}
             />
           ) : session.stopped ? (
             <Feedback
@@ -234,6 +246,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
                 setPicked(option)
                 if (belief && option === belief.probe.believer) onConfirm(belief.id)
               }}
+              seen={seen === session.index}
               onWatch={() => {
                 if (belief) setWatched(split(snippet, belief.id).at - 1)
               }}

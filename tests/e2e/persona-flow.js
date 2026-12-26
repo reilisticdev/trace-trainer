@@ -31,7 +31,7 @@ async page => {
       for (const row of persona.traces[snippet.id]) {
         if (await page.getByText('Trace complete').count()) break;
         await enter(row);
-        if (!(await page.getByText('Try that step again.').count())) continue;
+        if (!(await page.getByText('Try that step again').count())) continue;
         await page.waitForTimeout(450);
         await enter(row);
         let belief = 'not sure';

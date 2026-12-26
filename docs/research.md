@@ -37,6 +37,7 @@ Method: text extracted with `pdftotext`; searched for "trace", "dry run" and "de
 
 ### Other code-reading items (no table)
 
+- Nov 2022: value of an expression with `MOD` and division (1.1.5); whether statements are valid (5.2).
 - May/June 2024: `Trunc` + `Floor` value; questions on a sort routine.
 - Nov 2024: value after a nested loop; `copy()` arguments; boolean expression with `MOD`.
 - May/June 2025: array contents after one shuffle iteration.

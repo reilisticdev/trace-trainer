@@ -92,3 +92,24 @@ Counted as the day 1 council. Next: end of day 4.
   no more building can fix. Done since: a study kit with matched tests, a marking key and a coding sheet; a fairer
   comparison (the paper half now gets feedback too); the example reaches the two runs whichever answer is tried; long
   tables stay on a laptop screen; and nine claims reworded to say less.
+
+## 26 Dec 2026, last council round before the freeze
+
+Six simulated reviewers, new to the entry, on the live version. Scores before these fixes, out of 100: judge 70, engineer 80,
+teacher 82, student 82 (90 as a judge), design and accessibility 90. A redesign was considered and turned down: the
+faults were specific, and the checks still passed.
+
+- **"Retest passed" could come too early, or after a corrected mistake.** Two reviewers found it by different routes. It now
+  passes at the last step that could show the idea, and one wrong try is enough to keep it queued.
+- **The exam mistake was not in the demo.** Each idea now has a link that plays it, such as `#idea-copy-end-position`. The story links
+  to it, and so does the teacher page. It leaves the learner's own trace alone.
+- **An originality claim was too strong.** Lu and Krishnamurthi had suggested stepping through a misinterpreter, and Lu's 2025
+  dissertation describes contrasting two traces. The write-up now says so.
+- **A miscount.** All five papers without a trace table have a code-reading question, not four.
+- **Content.** `'ORANGE'` and `'GARDEN'` ended where the right answer ended, so "copy takes the rest" also got them right. Now `'ORANGES'` and
+  `'GARDENS'`. Some explanations use plainer words. A note says what the 2026 memo writes that the app does not.
+- **Smaller:** large text no longer breaks the comparison, the page no longer jumps when an idea is named, conditions take focus,
+  a number box refuses words, `010` counts as 10, and the retest badge restarts a finished snippet.
+- **Not done:** a reason for every "not sure" (it could sound like a diagnosis; `for` rows now give their range), browser Back closing
+  the comparison, two tabs open at once, a new video for small wording changes, and an array snippet, which needs two snippets and new compiler
+  checks.

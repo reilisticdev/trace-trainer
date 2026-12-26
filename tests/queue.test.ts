@@ -16,17 +16,15 @@ describe.each(beliefsJson)('retesting $id', ({ id }) => {
     expect(snippets[next].beliefs).toContain(id)
   })
 
-  it('clears only on another snippet, at a step that would have caught it', () => {
+  it('clears only on another snippet, at the last step that would have caught it', () => {
     const other = snippets[retestSnippet(snippets, queue, from)!]
-    const catches = other.steps.find((s) => id in s.predictions)!
-    const misses = other.steps.find((s) => !(id in s.predictions))!
-    expect(passStep(queue, catches, other.id)).toEqual([])
-    expect(passStep(queue, misses, other.id)).toEqual(queue)
-    expect(passStep(queue, catches, snippets[from].id)).toEqual(queue)
+    const last = other.steps.findLastIndex((s) => id in s.predictions)
+    other.steps.forEach((_, i) => expect(passStep(queue, other, i)).toEqual(i === last ? [] : queue))
+    snippets[from].steps.forEach((_, i) => expect(passStep(queue, snippets[from], i)).toEqual(queue))
     // Missed there first: the later right answer on that snippet no longer clears it.
     const missed = failRetest(queue, id, other.id)
     expect(missed).toEqual([{ belief: id, from: other.id }])
-    expect(passStep(missed, catches, other.id)).toEqual(missed)
+    expect(passStep(missed, other, last)).toEqual(missed)
     expect(failRetest([], id, other.id)).toEqual([])
   })
 })

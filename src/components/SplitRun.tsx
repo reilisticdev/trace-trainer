@@ -12,8 +12,8 @@ interface Props {
   why: string
   /** Whose idea it is: the student's own, or the learner's in the example. */
   owner: string
-  /** The row the student was on when stopped. */
-  stoppedAt: number
+  /** The student was stopped after the row where the runs split, with a different answer. */
+  later: boolean
   onRow: (row: number) => void
   onClose: () => void
 }
@@ -34,7 +34,7 @@ function notice(snippet: Snippet, { rows, at, row, owner }: Pick<Props, 'rows' |
 }
 
 /** Controls for stepping two runs of one program: as the wrong idea has it, and as Delphi has it. */
-export function SplitRun({ snippet, rows, at, row, why, owner, stoppedAt, onRow, onClose }: Props) {
+export function SplitRun({ snippet, rows, at, row, why, owner, later, onRow, onClose }: Props) {
   const last = rows.length - 1
   const main = useRef<HTMLButtonElement>(null)
   const spots = useRef<Record<string, { x: number; y: number }>>({})
@@ -42,6 +42,8 @@ export function SplitRun({ snippet, rows, at, row, why, owner, stoppedAt, onRow,
     const marks = [...document.querySelectorAll<HTMLElement>('[data-mark]')]
     const panel = document.querySelector('[data-panel]')
     if (!panel || !marks.length) return
+    // With large text the panel may still be scrolled down to the button that opened this.
+    if (!spots.current.idea) panel.scrollTop = 0
     // On a phone, keep both markers in the code above the panel.
     const boxes = marks.map((m) => m.closest('li')!.getBoundingClientRect())
     const floor = getComputedStyle(panel).position === 'fixed' ? panel.getBoundingClientRect().top : innerHeight
@@ -92,7 +94,7 @@ export function SplitRun({ snippet, rows, at, row, why, owner, stoppedAt, onRow,
       <div role="status">
         <p id="verdict" className="font-bold">{notice(snippet, { rows, at, row, owner })}</p>
         {row === at && <p>{why}</p>}
-        {row === at && stoppedAt > at && <p>You were stopped on a later row. Used from the start, the idea already goes wrong here.</p>}
+        {row === at && later && <p>You were stopped on a later row. Used from the start, the idea already goes wrong here.</p>}
         <span className="sr-only">{owner}: {spoken(rows[row].idea)}. Delphi: {spoken(rows[row].real)}.</span>
       </div>
       <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2 pt-2">

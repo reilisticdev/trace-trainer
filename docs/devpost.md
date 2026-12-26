@@ -1,9 +1,9 @@
 # Trace trainer: find out why your Delphi trace went wrong
 
-A trace practice app for South African matric (Grade 12) IT learners. If you give the same wrong answer twice and
-it fits one wrong idea, the app asks a short question. If your answer fits that idea too, it names the idea and runs
-the program twice, side by side: once *as if that idea were true*, and once as Delphi runs it. You see the exact line
-where the two runs split, and why. If nothing fits, it says it is not sure.
+A trace practice app for South African matric (Grade 12) IT learners. If you repeat a wrong answer and it fits one wrong
+idea, the app asks a short question. If that fits too, it names the idea and runs the program twice, side by side: once
+*as if the idea were true*, and once as Delphi runs it. You see the exact line where the two split, and why. If nothing
+fits, it says it is not sure.
 
 - **Try it:** https://trace-trainer.vercel.app. Press **Try an example mistake**. Two taps name
   the idea and a third starts the two runs. You don't need to know Delphi.
@@ -19,49 +19,47 @@ where the two runs split, and why. If nothing fits, it says it is not sure.
 In the [November 2024 Grade 12 IT Paper 2](https://www.education.gov.za/LinkClick.aspx?fileticket=sRNTjUv9-6E%3d&tabid=5193&portalid=0&mid=13720), question 5.1.1 asks which code takes the month out of a
 `dd/mm/yyyy` date. One of the two options is `copy(sDate,4,5)`. That is what you would write if you thought
 the third number in `copy` says where to stop. It actually says how many characters to take.
+**[See that same mistake in the app](https://trace-trainer.vercel.app/#idea-copy-end-position)**: one tap names it, a second
+runs it.
 
 A learner who holds that idea can keep getting such questions wrong, and a cross next to the answer does
-not tell them why. The same is true of a trace table: it can show *where* you went wrong, not *which
-belief* took you there. This is for a learner practising alone on a phone, with nobody
-to ask "what were you thinking?"
+not tell them why. A trace table has the same gap: it can show *where* you went wrong, not *which belief* took you
+there. This app is for a learner practising alone on a phone, with nobody to ask "what were you thinking?"
 
-Tracing is examined. I checked eight IT Paper 2s from the Department of Basic Education (DBE), which sets
-the national exams, from 2022 to 2026. The newest I found published, May/June 2026, has a six-mark trace table in Delphi. Two
-from 2023 have trace tables drawn from flowcharts. Four of the other five have smaller code-reading questions
-([my notes](https://github.com/reilisticdev/trace-trainer/blob/main/docs/research.md)).
+- **Tracing is examined.** I checked eight IT Paper 2s from the Department of Basic Education (DBE), which sets the
+  national exams, from November 2022 to May/June 2026. The newest has a six-mark trace table in Delphi, two from 2023
+  have trace tables drawn from flowcharts, and the other five all have smaller code-reading questions
+  ([my notes](https://github.com/reilisticdev/trace-trainer/blob/main/docs/research.md)).
+- **Novices struggle to read code.** In a seven-country study of university students, 23% of the 556 given all twelve
+  questions on predicting and completing short code scored 4 or less ([Lister et al., 2004](https://doi.org/10.1145/1041624.1041673)).
+- **School learners hold wrong ideas about code too.** A study of 145 children aged 7 to 17 found common ones in
+  Scratch, such as about the order in which statements run ([Swidan et al., 2018](https://doi.org/10.1145/3230977.3230995)).
 
-That novices struggle to read code is documented. In a seven-country study, many students were
-weak at predicting what short code does and at completing it; 23% of the 556 given all twelve questions
-scored 4 or less ([Lister et al., 2004](https://doi.org/10.1145/1041624.1041673)). Those were university students, the questions mixed
-both tasks, and completion was the weaker one, so this does not show how matric learners trace Delphi.
-
-I found no official figures on Grade 12 IT enrolment or pass rates, and the DBE's 2024 and 2025
-diagnostic reports do not cover IT, so I make no claim about how many learners this affects.
+None of this measures matric learners tracing Delphi. I found no official figures that do, so I make no claim about how
+many this affects.
 
 ## What it does
 
-1. The learner taps the line that runs next, then gives its result. The table fills in row by row,
-   with one value per executed line, like the DBE's May/June 2026 memo.
-2. A wrong entry gets one chance to try the step again, without saying which part is wrong.
-3. If the same answer comes back and it fits exactly one belief, a three-line question tests that belief.
-4. The app names the idea only if the learner also answers that question the believer's way.
-5. **It then runs their idea beside Delphi.** Two markers move through the same code, one step at a time. For a
-   learner who thinks a `while` loop always runs at least once, the markers split at line 4: Delphi checks the
-   condition first and skips the body, and their idea goes in. One run prints 11, 13, 19. The other prints
-   10, 12, 18. Mixing up `DIV` and `MOD` in another snippet gives a run that never finishes.
-6. A confirmed belief is tested again on a different snippet. Get it right there and the app says so.
-7. After every stop the right row is filled in, even when the app is not sure why. When it is not sure, it also
-   says the right row in words, with any working, such as "iTotal is 15 (12 + 3)".
-8. **For teachers**, one printable page has all five ideas, each with a question to put on the board and the answer
-   that points to the idea. It needs no devices. A learner can also copy a short summary to share. They see every
-   word first, it has no name or mark, and the app sends nothing.
+1. The learner taps the line that runs next, then gives its result. The table fills in one row per executed line, like
+   the DBE's May/June 2026 memo.
+2. A wrong entry gets one more try, without saying which part is wrong.
+3. If the same answer comes back and it fits exactly one belief, a three-line question tests that belief. The app
+   names the idea only if the learner answers that the believer's way too.
+4. **It then runs their idea beside Delphi**, one step at a time, to the line where the two split. For a learner who
+   thinks a `while` loop always runs at least once, that is line 4: Delphi checks the condition first and skips the
+   body, and their idea goes in. One run prints 11, 13, 19. The other prints 10, 12, 18.
+5. The idea is tested again on a different snippet. The app says so only if they get every step that could show it
+   right first time.
+6. When it is not sure, it says so, and gives the right row with its working, such as "iTotal is 15 (12 + 3)".
+7. **For teachers**, one printable page has all five ideas, each with a question for the board, the answer that points
+   to the idea, and a link that runs it. A learner can also copy a short summary to share. It has no name or mark, and the app sends
+   nothing.
 
 ![The page for teachers: five ideas, a question for each, and which answer points to the idea](https://raw.githubusercontent.com/reilisticdev/trace-trainer/main/docs/devpost-images/5-for-teachers.png)
 
 ![The named belief and why, with a button to watch it run. Retest passed, on a different snippet](https://raw.githubusercontent.com/reilisticdev/trace-trainer/main/docs/devpost-images/2-named-and-retest.png)
 
-Five beliefs, across six snippets. Published work records one of them in a few university students, and mistakes
-close to two of the others. I found no rate I could rely on among school learners for any of the five, so a classroom
+Five beliefs, across six snippets. I found no rate I could rely on among school learners for any of them, so a classroom
 study would have to confirm them all ([evidence](https://github.com/reilisticdev/trace-trainer/blob/main/docs/evidence.md)):
 
 - **The third number in `copy` is where to stop:** A DBE paper offers it as a wrong option
@@ -72,101 +70,78 @@ study would have to confirm them all ([evidence](https://github.com/reilisticdev
 
 ## What is new, and what is not
 
-Diagnosing the faulty rule behind a wrong answer is an old idea: Brown and Burton's BUGGY did it for
-arithmetic in [1978](https://doi.org/10.1207/s15516709cog0202_4). In programming, Sekiya and Yamaguchi published a [tracing quiz set](https://doi.org/10.1145/2526968.2526978) to
-identify misconceptions in 2013, and [Lu and Krishnamurthi](https://doi.org/10.1145/3649823) (2024) built "misinterpreters", which run
-code under a misconception, to classify university students' answers. Their tutor also
-corrects students with short texts that state the wrong idea and explain why it is wrong.
+**Not new.** [BUGGY](https://doi.org/10.1207/s15516709cog0202_4) (1978) diagnosed the faulty rule behind a wrong arithmetic answer, and
+[PROUST](https://doi.org/10.1109/tse.1985.232210) (1985) analysed novices' Pascal programs. Tracing has been used to find misconceptions, in a
+[2013 quiz set](https://doi.org/10.1145/2526968.2526978) and a [2025 study of iteration](https://doi.org/10.1007/978-3-032-01222-7_11). The closest work is by Lu and Krishnamurthi. Their
+[2024 paper](https://doi.org/10.1145/3649823) built "misinterpreters", which run code under a misconception, to classify university students'
+answers, and suggested letting students step through one to find where it goes wrong. Lu's
+[2025 dissertation](https://lukuangchen.github.io/dissertation.pdf) says some of their tutor's explanations link to a view that contrasts a correct trace with an incorrect one.
 
-This project puts that kind of engine in the learner's hands. The learner steps through their own idea and Delphi
-together, to the line where they part. Setting a wrong idea against what really happens is
-called cognitive conflict. Combined with visualisation, it helped novices build better mental models of
-assignment in an [initial study](https://doi.org/10.1145/1352135.1352253). That study was not about tracing, Delphi or this app.
+**What I have not found elsewhere** is this for school-level Delphi, or these parts together:
 
-The teacher page has a reason too: in a study of [181 science teachers](https://www.aft.org/node/11050), classes learned more where the
-teacher knew both the subject and the common wrong answer. It shows a link, not a cause, and is not about programming.
+- The learner's *own* diagnosed idea runs beside the real program, row by row, to the line where they split.
+- A question tests the idea before the app names it, and a different program tests it again later.
+- It runs on a phone, offline, with one row per executed line, as in the DBE's 2026 memo.
 
-The rest of what is new is the setting: Delphi tracing as South African learners are examined on it, on a
-phone, offline.
+I tried three free trace table tools ([notes](https://github.com/reilisticdev/trace-trainer/blob/main/docs/research.md)). They mark or count cells. In that quick test none named
+the mistaken idea, and I found no Delphi tool. Why I chose two runs side by side, and a page for teachers, is in the
+[evidence notes](https://github.com/reilisticdev/trace-trainer/blob/main/docs/evidence.md).
 
-I tried three free trace table tools ([notes](https://github.com/reilisticdev/trace-trainer/blob/main/docs/research.md)). One, [TraceTablePractice](https://tracetablepractice.netlify.app/), marks every
-cell and shows expected against actual; in my test it said "Well done!" with a wrong final output. The
-other two counted correct cells. In that quick test none of the three named the mistaken idea, and I
-found no Delphi tool.
-
-The part I care most about is restraint. A diagnosis that is wrong teaches the wrong lesson, so the app
-names nothing when the evidence is a single True or False, a value one out, a value copied from elsewhere
-in the table, an answer that fits two ideas, or one that fits an idea and a slip it checks for. An early "Program ends"
-is the exception: there it asks first.
+**The part I care most about is restraint.** A wrong diagnosis teaches the wrong lesson. The app names nothing when the
+evidence is a single True or False, a value one out, a value copied from elsewhere in the table, or an answer that also
+fits another idea or a slip it checks for.
 
 ![An unexplained mistake: the app says it is not sure](https://raw.githubusercontent.com/reilisticdev/trace-trainer/main/docs/devpost-images/3-not-sure.png)
 
 ## How it is built
 
-- **Phone first, like an answer book:** your entries in blue, mistakes circled in red.
-- **Offline:** an installable web app, about 136 KB to download and 354 KB stored, for learners who cannot
+- **Offline and small:** an installable web app, about 136 KB to download and 354 KB stored, for learners who cannot
   count on data. No account, and a trace in progress survives a reload.
-- **No interpreter and no AI model at runtime:** each snippet is a small program that
-  generates the right answer, each believer's answer and the likely slips ahead of time. The app only
-  compares. The same input always gets the same diagnosis.
+- **No interpreter and no AI model at runtime:** each snippet is a small program that generates the right answer, each
+  believer's answer and the likely slips ahead of time. The app only compares, so the same input always gets the same
+  diagnosis.
 - **Checked against a compiler:** every step of all six snippets matches Free Pascal 3.2.2 in Delphi mode
   ([evidence](https://github.com/reilisticdev/trace-trainer/blob/main/tests/pascal/README.md)). This is not Embarcadero Delphi.
-- **Accessible:** automated checks found no violations on 13 screen states, and a mistake-free trace works
-  by keyboard alone. It follows the device's reduced-motion setting, and nothing in the answer panel is cut off at
-  200% text.
+- **Accessible:** automated checks found no violations on 14 screen states, and a mistake-free trace works by keyboard
+  alone.
 
-## What was hard
-
-I started with a plain trace table trainer. Then I found trace tables in only three of the eight papers. So
-the table became the way in, and finding the misunderstanding became the point.
-
-Simulated AI reviews during the build found the app could call a simple slip a belief: skipping a row, being one out,
-or copying the wrong value. Each is now blocked and has a test.
+**What was hard.** I started with a plain trace table trainer, then found trace tables in only three of the eight papers. So the
+table became the way in, and finding the misunderstanding became the point. Then simulated AI reviews found that the app could
+call a simple slip a belief, and could say "Retest passed" too early. Both are fixed and tested.
 
 ## Evaluation
 
 **No person has tested this app yet.** Everything here is automated or simulated ([details](https://github.com/reilisticdev/trace-trainer/blob/main/docs/evaluation.md)).
 
 - **Could one belief be mistaken for another?** Not among these five. At the step where each first shows up, no other gives the same answer (unit tests)
-- **Is a slip (a typo, a wrong tap, a skipped row) mistaken for a belief?** Of 439 simulated slips at steps where a belief is possible, 5 (1.1%) brought up its follow-up question. Three of them are an early "Program ends"
-- **What happens with traces written by AI "students"?** In 24 traces, 8 had no mistake. In 6, the app asked the follow-up question for the belief the AI had been told to hold, and never for a different one. In 10 it said "not sure"
+- **Is a slip (a typo, a wrong tap, a skipped row) mistaken for a belief?** Of 438 simulated slips at steps where a belief is possible, 5 (1.1%) brought up its follow-up question. Three of them are an early "Program ends"
+- **What happens with traces written by AI "students"?** In 24 traces, 8 had no mistake. In 6, the app asked the follow-up question for the belief the AI was described as having, and never for a different one. In 10 it said "not sure"
 - **Are the two runs right?** Yes, for all 12 snippet and belief pairs, line by line, against a second, separately written version
 - **Does the live site work offline?** Yes, on phone and desktop sizes, with the network cut
 
-Read these carefully. The slips are ones I thought of. Tapping "Program ends" too early brings up the
-for-loop question at all three steps where that belief predicts it. The app cannot tell the two apart there
-without asking. The persona traces
-exercised only three of the five beliefs. Two of the four AI personas were described in words
-close to the beliefs, so their matches show the wiring works, not that the diagnosis is accurate. A screen
-reader and a real low-end Android phone have not been tried. I have **no evidence yet that anyone learns
-more** by using it.
+The limits matter. The slips are ones I thought of. The AI traces exercised only three of the five beliefs, and two of
+the four AI personas were described in words close to them, so their matches show the wiring works, not that the
+diagnosis is accurate. An early "Program ends" can be a slip or the for-loop idea, and only the question tells them apart. A
+screen reader and a real low-end Android phone have not been tried. I have **no evidence yet that anyone learns more** by using it.
 
 ## Plan to evaluate with learners
 
-The [study kit](https://github.com/reilisticdev/trace-trainer/blob/main/docs/study-kit.md) is ready: two matched tests with a marking key, a coding sheet for the raters, a
-week-by-week timeline, and the one main result, decided in advance. No school has agreed to it yet.
+The [study kit](https://github.com/reilisticdev/trace-trainer/blob/main/docs/study-kit.md) is ready: two matched tests, a marking key, a coding sheet for the raters, a timeline, and
+one main result decided in advance. It needs one or two Grade 11 or 12 classes, ideally 20 to 40 learners, approval from
+the school and, where needed, the province, and guardians' consent for anyone under 18. Learners may stop at any time, and
+results never count for marks. No school has agreed to it yet.
 
-With one or two Grade 11 or 12 classes, ideally 20 to 40 learners, with approval from the school and,
-where needed, the provincial education department, and guardians' consent for anyone under 18. Learners must agree
-too, may stop at any time, and results never count for marks:
+1. **Teachers and phones first.** Two teachers check the snippets and wording, and I test on low-end Android phones.
+2. **Is the diagnosis right?** 8 to 10 learners use it while thinking aloud. Two people judge what each one believed
+   before they see what the app named, including stops where it was not sure. If they agree with the app on fewer than
+   8 in 10 named beliefs, I fix the diagnosis before testing anything else.
+3. **Does it help?** Other learners take a paper trace test on all five beliefs, then are split at random. Half use the app for two
+   sessions. Half trace the same programs on paper, with a teacher marking and explaining. A matched test on new
+   programs compares the halves, then they swap.
+4. **Did it last?** The first test form again, two weeks after the swap.
+5. **Honest reporting** of group sizes and null results. A class this size can expose problems but cannot prove a gain.
 
-1. **Teachers and phones first.** Two teachers check the snippets and wording for exam accuracy, and I test on low-end
-   Android phones.
-2. **Is the diagnosis right?** 8 to 10 learners use it while thinking aloud. For each stop, two people judge what
-   the learner believed before they see what the app named, including stops where it was not sure, so missed ideas
-   are counted too. These learners do not join the rest. If the two agree with the app on fewer than 8 in 10 named
-   beliefs, I fix the diagnosis before testing anything else.
-3. **Before:** a 15-minute paper trace test covering all five beliefs, marked by a teacher who has not seen
-   the app.
-4. **Does it help?** Learners are split at random. Half use the app for two sessions. Half trace the same programs
-   on paper, with a teacher marking and explaining, so both halves get feedback. A matched test on new programs
-   compares the halves, then they swap.
-5. **Did it last?** The first test form again, two weeks after the swap. By then both halves have used the app, so it
-   checks what lasts, not app against paper.
-6. **Honest reporting** of group sizes and null results. A class this size can expose problems but cannot prove a gain.
-
-After that come more snippets and beliefs, grounded in what learners actually write.
-
+After that come more snippets and beliefs, grounded in what learners actually write. An array loop with an `if` is first.
 
 ## How AI was used
 

@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 
-const all = ['layout', 'double-tap', 'a11y', 'phone-flow', 'persona-flow', 'offline-retest', 'answer-panel', 'split-run']
+const all = ['layout', 'double-tap', 'a11y', 'phone-flow', 'persona-flow', 'offline-retest', 'answer-panel', 'split-run', 'ideas']
 const names = process.argv.length > 2 ? process.argv.slice(2) : all
 const root = join(import.meta.dirname, '..')
 const vite = join(dirname(createRequire(import.meta.url).resolve('vite/package.json')), 'bin', 'vite.js')

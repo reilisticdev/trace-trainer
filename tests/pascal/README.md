@@ -5,7 +5,7 @@ copied from [OnlineGDB](https://www.onlinegdb.com/online_pascal_compiler), Free 
 (all six run on 22 Dec 2026, as procedures of one program). `tests/pascal.test.ts` compares it with the app's steps.
 
 `study_kit.pas` is separate: it prints "form item answer;" for every item in the [study kit](../../docs/study-kit.md),
-ran on the same compiler on 22 Dec 2026, and is checked by `tests/study-kit.test.ts`.
+ran on the same compiler on 26 Dec 2026 after item B5 changed, and is checked by `tests/study-kit.test.ts`.
 
 This is not Embarcadero Delphi. Differences that matter here:
 

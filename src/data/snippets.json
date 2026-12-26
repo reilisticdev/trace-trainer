@@ -401,6 +401,7 @@
           "next": 2,
           "value": "1"
         },
+        "why": "the loop runs from 1 to 3",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -484,6 +485,7 @@
           "next": 2,
           "value": "2"
         },
+        "why": "the loop runs from 1 to 3",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -675,6 +677,7 @@
           "next": 2,
           "value": "3"
         },
+        "why": "the loop runs from 1 to 3",
         "predictions": {
           "for-stops-early": {
             "next": "end"
@@ -1821,6 +1824,7 @@
           "next": 2,
           "value": "1"
         },
+        "why": "the loop runs from 1 to 3",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -1912,6 +1916,7 @@
           "next": 2,
           "value": "2"
         },
+        "why": "the loop runs from 1 to 3",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -2071,6 +2076,7 @@
           "next": 2,
           "value": "3"
         },
+        "why": "the loop runs from 1 to 3",
         "predictions": {
           "for-stops-early": {
             "next": "end"
@@ -2938,6 +2944,7 @@
           "next": 4,
           "value": "1"
         },
+        "why": "the loop runs from 1 to 3",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -3026,6 +3033,7 @@
           "next": 4,
           "value": "2"
         },
+        "why": "the loop runs from 1 to 3",
         "predictions": {},
         "slips": {
           "unchanged": {
@@ -3159,6 +3167,7 @@
           "next": 4,
           "value": "3"
         },
+        "why": "the loop runs from 1 to 3",
         "predictions": {
           "for-stops-early": {
             "next": "end"

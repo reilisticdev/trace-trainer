@@ -33,6 +33,9 @@ function Tip({ id }: { id: keyof typeof tips }) {
   )
 }
 
+// A line that takes a value focuses its box, so a condition focuses its question.
+const focusGroup = (el: HTMLDivElement | null) => el?.focus({ preventScroll: true })
+
 const primary = 'min-h-11 rounded bg-pen px-5 font-bold text-white hover:bg-ink'
 const secondary = 'min-h-11 rounded border-2 border-pen px-4 font-bold text-pen hover:bg-shade'
 
@@ -58,7 +61,7 @@ export function AnswerBar({ line, first, tips: showTips, column, onSubmit, onEnd
 
   if (column.kind === 'boolean') {
     return (
-      <div role="group" aria-labelledby="ask">
+      <div role="group" aria-labelledby="ask" tabIndex={-1} ref={focusGroup}>
         <div className="flex flex-wrap items-center justify-between gap-x-3 pb-1">
           <p id="ask" className="text-lg font-bold">Line {line}: {column.label}</p>
           {cancel}
@@ -98,8 +101,8 @@ export function AnswerBar({ line, first, tips: showTips, column, onSubmit, onEnd
           autoFocus
           maxLength={24}
           required
-          pattern=".*\S.*"
-          title="Type an answer first."
+          pattern={column.kind === 'number' ? '\\s*-?\\p{Nd}+([.,]\\p{Nd}+)?\\s*' : '.*\\S.*'}
+          title={column.kind === 'number' ? 'Type a number.' : 'Type an answer first.'}
           value={value}
           onChange={(e) => setValue(e.target.value)}
           className="min-h-11 w-0 min-w-0 grow basis-32 rounded border-2 border-control px-3 text-lg text-pen"

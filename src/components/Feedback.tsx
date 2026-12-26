@@ -13,19 +13,21 @@ interface Props {
   /** The option chosen on the short question, if any. */
   picked: number | null
   onPick: (option: number) => void
+  /** The runs have been watched, so going on is now the main button. */
+  seen: boolean
   /** Step through the student's idea beside Delphi. */
   onWatch: () => void
   continueLabel: string
   onContinue: () => void
 }
 
-function describe(snippet: Snippet, { answer: entry, why }: Step) {
+function describe(snippet: Snippet, { answer: entry, why }: Pick<Step, 'answer' | 'why'>) {
   if (entry.next === 'end') return `the program ends${why ? `, because ${why}` : ''}.`
   const column = snippet.columns.find((c) => c.id === snippet.lineColumn[entry.next as number])
   return `line ${entry.next} runs, and ${column?.id === 'out' ? 'the output is' : `${column?.label.replace(' ?', '')} is`} ${entry.value}${why ? ` (${why})` : ''}.`
 }
 
-export function Feedback({ snippet, step, belief, skippedCondition, example, picked, onPick, onWatch, continueLabel, onContinue }: Props) {
+export function Feedback({ snippet, step, belief, skippedCondition, example, picked, onPick, seen, onWatch, continueLabel, onContinue }: Props) {
   const result = useRef<HTMLDivElement>(null)
   // The panel grows once answered. Bring the verdict into it, and the circled cell back above it.
   useEffect(() => {
@@ -36,10 +38,12 @@ export function Feedback({ snippet, step, belief, skippedCondition, example, pic
   const named = belief && picked === belief.probe.believer
   // The example always goes on to the two runs, whichever answer is tried.
   const watch = named || (belief && example && picked !== null)
+  const main = 'bg-pen text-white hover:bg-ink'
+  const other = 'border-2 border-pen text-pen hover:bg-shade'
   const next = (
     <button
       type="button"
-      className={`mt-3 min-h-11 w-full rounded px-5 font-bold ${watch ? 'border-2 border-pen text-pen hover:bg-shade' : 'bg-pen text-white hover:bg-ink'}`}
+      className={`mt-3 min-h-11 w-full rounded px-5 font-bold ${watch && !seen ? other : main}`}
       onClick={onContinue}
     >
       {continueLabel}
@@ -62,12 +66,12 @@ export function Feedback({ snippet, step, belief, skippedCondition, example, pic
   return (
     <div>
       <p id="verdict" className="font-bold text-marker">
-        {example ? 'Example: a learner gave this wrong answer twice.' : picked === null ? 'Not quite. Try this short one.' : 'Not quite.'}
+        {example ? 'Example: a learner gave this wrong answer twice.' : picked === null ? 'Not quite. Try this short one.' : 'That row was not quite right.'}
       </p>
       {example && (
         <p>
-          Line 4 checks {step.why}, which is False, so line 5 should not run. The learner ran it anyway. To find out why, the app
-          asks a short question. <strong>Choose {probe.options[probe.believer]}</strong>, as that learner would.
+          {belief.id === 'while-runs-first' ? `Line 4 checks ${step.why}, which is False, so line 5 should not run. The learner ran it anyway.` : `They said: ${describe(snippet, { answer: step.predictions[belief.id] })} Right: ${describe(snippet, step)}`} To
+          find out why, the app asks a short question. <strong>Choose {probe.options[probe.believer]}</strong>, as that learner would.
         </p>
       )}
       <pre className="my-2 bg-shade p-2 font-mono text-[0.8125rem] whitespace-pre-wrap" translate="no">{probe.code.join('\n')}</pre>
@@ -110,7 +114,7 @@ export function Feedback({ snippet, step, belief, skippedCondition, example, pic
           </p>
           <p>{belief.explanation}</p>
           {watch && (
-            <button type="button" className="mt-2 min-h-11 w-full rounded bg-pen px-3 py-2 leading-tight font-bold text-white hover:bg-ink" onClick={onWatch}>
+            <button type="button" className={`mt-2 min-h-11 w-full rounded px-3 py-2 leading-tight font-bold ${seen ? other : main}`} onClick={onWatch}>
               {example ? 'Watch that idea run beside Delphi' : 'Watch your idea run beside Delphi'}
             </button>
           )}

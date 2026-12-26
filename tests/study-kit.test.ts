@@ -12,7 +12,7 @@ const items: Record<string, (believer: boolean) => string> = {
   A4: (b) => divMod(23, 7, b),
   B4: (b) => divMod(38, 6, b),
   A5: (b) => ('PLANET'.slice(1, b ? 3 : 1 + 3)),
-  B5: (b) => ('GARDEN'.slice(2, b ? 4 : 2 + 4)),
+  B5: (b) => ('GARDENS'.slice(2, b ? 4 : 2 + 4)),
 }
 function whileFrom(n: number, test: (n: number) => boolean, step: number, runsFirst: boolean) {
   if (runsFirst) n += step

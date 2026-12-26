@@ -50,7 +50,7 @@ const runningTotal: Program = {
   vars: { iNum: 0, iCount: 0, iTotal: 0, passSum: 0 },
   lines: {
     1: { col: 'iTotal', sets: 'iTotal', value: () => 10, next: () => 2 },
-    2: { col: 'iNum', sets: 'iNum', value: (v) => num(v, 'iNum') + 1, next: () => 3 },
+    2: { col: 'iNum', sets: 'iNum', value: (v) => num(v, 'iNum') + 1, why: () => 'the loop runs from 1 to 3', next: () => 3 },
     3: {
       col: 'iCount',
       sets: 'iCount',
@@ -151,7 +151,7 @@ const spareSweets: Program = {
   vars: { iSpare: 0, iBag: 0, iSweets: 0 },
   lines: {
     1: { col: 'iSpare', sets: 'iSpare', value: () => 0, next: () => 2 },
-    2: { col: 'iBag', sets: 'iBag', value: (v) => num(v, 'iBag') + 1, next: () => 3 },
+    2: { col: 'iBag', sets: 'iBag', value: (v) => num(v, 'iBag') + 1, why: () => 'the loop runs from 1 to 3', next: () => 3 },
     3: { col: 'iSweets', sets: 'iSweets', value: (v) => num(v, 'iBag') * 14, why: (v) => `${v.iBag} * 14`, next: () => 4 },
     4: {
       col: 'iSpare',
@@ -259,7 +259,7 @@ const letterPairs: Program = {
       slips: { 'counted-from-0': (v) => copy(str(v, 'sWord'), 4, 4) },
     },
     3: { col: 'sLine', sets: 'sLine', value: () => '-', next: () => 4 },
-    4: { col: 'iPos', sets: 'iPos', value: (v) => num(v, 'iPos') + 1, next: () => 5 },
+    4: { col: 'iPos', sets: 'iPos', value: (v) => num(v, 'iPos') + 1, why: () => 'the loop runs from 1 to 3', next: () => 5 },
     5: {
       col: 'sLine',
       sets: 'sLine',

@@ -61,6 +61,11 @@ async page => {
   await axe('teachers');
   const teachersFocus = await page.evaluate(() => document.activeElement?.tagName);
   if (teachersFocus !== 'H1') lostFocus++;
+  await page.goto('http://localhost:5173/#idea-copy-end-position');
+  await page.getByRole('heading', { level: 1, name: /^Example mistake/ }).waitFor();
+  await axe('one idea');
+  if (await page.evaluate(() => document.activeElement?.tagName) !== 'H1') lostFocus++;
+  await page.goto('http://localhost:5173/#teachers');
   await page.getByRole('link', { name: 'Back to the app' }).click();
   await page.locator('#snippet').waitFor();
   if (await page.evaluate(() => document.activeElement?.id) !== 'snippet') lostFocus++;

@@ -4,7 +4,7 @@ import { Teachers } from './components/Teachers.tsx'
 import { Tracer, type Progress } from './components/Tracer.tsx'
 import snippetsJson from './data/snippets.json'
 import beliefsJson from './data/beliefs.json'
-import { restore } from './engine/session.ts'
+import { firstShows, restore } from './engine/session.ts'
 import { addRetest, failRetest, passStep, retestSnippet } from './engine/queue.ts'
 import { summary } from './engine/summary.ts'
 import type { Belief, Snippet } from './engine/types.ts'
@@ -29,7 +29,7 @@ function loadProgress(): { open: number; traces: Record<string, Progress> } {
   return { open: Math.max(0, snippets.findIndex((s) => s.id === saved.open)), traces }
 }
 
-/** The app, or the page for teachers at #teachers. */
+/** The app, the page for teachers at #teachers, or one idea shown as an example at #idea-<belief id>. */
 export function App() {
   const [hash, setHash] = useState(location.hash)
   useEffect(() => {
@@ -38,17 +38,55 @@ export function App() {
     return () => removeEventListener('hashchange', update)
   }, [])
   const teachers = hash === '#teachers'
-  const was = useRef(teachers)
+  const idea = beliefs.find((b) => hash === `#idea-${b.id}`)
+  const away = teachers || idea !== undefined
+  const was = useRef(away)
   useEffect(() => {
-    if (was.current && !teachers) document.getElementById('snippet')?.focus()
-    was.current = teachers
-  }, [teachers])
+    if (was.current && !away) document.getElementById('snippet')?.focus()
+    was.current = away
+  }, [away])
+  if (idea) return <Idea key={idea.id} belief={idea} />
   return (
     <>
       {teachers && <Teachers snippets={snippets} beliefs={beliefs} />}
       {/* Hidden, not removed, so a half-finished answer is still there on the way back. */}
       <div hidden={teachers}><Trainer /></div>
     </>
+  )
+}
+
+/** One idea as a ready-made mistake, to link to or show a class. Nothing here touches the learner's own trace. */
+function Idea({ belief }: { belief: Belief }) {
+  const { snippet } = firstShows(snippets, belief.id)
+  const title = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    title.current?.focus()
+  }, [])
+  return (
+    <main className="group mx-auto max-w-5xl px-4 pt-3 xl:max-w-7xl">
+      <header className="flex flex-wrap items-center justify-between gap-x-8 border-b-2 border-ink pb-1">
+        <p className="text-xl font-bold">Trace trainer</p>
+        <a href="#" className="inline-flex min-h-11 items-center font-bold text-pen underline">Open the app</a>
+      </header>
+      <h1 id="snippet" ref={title} tabIndex={-1} className="pt-3 pb-1 text-2xl font-bold text-balance">Example mistake: {snippet.title}</h1>
+      <Tracer
+        snippet={snippet}
+        example={belief.id}
+        onLeaveExample={() => { location.hash = '' }}
+        nextLabel=""
+        onNext={() => {}}
+        saved={undefined}
+        onSave={() => {}}
+        onPassed={() => []}
+        onMissed={() => {}}
+        onConfirm={() => {}}
+        summary={null}
+      />
+      <footer className="border-t border-rule pt-2 pb-[80vh] text-sm md:pb-4">
+        <a href="#teachers" className="inline-flex min-h-11 items-center font-bold text-pen underline">For teachers: the five ideas on one page</a>
+      </footer>
+    </main>
   )
 }
 
@@ -90,15 +128,18 @@ function Trainer() {
       <header className="flex flex-wrap items-center gap-x-8 gap-y-2 border-b-2 border-ink pb-3">
         <h1 className="text-xl font-bold">Trace trainer</h1>
         <div className="grow basis-72">
-          <SnippetNav snippets={snippets} open={index} done={done} retest={retest} onOpen={open} />
+          <SnippetNav snippets={snippets} open={index} done={done} retest={retest} onOpen={(i) => (i === retest ? moveOn(i) : open(i))} />
         </div>
       </header>
-      <h2 id="snippet" tabIndex={-1} className="pt-3 pb-1 text-2xl font-bold">{snippet.title}</h2>
-      {waiting > 0 && (
-        <p className="pb-2 text-sm group-has-[[data-mark]]:hidden">
-          To check again: {waiting} {waiting === 1 ? 'idea' : 'ideas'}{retest !== null && `, next on snippet ${retest + 1}`}.
-        </p>
-      )}
+      {/* On one line where there is room, so naming an idea does not push the page down. */}
+      <div className="flex flex-wrap items-baseline gap-x-4 pt-3 pb-1">
+        <h2 id="snippet" tabIndex={-1} className="text-2xl font-bold">{snippet.title}</h2>
+        {waiting > 0 && (
+          <p className="text-sm group-has-[[data-mark]]:hidden">
+            To check again: {waiting} {waiting === 1 ? 'idea' : 'ideas'}{retest !== null && `, next on snippet ${retest + 1}`}.
+          </p>
+        )}
+      </div>
       <Tracer
         key={snippet.id}
         snippet={snippet}
@@ -110,9 +151,9 @@ function Trainer() {
           if (p.session.index === snippet.steps.length) setDone((old) => (old.includes(snippet.id) ? old : [...old, snippet.id]))
           write(progressKey, { open: snippet.id, traces: progress.current })
         }}
-        hasExample={index === 0}
-        onPassed={(step) => {
-          const left = passStep(retests, step, snippet.id)
+        example={index === 0 ? 'while-runs-first' : undefined}
+        onPassed={(at) => {
+          const left = passStep(retests, snippet, at)
           setRetests(left)
           return beliefs.filter((b) => retests.some((r) => r.belief === b.id) && !left.some((r) => r.belief === b.id)).map((b) => b.name)
         }}

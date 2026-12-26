@@ -10,7 +10,7 @@ interface Persona {
   name: string
   model: string
   prompt: string
-  /** Beliefs the persona was told to hold, described to it in plain words. */
+  /** Beliefs the persona was described as having, described to it in plain words. */
   holds: string[]
   traces: Record<string, string[]>
 }

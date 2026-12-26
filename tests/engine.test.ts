@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { build } from '../scripts/program.ts'
 import { programs } from '../scripts/snippets.ts'
-import { matchingBeliefs, matchingSlips, sameEntry } from '../src/engine/check.ts'
+import { isCorrect, matchingBeliefs, matchingSlips, sameEntry } from '../src/engine/check.ts'
 import { start, submit, type Session } from '../src/engine/session.ts'
 import type { Belief, Entry, Snippet } from '../src/engine/types.ts'
 import beliefsJson from '../src/data/beliefs.json'
@@ -140,4 +140,12 @@ it('every probe tells a believer apart from a correct answer', () => {
     expect(probe.options[probe.correct]).toBeDefined()
     expect(probe.options[probe.believer]).toBeDefined()
   }
+})
+
+it.each([' 10 ', '010', '１０', '‘10’'])('takes %j as 10', (value) => {
+  expect(isCorrect({ answer: { next: 1, value: '10' }, predictions: {}, slips: {} }, { next: 1, value })).toBe(true)
+})
+
+it.each(['1', '100', '-10', '10,0', '0'])('does not take %j as 10', (value) => {
+  expect(isCorrect({ answer: { next: 1, value: '10' }, predictions: {}, slips: {} }, { next: 1, value })).toBe(false)
 })
