@@ -34,7 +34,7 @@ async page => {
   await page.reload();
   await page.getByRole('button', { name: 'ANGE', exact: true }).click();
   await page.waitForTimeout(450);
-  await page.getByRole('button', { name: 'Start my own trace' }).click();
+  await page.getByRole('button', { name: 'Open the app' }).click();
   await page.locator('[data-snippet="2"][aria-current]').waitFor();
   const backWhereLeft = await page.locator('table', { hasText: 'Your trace table' }).locator('tbody tr').count();
   await page.goto('http://localhost:5173/#idea-nothing');

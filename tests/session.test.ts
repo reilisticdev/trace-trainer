@@ -42,4 +42,10 @@ it.each(beliefsJson.map((b) => b.id))('can show %s as an example', (id) => {
   const example = exampleMistake(snippet, id)
   expect(example.index).toBe(index)
   expect(example.stopped?.belief).toBe(id)
+  // The words on screen must give the same answers as the data.
+  const words = beliefsJson.find((b) => b.id === id)!.example
+  const { answer } = snippet.steps[index]
+  const wrong = example.stopped!.entry
+  expect(words).toContain(answer.value === 'False' ? `${snippet.steps[index].why}, which is False` : answer.value)
+  expect(words).toContain(wrong.next === 'end' ? 'said the program ends' : wrong.next !== answer.next ? `line ${wrong.next} should not run` : `wrote ${wrong.value}.`)
 })

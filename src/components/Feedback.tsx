@@ -21,7 +21,7 @@ interface Props {
   onContinue: () => void
 }
 
-function describe(snippet: Snippet, { answer: entry, why }: Pick<Step, 'answer' | 'why'>) {
+function describe(snippet: Snippet, { answer: entry, why }: Step) {
   if (entry.next === 'end') return `the program ends${why ? `, because ${why}` : ''}.`
   const column = snippet.columns.find((c) => c.id === snippet.lineColumn[entry.next as number])
   return `line ${entry.next} runs, and ${column?.id === 'out' ? 'the output is' : `${column?.label.replace(' ?', '')} is`} ${entry.value}${why ? ` (${why})` : ''}.`
@@ -70,8 +70,7 @@ export function Feedback({ snippet, step, belief, skippedCondition, example, pic
       </p>
       {example && (
         <p>
-          {belief.id === 'while-runs-first' ? `Line 4 checks ${step.why}, which is False, so line 5 should not run. The learner ran it anyway.` : `They said: ${describe(snippet, { answer: step.predictions[belief.id] })} Right: ${describe(snippet, step)}`} To
-          find out why, the app asks a short question. <strong>Choose {probe.options[probe.believer]}</strong>, as that learner would.
+          {belief.example} To find out why, the app asks a short question. <strong>Choose {probe.options[probe.believer]}</strong>, as that learner would.
         </p>
       )}
       <pre className="my-2 bg-shade p-2 font-mono text-[0.8125rem] whitespace-pre-wrap" translate="no">{probe.code.join('\n')}</pre>

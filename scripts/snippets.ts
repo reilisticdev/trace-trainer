@@ -120,7 +120,7 @@ const digitSum: Program = {
       next: () => 5,
       slips: { 'added-only': (v) => num(v, 'iNum') % 10 },
     },
-    5: { col: 'iNum', sets: 'iNum', value: (v, belief) => div(num(v, 'iNum'), 10, belief), why: (v) => `${v.iNum} DIV 10`, next: () => 3 },
+    5: { col: 'iNum', sets: 'iNum', value: (v, belief) => div(num(v, 'iNum'), 10, belief), why: (v) => `${v.iNum} DIV 10, dropping the remainder`, next: () => 3 },
     6: { col: 'out', value: (v) => num(v, 'iSum'), next: () => 'end' },
   },
 }
@@ -312,7 +312,7 @@ const halving: Program = {
     1: { col: 'iValue', sets: 'iValue', value: () => 20, next: () => 2 },
     2: { col: 'iSteps', sets: 'iSteps', value: () => 0, next: () => 3 },
     3: { col: 'over3', value: (v) => num(v, 'iValue') > 3, why: (v) => `${v.iValue} > 3`, next: (v) => (num(v, 'iValue') > 3 ? 4 : 6) },
-    4: { col: 'iValue', sets: 'iValue', value: (v, belief) => div(num(v, 'iValue'), 3, belief), why: (v) => `${v.iValue} DIV 3`, next: () => 5 },
+    4: { col: 'iValue', sets: 'iValue', value: (v, belief) => div(num(v, 'iValue'), 3, belief), why: (v) => `${v.iValue} DIV 3, dropping the remainder`, next: () => 5 },
     5: { col: 'iSteps', sets: 'iSteps', value: (v) => num(v, 'iSteps') + 1, why: (v) => `${v.iSteps} + 1`, next: () => 3 },
     6: {
       col: 'out',

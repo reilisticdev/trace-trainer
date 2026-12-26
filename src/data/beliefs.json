@@ -4,6 +4,7 @@
     "name": "the for loop stops before its last value",
     "explanation": "A for loop from 1 to 3 runs with i = 1, 2 and 3. The last value is included.",
     "why": "A for loop includes its last value, so Delphi also runs the loop body for that value.",
+    "example": "The loop runs from 1 to 3, so line 2 should run once more, with iNum 3. The learner said the program ends.",
     "probe": {
       "code": [
         "iSum := 0;",
@@ -25,6 +26,7 @@
     "name": "the variable goes back to its starting value on every pass of the for loop",
     "explanation": "A variable keeps its value until a line changes it. Starting a new pass does not clear it.",
     "why": "Delphi keeps the value from the pass before. The idea starts it again.",
+    "example": "iTotal is 12 before line 5 runs, so 12 + 3 makes it 15. The learner wrote 13.",
     "probe": {
       "code": [
         "iSum := 10;",
@@ -46,6 +48,7 @@
     "name": "a while loop always runs at least once",
     "explanation": "A while loop tests its condition first. If it is False the first time, the body is skipped. A repeat … until loop is the one that always runs at least once.",
     "why": "Delphi checks the condition first. It will be False, so the loop body is skipped.",
+    "example": "Line 4 checks 2 <= 1, which is False, so line 5 should not run. The learner ran it anyway.",
     "probe": {
       "code": [
         "iSum := 10;",
@@ -67,6 +70,7 @@
     "name": "DIV and MOD are the other way round",
     "explanation": "5 fits into 17 three whole times, so 17 DIV 5 is 3. What is left over is 2, so 17 MOD 5 is 2.",
     "why": "The idea swaps the two. DIV is how many whole times it goes in, and MOD is what is left over.",
+    "example": "Line 4 adds 472 MOD 10, which is what is left over: 2. The learner wrote 47.",
     "probe": {
       "code": [
         "iA := 17 DIV 5;",
@@ -88,6 +92,7 @@
     "name": "the third number in copy is where to stop",
     "explanation": "In copy(s, start, count), the third number is how many characters to take, beginning at start. Positions begin at 1.",
     "why": "The idea stops at position 4. Delphi takes 4 characters.",
+    "example": "Line 2 should take 4 characters of PRETORIA, starting at the 3rd: ETOR. The learner wrote ET.",
     "probe": {
       "code": [
         "sWord := 'ORANGES';",

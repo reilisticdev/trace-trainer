@@ -8,7 +8,7 @@
 | Can each belief be told apart? | Unit tests: unique among the beliefs, and the slips we modelled, where it first shows. One exception: an early "Program ends" matches the for-loop belief | All 5 beliefs, on 2 or 3 snippets each |
 | Are the two runs right? | `tests/beliefs.test.ts` and `tests/runs.test.ts`: each belief written a second time, separately, as ordinary code | All 12 snippet and belief pairs match line by line, and all differ from the real output |
 | Do the runs split where they should? | `tests/split.test.ts` | In all 12, the split is at the row a learner with that belief would have entered |
-| Can both runs always be seen? | `tests/e2e/split-run.js`: 36 runs at 320, 375 and 1366px, including fast and repeated taps | Both markers in view at 323 of 330 steps. At the other 7, all at 320px, the lines are too far apart to fit and the panel names both. The last comparison cannot be skipped by a double tap |
+| Can both runs always be seen? | `tests/e2e/split-run.js`: 36 runs at 320, 375 and 1366px, including fast and repeated taps | Both markers in view at 326 of 330 steps. At the other 4, all at 320px, the lines are too far apart to fit and the panel names both. The last comparison cannot be skipped by a double tap |
 | Are slips mistaken for beliefs? | [Slip stress test](evaluation-slips.md), simulated | At steps where a belief is possible, 5 of 438 slips (1.1%) led to its follow-up question |
 | Do written traces lead to sensible names? | [Persona replay](evaluation-personas.md), 4 AI personas, 24 traces | Asked the follow-up for the described belief 6 times, for another 0 times, 10 "not sure", 8 with no mistake |
 | Does the screen agree with the engine? | `tests/e2e/persona-flow.js` plays the persona traces in the browser | Same verdict at all 16 stops |
@@ -33,7 +33,7 @@ The five slips that still lead to a follow-up question (listed in [evaluation-sl
   normally caught earlier, at step 4.
 
 A retest passes at the last step that could catch the belief, if it is answered correctly first time. If the
-learner gives that belief's answer on the way, even once and then corrects it, it stays queued for another snippet.
+learner gives that belief's answer on the way, even once, even if nothing was named, it stays queued for another snippet.
 
 The student sees a belief's name only if they then answer its follow-up question the believer's way. No
 test measures how students answer it. A mistake we did not model gets "not sure why".

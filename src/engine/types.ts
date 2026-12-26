@@ -47,6 +47,8 @@ export interface Snippet {
 }
 
 export interface Belief {
+  /** What happened in the ready-made example, in plain words. */
+  example: string
   id: string
   name: string
   explanation: string

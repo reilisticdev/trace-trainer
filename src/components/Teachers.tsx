@@ -46,7 +46,7 @@ export function Teachers({ snippets, beliefs }: { snippets: Snippet[]; beliefs: 
               </ol>
               <p className="mt-2 border-t border-rule pt-2 print:mt-1 print:pt-1"><strong>Right: {probe.correct + 1}. This idea: {probe.believer + 1}.</strong> {explanation}</p>
               <p className="pt-1 text-sm print:text-[8.5pt]"><strong>In the app, “{sign.title}”:</strong> says {sign.wrong}. Right: {sign.right}.</p>
-              <a href={`#idea-${id}`} className="inline-flex min-h-11 items-center font-bold text-pen underline print:hidden">Watch this idea run beside Delphi</a>
+              <a href={`#idea-${id}`} className="inline-flex min-h-11 items-center font-bold text-pen underline print:hidden">See this idea as an example</a>
             </li>
           )
         })}

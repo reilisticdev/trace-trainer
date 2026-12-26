@@ -86,6 +86,9 @@ or tracing, so the write-up does not use them for that.
   reading, but the examiner gives no cause, so it is our inference. Not used in the write-up.
 - **DIV and MOD.** [Cambridge 9618 examiner report, June 2024](https://www.cambridgeinternational.org/Images/673617-june-2024-examiner-report.pdf),
   Paper 23 Q6(a): MOD instead of DIV is listed as a common error. No numbers, and not the reverse swap.
+- **Not read.** *Prevalence of Programming Misconceptions in Primary School Students*
+  ([doi:10.1145/3699538.3699568](https://doi.org/10.1145/3699538.3699568)) and Pozzan et al. (2025) may hold rates for young
+  learners. Neither page would open.
 - **For stops early.** Nothing on this exact belief. Nearby:
   [Scapin and Mirolo (2020)](https://ceur-ws.org/Vol-2755/paper4.pdf), 164 Italian high-school students counting a
   while loop's passes, 15.2% said 2 where 3 was right. The authors suggest some were computing slips.
@@ -162,5 +165,4 @@ Also checked the
 
 ## Strongest evidence so far
 
-Our own reading of 8 DBE papers (research.md): explicit trace tables in 3, smaller tracing items in most
-of the others.
+Our own reading of 8 DBE papers (research.md): explicit trace tables in 3, smaller code-reading items in the other five.

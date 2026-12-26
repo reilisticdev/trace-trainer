@@ -33,7 +33,8 @@ there. This app is for a learner practising alone on a phone, with nobody to ask
 - **Novices struggle to read code.** In a seven-country study of university students, 23% of the 556 given all twelve
   questions on predicting and completing short code scored 4 or less ([Lister et al., 2004](https://doi.org/10.1145/1041624.1041673)).
 - **School learners hold wrong ideas about code too.** A study of 145 children aged 7 to 17 found common ones in
-  Scratch, such as about the order in which statements run ([Swidan et al., 2018](https://doi.org/10.1145/3230977.3230995)).
+  Scratch, such as about the order in which statements run ([Swidan et al., 2018](https://doi.org/10.1145/3230977.3230995)). Its three commonest are not among my
+  five.
 
 None of this measures matric learners tracing Delphi. I found no official figures that do, so I make no claim about how
 many this affects.
@@ -48,8 +49,8 @@ many this affects.
 4. **It then runs their idea beside Delphi**, one step at a time, to the line where the two split. For a learner who
    thinks a `while` loop always runs at least once, that is line 4: Delphi checks the condition first and skips the
    body, and their idea goes in. One run prints 11, 13, 19. The other prints 10, 12, 18.
-5. The idea is tested again on a different snippet. The app says so only if they get every step that could show it
-   right first time.
+5. The idea is tested again on a different snippet. The app says they passed only if they never give that idea's
+   answer on the way, and get the last step that could show it right first time.
 6. When it is not sure, it says so, and gives the right row with its working, such as "iTotal is 15 (12 + 3)".
 7. **For teachers**, one printable page has all five ideas, each with a question for the board, the answer that points
    to the idea, and a link that runs it. A learner can also copy a short summary to share. It has no name or mark, and the app sends
@@ -59,8 +60,8 @@ many this affects.
 
 ![The named belief and why, with a button to watch it run. Retest passed, on a different snippet](https://raw.githubusercontent.com/reilisticdev/trace-trainer/main/docs/devpost-images/2-named-and-retest.png)
 
-Five beliefs, across six snippets. I found no rate I could rely on among school learners for any of them, so a classroom
-study would have to confirm them all ([evidence](https://github.com/reilisticdev/trace-trainer/blob/main/docs/evidence.md)):
+Five beliefs, across six snippets. In the sources I could read, I found no rate I could rely on among school learners for any
+of them, so a classroom study would have to confirm them all ([evidence](https://github.com/reilisticdev/trace-trainer/blob/main/docs/evidence.md)):
 
 - **The third number in `copy` is where to stop:** A DBE paper offers it as a wrong option
 - **A `while` loop always runs at least once:** [4 students in a study of 67 first-years](https://doi.org/10.3390/computers12100192) in Russia did this. Its loop questions had 63 and 47 answers
@@ -72,7 +73,8 @@ study would have to confirm them all ([evidence](https://github.com/reilisticdev
 
 **Not new.** [BUGGY](https://doi.org/10.1207/s15516709cog0202_4) (1978) diagnosed the faulty rule behind a wrong arithmetic answer, and
 [PROUST](https://doi.org/10.1109/tse.1985.232210) (1985) analysed novices' Pascal programs. Tracing has been used to find misconceptions, in a
-[2013 quiz set](https://doi.org/10.1145/2526968.2526978) and a [2025 study of iteration](https://doi.org/10.1007/978-3-032-01222-7_11). The closest work is by Lu and Krishnamurthi. Their
+[2013 quiz set](https://doi.org/10.1145/2526968.2526978) and a [2025 study of iteration](https://doi.org/10.1007/978-3-032-01222-7_11) (I could open only
+their records, not the papers). The closest work is by Lu and Krishnamurthi. Their
 [2024 paper](https://doi.org/10.1145/3649823) built "misinterpreters", which run code under a misconception, to classify university students'
 answers, and suggested letting students step through one to find where it goes wrong. Lu's
 [2025 dissertation](https://lukuangchen.github.io/dissertation.pdf) says some of their tutor's explanations link to a view that contrasts a correct trace with an incorrect one.
@@ -81,7 +83,7 @@ answers, and suggested letting students step through one to find where it goes w
 
 - The learner's *own* diagnosed idea runs beside the real program, row by row, to the line where they split.
 - A question tests the idea before the app names it, and a different program tests it again later.
-- It runs on a phone, offline, with one row per executed line, as in the DBE's 2026 memo.
+- It is built for a phone, offline, with one row per executed line, as in the DBE's 2026 memo.
 
 I tried three free trace table tools ([notes](https://github.com/reilisticdev/trace-trainer/blob/main/docs/research.md)). They mark or count cells. In that quick test none named
 the mistaken idea, and I found no Delphi tool. Why I chose two runs side by side, and a page for teachers, is in the
@@ -89,7 +91,8 @@ the mistaken idea, and I found no Delphi tool. Why I chose two runs side by side
 
 **The part I care most about is restraint.** A wrong diagnosis teaches the wrong lesson. The app names nothing when the
 evidence is a single True or False, a value one out, a value copied from elsewhere in the table, or an answer that also
-fits another idea or a slip it checks for.
+fits another idea or a slip it checks for. One exception: an early "Program ends" fits both a slip and the for-loop
+idea, so there only the follow-up question decides.
 
 ![An unexplained mistake: the app says it is not sure](https://raw.githubusercontent.com/reilisticdev/trace-trainer/main/docs/devpost-images/3-not-sure.png)
 
@@ -121,8 +124,8 @@ call a simple slip a belief, and could say "Retest passed" too early. Both are f
 
 The limits matter. The slips are ones I thought of. The AI traces exercised only three of the five beliefs, and two of
 the four AI personas were described in words close to them, so their matches show the wiring works, not that the
-diagnosis is accurate. An early "Program ends" can be a slip or the for-loop idea, and only the question tells them apart. A
-screen reader and a real low-end Android phone have not been tried. I have **no evidence yet that anyone learns more** by using it.
+diagnosis is accurate. The 1.1% also hides one weak spot: 3 of the 25 early
+"Program ends" taps (12%) brought up the for-loop question. A screen reader and a real low-end Android phone have not been tried. I have **no evidence yet that anyone learns more** by using it.
 
 ## Plan to evaluate with learners
 

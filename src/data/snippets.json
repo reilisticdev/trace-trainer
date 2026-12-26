@@ -1314,7 +1314,7 @@
           "next": 5,
           "value": "47"
         },
-        "why": "472 DIV 10",
+        "why": "472 DIV 10, dropping the remainder",
         "predictions": {
           "div-mod-swapped": {
             "next": 5,
@@ -1402,7 +1402,7 @@
           "next": 5,
           "value": "4"
         },
-        "why": "47 DIV 10",
+        "why": "47 DIV 10, dropping the remainder",
         "predictions": {
           "div-mod-swapped": {
             "next": 5,
@@ -1506,7 +1506,7 @@
           "next": 5,
           "value": "0"
         },
-        "why": "4 DIV 10",
+        "why": "4 DIV 10, dropping the remainder",
         "predictions": {
           "div-mod-swapped": {
             "next": 5,
@@ -3627,7 +3627,7 @@
           "next": 4,
           "value": "6"
         },
-        "why": "20 DIV 3",
+        "why": "20 DIV 3, dropping the remainder",
         "predictions": {
           "div-mod-swapped": {
             "next": 4,
@@ -3698,7 +3698,7 @@
           "next": 4,
           "value": "2"
         },
-        "why": "6 DIV 3",
+        "why": "6 DIV 3, dropping the remainder",
         "predictions": {
           "div-mod-swapped": {
             "next": 4,

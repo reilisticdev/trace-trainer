@@ -42,8 +42,8 @@ export function SplitRun({ snippet, rows, at, row, why, owner, later, onRow, onC
     const marks = [...document.querySelectorAll<HTMLElement>('[data-mark]')]
     const panel = document.querySelector('[data-panel]')
     if (!panel || !marks.length) return
-    // With large text the panel may still be scrolled down to the button that opened this.
-    if (!spots.current.idea) panel.scrollTop = 0
+    // With large text the panel may be scrolled down to its buttons. Show the words when it opens and when the runs split.
+    if (!spots.current.idea || row === at) panel.scrollTop = 0
     // On a phone, keep both markers in the code above the panel.
     const boxes = marks.map((m) => m.closest('li')!.getBoundingClientRect())
     const floor = getComputedStyle(panel).position === 'fixed' ? panel.getBoundingClientRect().top : innerHeight

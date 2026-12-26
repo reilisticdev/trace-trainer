@@ -110,6 +110,10 @@ faults were specific, and the checks still passed.
   `'GARDENS'`. Some explanations use plainer words. A note says what the 2026 memo writes that the app does not.
 - **Smaller:** large text no longer breaks the comparison, the page no longer jumps when an idea is named, conditions take focus,
   a number box refuses words, `010` counts as 10, and the retest badge restarts a finished snippet.
+- **Second round on the fixes:** engineer 80, student 89 (88 as a judge), and another new judge 66. The engineer found two more ways to a
+  false pass, so any answer that fits the idea now keeps it queued. The student found the exam example unclear, so each example
+  has its own plain sentence and marks the line it is about. The judge put about 15 of the missing marks down to having no real
+  learners or teachers, which will not change before the deadline.
 - **Not done:** a reason for every "not sure" (it could sound like a diagnosis; `for` rows now give their range), browser Back closing
   the comparison, two tabs open at once, a new video for small wording changes, and an array snippet, which needs two snippets and new compiler
   checks.

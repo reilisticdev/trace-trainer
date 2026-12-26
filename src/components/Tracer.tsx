@@ -9,7 +9,7 @@ import { SplitRun } from './SplitRun.tsx'
 import { Summary } from './Summary.tsx'
 import { TraceTable } from './TraceTable.tsx'
 import beliefsJson from '../data/beliefs.json'
-import { sameEntry } from '../engine/check.ts'
+import { matchingBeliefs, sameEntry } from '../engine/check.ts'
 import { carryOn, exampleMistake, start, submit, type Session } from '../engine/session.ts'
 import { split } from '../engine/split.ts'
 import type { Belief, Entry, Line, Snippet } from '../engine/types.ts'
@@ -110,9 +110,8 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
     if (next.stopped && !session.stopped) setStops(stops + 1)
     const cleared = step && next.index > session.index && !session.recheck ? onPassed(session.index) : []
     if (cleared.length) setPassed({ ideas: [...passed.ideas, ...cleared], attempt: attempt + 1 })
-    // Judge a first wrong answer as if it were repeated: a corrected mistake is not a passed retest.
-    const missed = beliefs.find((b) => b.id === (next.recheck && !next.stopped ? submit(snippet, next, entry) : next).stopped?.belief)
-    if (missed) onMissed(missed.id)
+    // Naming an idea takes strong evidence, but any answer that fits it, even once, is enough not to call it gone.
+    if (step) matchingBeliefs(step, entry).forEach(onMissed)
     setSession(next)
     setLine(null)
     setAttempt(attempt + 1)
@@ -150,7 +149,8 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
         <CodeBlock
           code={snippet.code}
           current={runs ? null : current}
-          chosen={line}
+          // In an example, mark the line the words are about.
+          chosen={example && !runs ? step.answer.next : line}
           marks={runs && watched !== null ? [
             { name: owner, at: runs.rows[watched].idea.line, idea: true },
             { name: 'Delphi', at: runs.rows[watched].real.line, idea: false },
@@ -204,7 +204,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
             <div>
               <p id="verdict" className="pb-2 text-lg font-bold"><Icon name="tick" className="text-pass" /> Trace complete. {stops === 0 ? 'No mistakes stopped you.' : `You were stopped ${stops} ${stops === 1 ? 'time' : 'times'}.`}</p>
               {session.optional && <p className="pb-2">Your last for row is fine. Delphi leaves that value undefined, so it is optional.</p>}
-              {snippet.code.some((l) => l.text.includes('for ')) && (
+              {snippet.columns.some((c) => c.kind === 'boolean') && snippet.code.some((l) => l.text.includes('for ')) && (
                 <p className="pb-3 text-sm">On paper: the DBE’s May/June 2026 memo writes each condition out, such as 2 &lt;= 1 False, and adds one last for row. The app needs neither.</p>
               )}
               <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-3">
@@ -250,7 +250,7 @@ export function Tracer({ snippet, onNext, nextLabel, onPassed, onMissed, onConfi
               onWatch={() => {
                 if (belief) setWatched(split(snippet, belief.id).at - 1)
               }}
-              continueLabel={example ? 'Start my own trace' : 'Fill in the right row and continue'}
+              continueLabel={onLeaveExample ? 'Open the app' : example ? 'Start my own trace' : 'Fill in the right row and continue'}
               onContinue={() => {
                 if (example) return showExample(false)
                 setSession(carryOn(session))

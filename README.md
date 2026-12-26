@@ -29,7 +29,8 @@ each wrong idea. The app only compares against the resulting JSON, so it works o
 account or AI model, and the same answer always gets the same diagnosis.
 
 It says "I'm not sure why" when the evidence is weak: a lone True or False, a value one out, a value copied
-from the table, or an answer that also fits another idea or a slip it checks for.
+from the table, or an answer that also fits another idea or a slip it checks for. One exception: an early "Program ends" fits both a
+slip and the for-loop idea, so there only the follow-up question decides.
 
 | Folder | Holds |
 |---|---|
